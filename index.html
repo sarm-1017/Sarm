@@ -6,140 +6,208 @@
   <title>Sarm's Wood Store</title>
   <style>
     :root {
-      --wood-dark: #2c1e16;
-      --forest: #2d6a4f;
-      --forest-hover: #1b4332;
-      --gold: #eab308;
-      --bg: #f5f2eb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --wood-dark: #241811;
+      --wood-mid: #3b271c;
+      --forest: #1f5c43;
+      --forest-hover: #154230;
+      --gold: #d4a017;
+      --bg: #f6f3ec;
+      --surface: #fbf9f5;
+      --card: #fffdf9;
+      --border: #e6dfd3;
+      --border-strong: #d4cbb9;
+      --text: #1f2421;
+      --muted: #68706b;
+      --shadow-sm: 0 2px 8px rgba(36, 24, 17, 0.05);
+      --shadow-md: 0 8px 22px rgba(36, 24, 17, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
 
     header {
-      background: var(--wood-dark);
+      background: rgba(36, 24, 17, 0.96);
+      backdrop-filter: blur(8px);
       color: white;
-      padding: 1rem 5%;
+      padding: 0.95rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      border-bottom: 1px solid rgba(212, 160, 23, 0.28);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
-    .logo { font-size: 1.25rem; font-weight: 800; }
+    .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
     .logo span { color: var(--gold); }
     .cart-btn {
       background: var(--forest);
       color: white;
-      border: none;
-      padding: 0.6rem 1.15rem;
-      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.62rem 1.2rem;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
-    .cart-btn:hover { background: var(--forest-hover); }
+    .cart-btn:hover {
+      background: var(--forest-hover);
+      transform: translateY(-1px);
+    }
 
     .hero {
-      background: linear-gradient(135deg, #2c1e16 0%, #1b4332 100%);
+      background:
+        radial-gradient(circle at top right, rgba(212, 160, 23, 0.16), transparent 45%),
+        linear-gradient(135deg, var(--wood-dark) 0%, #1c3d2f 100%);
       color: white;
       text-align: center;
-      padding: 2.5rem 1rem;
-      border-bottom: 4px solid var(--gold);
+      padding: 2.75rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
     }
-    .hero h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    .hero p { color: #e2e8f0; font-size: 0.95rem; }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #e7ece8;
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero strong { color: #fde68a; font-weight: 700; }
 
     .controls {
       max-width: 1280px;
-      margin: 1.25rem auto 0;
+      margin: 1.4rem auto 0;
       padding: 0 5%;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
       align-items: center;
     }
     .search-box {
       width: 100%;
-      max-width: 400px;
-      padding: 0.6rem 0.95rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      max-width: 420px;
+      padding: 0.68rem 1.05rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
       font-size: 0.92rem;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(31, 92, 67, 0.14);
     }
     .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: white;
-      border: 1px solid #cbd5e1;
-      padding: 0.45rem 0.95rem;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 0.48rem 1rem;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--wood-dark);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
     }
-    .filter-btn.active { background: var(--wood-dark); color: white; border-color: var(--wood-dark); }
+    .filter-btn:hover {
+      border-color: var(--wood-mid);
+      transform: translateY(-1px);
+    }
+    .filter-btn.active {
+      background: var(--wood-dark);
+      color: #fffdf9;
+      border-color: var(--wood-dark);
+      box-shadow: 0 3px 10px rgba(36, 24, 17, 0.18);
+    }
 
     .shop-layout {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 1.25rem 5% 3.5rem;
+      padding: 1.35rem 5% 3.75rem;
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 248px 1fr;
+      gap: 1.6rem;
       align-items: start;
     }
 
     .side-cut-panel {
       background: var(--card);
-      border: 1px solid #e5e0d8;
-      border-radius: 12px;
-      padding: 1.15rem;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
       position: sticky;
-      top: 76px;
+      top: 78px;
     }
     .side-cut-panel h2 {
-      font-size: 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
       color: var(--wood-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
     }
     .side-cut-panel p {
       font-size: 0.82rem;
       color: var(--muted);
+      margin-top: 0.65rem;
       margin-bottom: 0.85rem;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .cut-option-btn {
       width: 100%;
-      padding: 0.65rem 0.8rem;
-      margin-bottom: 0.55rem;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fafaf9;
+      min-height: 44px;
+      padding: 0.68rem 0.9rem;
+      margin-bottom: 0.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--wood-dark);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       text-align: left;
+      transition: all 0.18s ease;
     }
-    .cut-option-btn:hover { border-color: var(--forest); }
+    .cut-option-btn:hover {
+      border-color: var(--forest);
+      background: #f2f7f4;
+    }
     .cut-option-btn.selected {
       background: var(--forest);
       color: white;
       border-color: var(--forest);
+      box-shadow: 0 3px 10px rgba(31, 92, 67, 0.22);
     }
     .cut-status {
-      margin-top: 0.35rem;
+      margin-top: 0.45rem;
       font-size: 0.8rem;
       font-weight: 700;
       color: #b91c1c;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .cut-status.ready {
       color: var(--forest);
@@ -152,106 +220,222 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.4rem;
     }
+
+    /* Styled Wood Box */
     .card {
       background: var(--card);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
-      border: 1px solid #e5e0d8;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .card.sold-out { opacity: 0.65; }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card.sold-out {
+      opacity: 0.72;
+    }
+    .card.sold-out:hover {
+      transform: none;
+      box-shadow: var(--shadow-sm);
+    }
     .card-top {
-      background: #e5e5e5;
-      height: 155px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85), rgba(226, 220, 208, 0.72));
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
     .card-top img { width: 100%; height: 100%; object-fit: cover; }
 
     .plank-3d {
-      width: 128px;
-      height: 128px;
-      transition: transform 0.2s ease;
+      width: 130px;
+      height: 130px;
+      transition: transform 0.24s ease;
+      filter: drop-shadow(0 8px 10px rgba(36, 24, 17, 0.16));
+    }
+    .card:hover .plank-3d {
+      transform: scale(1.05);
     }
     .plank-3d.big-plank {
       transform: scale(1.16);
+    }
+    .card:hover .plank-3d.big-plank {
+      transform: scale(1.21);
     }
 
     .condition-badge {
       position: absolute;
       top: 10px;
       right: 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
       text-transform: uppercase;
       z-index: 2;
-      border: 1px solid rgba(0,0,0,0.12);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
     .cond-common { background: #ffffff; color: #1f2937; }
-    .cond-rare { background: #22c55e; color: #ffffff; }
-    .cond-unique { background: #ef4444; color: #ffffff; }
-    .cond-seasonal { background: #a855f7; color: #ffffff; }
+    .cond-rare { background: #1f8a4c; color: #ffffff; }
+    .cond-unique { background: #c83232; color: #ffffff; }
+    .cond-seasonal { background: #7e3af2; color: #ffffff; }
 
-    .card-body { padding: 1.1rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-body {
+      padding: 1.15rem 1.2rem 1.2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
     .card-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.25rem;
-      min-height: 1.1rem;
+      margin-bottom: 0.3rem;
+      min-height: 1.15rem;
     }
-    .stock-text { font-size: 0.78rem; font-weight: 700; color: var(--wood-dark); }
-    .stock-none { color: #dc2626; }
-    .wiki-link { font-size: 0.75rem; font-weight: 600; color: var(--forest); text-decoration: none; margin-left: auto; }
+    .stock-text { font-size: 0.78rem; font-weight: 700; color: var(--wood-mid); }
+    .stock-none { color: #c83232; }
+    .wiki-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--forest);
+      text-decoration: none;
+      margin-left: auto;
+    }
     .wiki-link:hover { text-decoration: underline; }
 
-    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--wood-dark); }
-    .card-cut-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.65rem; }
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--wood-dark);
+    }
+    .card-cut-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
 
-    .card-price { font-size: 1.1rem; font-weight: 800; color: var(--forest); margin-bottom: 0.8rem; }
+    /* Hidden Until Cut Option Clicked, Clickable Box, Closed by Default */
+    .desc-click-box {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 0.85rem;
+      background: #f9f6ef;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.72rem 0.82rem;
+      font-size: 0.8rem;
+      color: #2b312e;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+    .desc-click-box:hover {
+      border-color: var(--forest);
+      background: #f4f1e8;
+    }
+    .desc-click-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 800;
+      color: var(--wood-dark);
+      font-size: 0.78rem;
+    }
+    .desc-click-content {
+      margin-top: 0.35rem;
+      color: #2b312e;
+    }
+
+    .card-price {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.01em;
+    }
     .add-btn {
       margin-top: auto;
       width: 100%;
-      padding: 0.7rem;
+      min-height: 44px;
+      padding: 0.72rem;
       background: var(--wood-dark);
-      color: white;
+      color: #fffdf9;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
-    .add-btn:hover:not(:disabled) { background: var(--forest); }
-    .add-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+    .add-btn:hover:not(:disabled) {
+      background: var(--forest);
+      transform: translateY(-1px);
+    }
+    .add-btn:disabled {
+      background: #b6b2aa;
+      color: #f9fafb;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     /* Cart Drawer */
     .cart-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      position: fixed; inset: 0; background: rgba(24, 17, 12, 0.58);
+      backdrop-filter: blur(2px);
       display: none; justify-content: flex-end; z-index: 200;
     }
     .cart-overlay.open { display: flex; }
     .cart-drawer {
-      background: white; width: 100%; max-width: 400px; height: 100%;
-      display: flex; flex-direction: column; padding: 1.4rem;
+      background: var(--card); width: 100%; max-width: 405px; height: 100%;
+      display: flex; flex-direction: column; padding: 1.45rem;
+      border-left: 1px solid var(--border);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18);
     }
-    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.9rem; gap: 0.5rem; }
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.95rem; gap: 0.5rem;
+    }
+    .cart-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--wood-dark);
+    }
     .cart-header-actions { display: flex; align-items: center; gap: 0.5rem; }
     .clear-all-btn {
-      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
-      padding: 0.35rem 0.65rem; border-radius: 6px; font-size: 0.78rem;
+      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+      padding: 0.38rem 0.7rem; border-radius: 8px; font-size: 0.78rem;
       font-weight: 700; cursor: pointer;
     }
-    .clear-all-btn:hover { background: #fecaca; }
-    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+    .clear-all-btn:hover { background: #fee2e2; }
+    .close-btn {
+      background: none; border: none; font-size: 1.6rem;
+      cursor: pointer; line-height: 1; color: var(--wood-dark);
+    }
     .cart-items { flex-grow: 1; overflow-y: auto; padding: 1rem 0; }
     .cart-notice {
       font-size: 0.84rem;
@@ -259,64 +443,90 @@
       color: #b91c1c;
       background: #fef2f2;
       border: 1px solid #fecaca;
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      margin-bottom: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
       display: none;
     }
     .cart-notice.show { display: block; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 0.7rem; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.5rem; margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;
+    }
+    .cart-item h4 { font-size: 0.92rem; color: var(--wood-dark); }
     .qty-controls { display: flex; align-items: center; }
-    .qty-controls button { padding: 2px 9px; margin: 0 3px; cursor: pointer; font-weight: bold; }
+    .qty-controls button {
+      padding: 3px 9px; margin: 0 3px; cursor: pointer; font-weight: bold;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      border-radius: 6px; color: var(--wood-dark);
+    }
+    .qty-controls button:hover { background: var(--bg); }
     .remove-item-btn {
-      background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
-      border-radius: 6px; padding: 2px 7px; margin-left: 6px !important;
+      background: #fef2f2 !important; color: #dc2626 !important;
+      border: 1px solid #fecaca !important; border-radius: 6px;
+      padding: 2px 7px; margin: 0 3px 0 6px !important;
       font-size: 0.8rem; cursor: pointer;
     }
-    .remove-item-btn:hover { background: #fee2e2; }
-    .cart-footer { border-top: 1px solid #e5e7eb; padding-top: 1rem; }
-    .total-row { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800; margin-bottom: 0.85rem; }
+    .remove-item-btn:hover { background: #fee2e2 !important; }
+    .cart-footer { border-top: 1px solid var(--border); padding-top: 1rem; }
+    .total-row {
+      display: flex; justify-content: space-between;
+      font-size: 1.12rem; font-weight: 800;
+      margin-bottom: 0.9rem; color: var(--wood-dark);
+    }
     .checkout-btn {
-      width: 100%; padding: 0.8rem; background: var(--forest); color: white;
-      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      width: 100%; padding: 0.82rem; background: var(--forest); color: white;
+      border: none; border-radius: 10px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; transition: background 0.18s ease;
     }
     .checkout-btn:hover { background: var(--forest-hover); }
 
     /* Receipt Modal */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      display: none; align-items: center; justify-content: center; z-index: 300; padding: 1rem;
+      position: fixed; inset: 0; background: rgba(24, 17, 12, 0.65);
+      backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 300; padding: 1rem;
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      background: white; width: 100%; max-width: 420px; border-radius: 14px;
-      padding: 1.4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      background: var(--card); width: 100%; max-width: 425px;
+      border-radius: 16px; padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
     }
-    .modal-box h3 { margin-bottom: 0.4rem; color: var(--wood-dark); }
+    .modal-box h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin-bottom: 0.35rem; color: var(--wood-dark); font-size: 1.2rem;
+    }
     .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
     .autoclose-note {
       font-size: 0.82rem; font-weight: 700; color: var(--forest);
       margin-bottom: 0.7rem;
     }
     .receipt-preview {
-      width: 100%; height: 150px; background: #f8fafc; border: 1px solid #cbd5e1;
-      border-radius: 8px; padding: 0.7rem; font-family: monospace; font-size: 0.85rem;
+      width: 100%; height: 150px; background: #f8f6f0;
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 0.75rem; font-family: monospace; font-size: 0.85rem;
       resize: none; margin-bottom: 0.85rem; color: #0f172a;
     }
     .modal-actions { display: flex; flex-direction: column; gap: 0.55rem; }
     .btn-copy-primary {
-      background: var(--forest); color: white; border: none; padding: 0.8rem;
-      border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      background: var(--forest); color: white; border: none; padding: 0.82rem;
+      border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
     .btn-copy-primary:hover { background: var(--forest-hover); }
     .btn-close-modal {
-      background: #e2e8f0; color: #1e293b; border: none; padding: 0.65rem;
-      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+      background: #ece7dc; color: var(--wood-dark); border: none;
+      padding: 0.68rem; border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: 0.88rem;
     }
+    .btn-close-modal:hover { background: #e1dbd0; }
 
     /* Blank Locked Screen */
     body.shop-locked {
-      background: #ffffff;
+      background: #fdfcf9;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -324,17 +534,19 @@
       padding: 1.5rem;
     }
     .locked-box {
-      max-width: 380px;
+      max-width: 385px;
       width: 100%;
       text-align: center;
-      padding: 2rem 1.5rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
+      padding: 2.1rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       background: #ffffff;
+      box-shadow: var(--shadow-md);
     }
     .locked-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
       color: var(--wood-dark);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       margin-bottom: 0.5rem;
     }
     .locked-box p {
@@ -370,7 +582,7 @@
     <div class="shop-layout">
       <aside class="side-cut-panel">
         <h2>Cut Selection</h2>
-        <p>One-time selection for all woods:</p>
+        <p>selection:</p>
         <button type="button" class="cut-option-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
         <button type="button" class="cut-option-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
         <div class="cut-status" id="cut-status">please choose cut selection</div>
@@ -392,7 +604,7 @@
         </div>
       </div>
       <div class="cart-items" id="cart-items">
-        <div class="cart-notice" id="cart-notice">please choose if you want 1x1cut or uncut</div>
+        <div class="cart-notice" id="cart-notice">please choose cut option</div>
         <div id="cart-items-list"></div>
       </div>
       <div class="cart-footer">
@@ -424,10 +636,11 @@
     //    Any wood NOT listed in STOCK has unlimited stock.
     // =========================================================================
     const STOCK = {
-      "Phantom":  [0, 0],
-      "Sinister": [2, 0],
-      "Spooky":   [2, 0],
-      "Maple":    [5, 15]
+      "Phantom":   [0,  0]
+      "Sinister":  [5,  0]
+      "Spooky":    [5,  0]
+      "Bluespruce":[5, 0]
+      "Maple":     [50, 10]
     };
 
     // =========================================================================
@@ -436,9 +649,7 @@
     //    - Add "WoodKey-1x1Cut" or "WoodKey-Uncut" to NA_WOOD_CUTS to make
     //      only that specific cut of that wood show "N/A".
     // =========================================================================
-    const NA_WOODS = ["Cavecrawler","Snowglow"
-      // Example: "Phantom", "Sinister"
-    ];
+    const NA_WOODS = ["Cavecrawler", "Snowglow"];
 
     const NA_WOOD_CUTS = [
       // Example: "Maple-Uncut", "Spooky-1x1Cut"
@@ -451,26 +662,126 @@
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const products = [
-      { key: "Phantom",     name: "Phantom Wood",     wiki: "Phantom_Wood",     tag: "Unique",   price: 2000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil" },
-      { key: "Sinister",    name: "Sinister Wood",    wiki: "Sinister_Wood",    tag: "Seasonal", price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon" },
-      { key: "Spooky",      name: "Spooky Wood",      wiki: "Spooky_Wood",      tag: "Seasonal", price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite" },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood" },
-      { key: "Maple",       name: "Maple Wood",       wiki: "Maple_Wood",       tag: "Seasonal", price: 500000,  top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood" },
-      { key: "Frost",       name: "Frost Wood",       wiki: "Frost_Wood",       tag: "Rare",     price: 150000,  top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice" },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare",     price: 100000,  top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon" },
-      { key: "Gold",        name: "Gold Wood",        wiki: "Gold_Wood",        tag: "Rare",     price: 150000,  top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood" },
-      { key: "Zombie",      name: "Zombie Wood",      wiki: "Zombie_Wood",      tag: "Rare",     price: 150000,  top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood" },
-      { key: "Volcano",     name: "Volcano Wood",     wiki: "Lava_Wood",        tag: "Common",   price: 100000,  top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon" },
-      { key: "Palm",        name: "Palm Wood",        wiki: "Palm_Wood",        tag: "Rare",     price: 150000,  top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood" },
-      { key: "Snowglow",    name: "Snowglow Wood",    wiki: "Snowglow_Wood",    tag: "Rare",     price: 150000,  top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon" },
-      { key: "Koa",         name: "Koa Wood",         wiki: "Koa_Wood",         tag: "Rare",     price: 200000,  top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood" },
-      { key: "Walnut",      name: "Walnut Wood",      wiki: "Walnut_Wood",      tag: "Rare",     price: 150000,  top: "#694028", left: "#452817", right: "#573420", style: "wood" },
-      { key: "Fir",         name: "Fir Wood",         wiki: "Fir_Wood",         tag: "Common",   price: 200000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Pine",        name: "Pine Wood",        wiki: "Pine_Wood",        tag: "Common",   price: 100000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Birch",       name: "Birch Wood",       wiki: "Birch_Wood",       tag: "Common",   price: 150000,  top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood" },
-      { key: "Cherry",      name: "Cherry Wood",      wiki: "Cherry_Wood",      tag: "Common",   price: 100000,  top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood" },
-      { key: "Elm",         name: "Elm Wood",         wiki: "Elm_Wood",         tag: "Common",   price: 100000,  top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood" },
-      { key: "Oak",         name: "Oak Wood",         wiki: "Oak_Wood",         tag: "Common",   price: 150000,  top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood" }
+      {
+        key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000,
+        top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil",
+        desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000,
+        top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000,
+        top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000,
+        top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000,
+        top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)."
+      },
+      {
+        key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000,
+        top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)."
+      },
+      {
+        key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000,
+        top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000,
+        top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
+      },
+      {
+        key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000,
+        top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
+      },
+      {
+        key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000,
+        top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)."
+      },
+      {
+        key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000,
+        top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: " Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)."
+      },
+      {
+        key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000,
+        top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
+      },
+      {
+        key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000,
+        top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
+      },
+      {
+        key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000,
+        top: "#694028", left: "#452817", right: "#573420", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
+      },
+      {
+        key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000,
+        top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)."
+      },
+      {
+        key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000,
+        top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
+      },
+      {
+        key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000,
+        top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)."
+      },
+      {
+        key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000,
+        top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
+      },
+      {
+        key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000,
+        top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
+      },
+      {
+        key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000,
+        top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood",
+        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
+        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
+      }
     ];
 
     const TAG_CLASSES = {
@@ -482,6 +793,8 @@
 
     let currentFilter = 'All';
     let selectedCut = '';
+    let showCutBox = false; // Hidden until a cut selection option is clicked
+    let openDescCards = {}; // Closed by default when the box appears
     let cart = [];
     let autoCloseTimer = null;
 
@@ -557,15 +870,23 @@
 
     function selectGlobalCut(cut) {
       selectedCut = cut;
+      showCutBox = true;
+      openDescCards = {}; // Always starts closed when appearing
+
       ['1x1Cut', 'Uncut'].forEach(opt => {
         const btn = document.getElementById(`cut-btn-${opt}`);
-        if (btn) btn.classList.toggle('selected', cut === opt);
+        if (btn) btn.classList.toggle('selected', selectedCut === opt);
       });
 
       const statusEl = document.getElementById('cut-status');
-      statusEl.textContent = `Selected for all woods: ${cut}`;
+      statusEl.textContent = `Selected for all woods: ${selectedCut}`;
       statusEl.classList.add('ready');
       hideNoticeMessage();
+      renderProducts();
+    }
+
+    function toggleDescBox(key) {
+      openDescCards[key] = !openDescCards[key];
       renderProducts();
     }
 
@@ -655,6 +976,20 @@
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
         const isZeroStock = limited && (maxStock === 0 || left === 0);
 
+        const descLabel = selectedCut === 'Uncut' ? 'Description about Uncut' : 'Description about 1x1cut';
+        const descText = selectedCut === 'Uncut' ? p.descUncut : p.desc1x1;
+        const isOpen = Boolean(openDescCards[p.key]);
+
+        const descBoxHtml = (showCutBox && selectedCut) ? `
+          <button type="button" class="desc-click-box" onclick="toggleDescBox('${p.key}')">
+            <div class="desc-click-header">
+              <span>${descLabel}</span>
+              <span>${isOpen ? '▲' : '▼'}</span>
+            </div>
+            ${isOpen ? `<div class="desc-click-content">${descText}</div>` : ''}
+          </button>
+        ` : '';
+
         let btnLabel = 'Add';
         if (woodNA) btnLabel = 'N/A';
         else if (!selectedCut) btnLabel = 'Choose Cut First';
@@ -681,6 +1016,7 @@
               </div>
               <h3 class="card-title">${p.name}</h3>
               <div class="card-cut-label">Cut: ${selectedCut ? selectedCut : 'Not selected'}</div>
+              ${descBoxHtml}
               <div class="card-price">${formatLB(price)}</div>
               <button class="add-btn" ${canAdd ? '' : 'disabled'} onclick="addToCart('${p.key}')">
                 ${btnLabel}
@@ -874,4 +1210,5 @@
   </script>
 </body>
 </html>
+
 
