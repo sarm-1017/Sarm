@@ -215,7 +215,8 @@
       margin-bottom: 0.25rem;
       min-height: 1.1rem;
     }
-    .stock-false-label { font-size: 0.78rem; font-weight: 700; color: #dc2626; }
+    .stock-text { font-size: 0.78rem; font-weight: 700; color: var(--wood-dark); }
+    .stock-none { color: #dc2626; }
     .wiki-link { font-size: 0.75rem; font-weight: 600; color: var(--forest); text-decoration: none; margin-left: auto; }
     .wiki-link:hover { text-decoration: underline; }
 
@@ -374,7 +375,7 @@
     <div class="shop-layout">
       <aside class="side-cut-panel">
         <h2>Cut Selection</h2>
-        <p>One-time selection:</p>
+        <p>One-time selection for all woods:</p>
         <button type="button" class="cut-option-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
         <button type="button" class="cut-option-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
         <button type="button" class="cut-option-btn na-btn" id="cut-btn-Not Available" onclick="selectGlobalCut('Not Available')">Not Available</button>
@@ -425,33 +426,29 @@
 
   <script>
     // =========================================================================
-    // STOCKS (true / false for every wood):
-    // - If a wood is `false`, its stock status is shown on the card.
-    // - If a wood is NOT `false` (`true`), no stock status is shown on the
-    //   card, and its add button displays "N/A".
+    // 1. STOCK NUMBERS: [1x1Cut, Uncut]
+    //    Any wood NOT listed in STOCK has unlimited stock.
     // =========================================================================
-    const STOCKS = {
-      "Phantom":     false,
-      "Sinister":    false,
-      "Spooky":      false,
-      "Blue Spruce": false,
-      "Maple":       false,
-      "Frost":       false,
-      "Cavecrawler": true,
-      "Gold":        false,
-      "Zombie":      false,
-      "Volcano":     false,
-      "Palm":        false,
-      "Snowglow":    true,
-      "Koa":         false,
-      "Walnut":      false,
-      "Fir":         false,
-      "Pine":        false,
-      "Birch":       false,
-      "Cherry":      false,
-      "Elm":         false,
-      "Oak":         false
+    const STOCK = {
+      "Phantom":  [0, 0],
+      "Sinister": [2, 0],
+      "Spooky":   [2, 0],
+      "Maple":    [5, 15]
     };
+
+    // =========================================================================
+    // 2. TEMPORARY N/A LIST (from time to time):
+    //    - Add a wood key to NA_WOODS to make that wood show "N/A" on its button.
+    //    - Add "WoodKey-1x1Cut" or "WoodKey-Uncut" to NA_WOOD_CUTS to make
+    //      only that specific cut of that wood show "N/A".
+    // =========================================================================
+    const NA_WOODS = [
+      // Example: "Phantom", "Sinister"
+    ];
+
+    const NA_WOOD_CUTS = [
+      // Example: "Maple-Uncut", "Spooky-1x1Cut"
+    ];
 
     const MAX_PER_PERSON = 10;
     const UNCUT_MULTIPLIER = 3;
@@ -494,8 +491,26 @@
     let cart = [];
     let autoCloseTimer = null;
 
-    function isWoodStockTrue(key) {
-      return Boolean(STOCKS[key]);
+    function isWoodNA(key, cut = '') {
+      if (NA_WOODS.includes(key)) return true;
+      if (cut && NA_WOOD_CUTS.includes(`${key}-${cut}`)) return true;
+      return false;
+    }
+
+    function hasLimitedStock(key) {
+      return Object.prototype.hasOwnProperty.call(STOCK, key);
+    }
+
+    function getStock(key, cut) {
+      if (!hasLimitedStock(key)) return Infinity;
+      const pair = STOCK[key] || [0, 0];
+      return cut === 'Uncut' ? (pair[1] || 0) : (pair[0] || 0);
+    }
+
+    function hasAnyStock(key) {
+      if (!hasLimitedStock(key)) return true;
+      const pair = STOCK[key] || [0, 0];
+      return (pair[0] || 0) + (pair[1] || 0) > 0;
     }
 
     function saveOrderToSession(receiptText) {
@@ -640,33 +655,38 @@
       });
 
       grid.innerHTML = filtered.map(p => {
-        const stockTrue = isWoodStockTrue(p.key);
+        const woodNA = isWoodNA(p.key, selectedCut ? activeCut : '');
         const price = getPrice(p, activeCut);
-        const canAdd = !stockTrue && !isNotAvailableCut && Boolean(selectedCut) && !crateFull;
+        const limited = hasLimitedStock(p.key);
+        const maxStock = getStock(p.key, activeCut);
+        const anyStock = hasAnyStock(p.key);
+        const cartItem = cart.find(i => i.cartKey === `${p.key}-${activeCut}`);
+        const left = limited ? Math.max(0, maxStock - (cartItem ? cartItem.qty : 0)) : Infinity;
+        const canAdd = !woodNA && !isNotAvailableCut && Boolean(selectedCut) && (!limited || left > 0) && !crateFull;
         const isBig = activeCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
 
-        // Only show stock on the card if stock is NOT true (i.e. false)
-        const falseStockHtml = !stockTrue
-          ? `<span class="stock-false-label">Stock: false</span>`
-          : '';
-
-        // If stock is true (not false), button shows "N/A"
         let btnLabel = 'Add';
-        if (stockTrue) btnLabel = 'N/A';
+        if (woodNA) btnLabel = 'N/A';
         else if (isNotAvailableCut) btnLabel = 'Not Available';
         else if (!selectedCut) btnLabel = 'Choose Cut First';
+        else if (limited && !anyStock) btnLabel = 'Out';
         else if (crateFull) btnLabel = 'Limit 10 Reached';
+        else if (limited && left === 0) btnLabel = 'Max in Crate';
+
+        const stockBadgeHtml = limited
+          ? `<span class="stock-text ${left === 0 ? 'stock-none' : ''}">Stock: ${left}</span>`
+          : '';
 
         return `
-          <div class="card ${stockTrue ? 'sold-out' : ''}">
+          <div class="card ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="card-top">
               <span class="condition-badge ${badgeClass}">${p.tag}</span>
               ${p.image ? `<img src="${p.image}" alt="${p.name}">` : generatePlankSVG(p, isBig)}
             </div>
             <div class="card-body">
               <div class="card-top-row">
-                ${falseStockHtml}
+                ${stockBadgeHtml}
                 <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
               </div>
               <h3 class="card-title">${p.name}</h3>
@@ -686,10 +706,6 @@
     }
 
     function addToCart(key) {
-      if (isWoodStockTrue(key)) {
-        showNoticeMessage("N/A - This wood is unavailable to add", true);
-        return;
-      }
       if (!selectedCut) {
         showNoticeMessage("please choose if you want 1x1cut or uncut", true);
         return;
@@ -698,12 +714,20 @@
         showNoticeMessage("Not Available is selected for all woods", true);
         return;
       }
+      if (isWoodNA(key, selectedCut)) {
+        showNoticeMessage("N/A - This wood is currently unavailable", true);
+        return;
+      }
       if (getCartTotalQty() >= MAX_PER_PERSON) return;
 
       const product = products.find(p => p.key === key);
       const cut = selectedCut;
+      const maxStock = getStock(key, cut);
       const cartKey = `${key}-${cut}`;
       const existing = cart.find(i => i.cartKey === cartKey);
+      const currentQty = existing ? existing.qty : 0;
+
+      if (currentQty >= maxStock) return;
 
       hideNoticeMessage();
       if (existing) {
@@ -715,6 +739,7 @@
           name: product.name,
           cut,
           price: getPrice(product, cut),
+          maxStock,
           qty: 1
         });
       }
@@ -728,6 +753,7 @@
       if (delta > 0 && getCartTotalQty() >= MAX_PER_PERSON) return;
 
       const nextQty = item.qty + delta;
+      if (nextQty > item.maxStock) return;
       item.qty = nextQty;
       if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
       updateCartUI();
