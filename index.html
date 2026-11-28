@@ -43,6 +43,8 @@
       z-index: 100;
       border-bottom: 1px solid rgba(212, 160, 23, 0.28);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
     .logo {
       font-family: Georgia, "Times New Roman", serif;
@@ -51,6 +53,27 @@
       letter-spacing: 0.01em;
     }
     .logo span { color: var(--gold); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .ref-btn {
+      background: var(--surface);
+      color: var(--wood-dark);
+      border: 1px solid var(--gold);
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.18s ease;
+    }
+    .ref-btn:hover {
+      background: #fff8e3;
+      transform: translateY(-1px);
+    }
     .cart-btn {
       background: var(--forest);
       color: white;
@@ -250,28 +273,13 @@
     .card-top {
       background:
         radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85), rgba(226, 220, 208, 0.72));
-      height: 160px;
+      height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
-    }
-    .card-top img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.24s ease;
-    }
-    .card:hover .card-top img {
-      transform: scale(1.04);
-    }
-    .card-top img.big-plank {
-      transform: scale(1.12);
-    }
-    .card:hover .card-top img.big-plank {
-      transform: scale(1.16);
     }
 
     .plank-3d {
@@ -528,7 +536,7 @@
     }
     .checkout-btn:hover { background: var(--forest-hover); }
 
-    /* Receipt Modal */
+    /* Receipt & Truckload Reference Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(24, 17, 12, 0.65);
       backdrop-filter: blur(2px);
@@ -542,11 +550,73 @@
       border: 1px solid var(--border);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
     }
+    .modal-box.ref-modal-box {
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
     .modal-box h3 {
       font-family: Georgia, "Times New Roman", serif;
       margin-bottom: 0.35rem; color: var(--wood-dark); font-size: 1.2rem;
     }
     .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+    .truck-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .truck-ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .truck-ref-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background: #e9e4da;
+    }
+    .truck-ref-body {
+      padding: 0.8rem 0.9rem;
+    }
+    .truck-ref-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--wood-dark);
+      color: #fde68a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .truck-ref-body h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      color: var(--wood-dark);
+      margin-bottom: 0.3rem;
+    }
+    .truck-ref-body p {
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
     .autoclose-note {
       font-size: 0.82rem; font-weight: 700; color: var(--forest);
       margin-bottom: 0.7rem;
@@ -605,7 +675,10 @@
 
   <header>
     <div class="logo">🪵 Sarm's <span>Wood Store</span></div>
-    <button class="cart-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>/10)</button>
+    <div class="header-actions">
+      <button type="button" class="ref-btn" onclick="openTruckloadRef()">🚚 Truckload reference</button>
+      <button type="button" class="cart-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>/10)</button>
+    </div>
   </header>
 
   <div id="store-content">
@@ -637,6 +710,46 @@
       <main class="container" style="padding: 0;">
         <div class="product-grid" id="product-grid"></div>
       </main>
+    </div>
+  </div>
+
+  <!-- Truckload Reference Modal -->
+  <div class="modal-overlay" id="truck-ref-modal" onclick="if(event.target === this) closeTruckloadRef()">
+    <div class="modal-box ref-modal-box">
+      <div class="modal-header-row">
+        <h3>Truckload reference</h3>
+        <button type="button" class="close-btn" onclick="closeTruckloadRef()">&times;</button>
+      </div>
+      <p>In-game truckload reference showing <strong>Uncut</strong>, <strong>Going to Cut</strong>, and <strong>1x1Cut</strong>.</p>
+      <div class="truck-ref-grid">
+        <div class="truck-ref-card">
+          <img src="./Image/1793623150519.jpg" alt="Uncut truckload reference">[span_1](start_span)[span_1](end_span)
+          <div class="truck-ref-body">
+            <span class="truck-ref-tag">Uncut</span>
+            <h4>Uncut</h4>
+            <p>Full/unprocessed wood pieces loaded before final precision 1x1 cutting.</p>
+          </div>
+        </div>
+        <div class="truck-ref-card">
+          <img src="./Image/1793623138984.jpg" alt="Going to cut truckload reference">[span_2](start_span)[span_2](end_span)
+          <div class="truck-ref-body">
+            <span class="truck-ref-tag">Going to Cut</span>
+            <h4>Going to Cut</h4>
+            <p>Wood lined up and staged on the way to the sawmill/cutting setup.</p>
+          </div>
+        </div>
+        <div class="truck-ref-card">
+          <img src="./Image/1793623114309.jpg" alt="1x1Cut truckload reference">[span_3](start_span)[span_3](end_span)
+          <div class="truck-ref-body">
+            <span class="truck-ref-tag">1x1Cut</span>
+            <h4>1x1Cut</h4>
+            <p>Neatly cut and stacked wood ready for clean crate loading.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-modal" onclick="closeTruckloadRef()">Close</button>
+      </div>
     </div>
   </div>
 
@@ -677,10 +790,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. STOCK NUMBERS: [1x1Cut, Uncut]
-    //    Any wood NOT listed in STOCK has unlimited stock.
-    // =========================================================================
     const STOCK = {
       "Phantom":     [0, 0],
       "Sinister":    [5, 0],
@@ -689,17 +798,8 @@
       "Maple":       [50, 10]
     };
 
-    // =========================================================================
-    // 2. TEMPORARY N/A LIST (from time to time):
-    //    - Add a wood key to NA_WOODS to make that wood show "N/A" on its button.
-    //    - Add "WoodKey-1x1Cut" or "WoodKey-Uncut" to NA_WOOD_CUTS to make
-    //      only that specific cut of that wood show "N/A".
-    // =========================================================================
     const NA_WOODS = ["Cavecrawler", "Snowglow"];
-
-    const NA_WOOD_CUTS = [
-      // Example: "Maple-Uncut", "Spooky-1x1Cut"
-    ];
+    const NA_WOOD_CUTS = [];
 
     const MAX_PER_PERSON = 10;
     const UNCUT_MULTIPLIER = 3;
@@ -707,152 +807,27 @@
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    // =========================================================================
-    // 3. WOOD IMAGES: Put an image URL or local file path in `image` for any
-    //    wood. If left empty ("") or if an image fails to load, the 3D plank
-    //    SVG automatically shows instead.
-    // =========================================================================
     const products = [
-      {
-        key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000,
-        image: "",
-        top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil",
-        desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000,
-        image: "",
-        top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000,
-        image: "",
-        top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000,
-        image: "",
-        top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000,
-        image: "",
-        top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)."
-      },
-      {
-        key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)."
-      },
-      {
-        key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000,
-        image: "",
-        top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
-      },
-      {
-        key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
-      },
-      {
-        key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000,
-        image: "",
-        top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)."
-      },
-      {
-        key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: " Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)."
-      },
-      {
-        key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
-      },
-      {
-        key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000,
-        image: "",
-        top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
-      },
-      {
-        key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000,
-        image: "",
-        top: "#694028", left: "#452817", right: "#573420", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
-      },
-      {
-        key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000,
-        image: "",
-        top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)."
-      },
-      {
-        key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000,
-        image: "",
-        top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
-      },
-      {
-        key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000,
-        image: "",
-        top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)."
-      },
-      {
-        key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000,
-        image: "",
-        top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
-      },
-      {
-        key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000,
-        image: "",
-        top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
-      },
-      {
-        key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000,
-        image: "",
-        top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood",
-        desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
-        descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
-      }
+      { key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil", desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000, top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)." },
+      { key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000, top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)." },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000, top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000, top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
+      { key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000, top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
+      { key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000, top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)." },
+      { key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000, top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: " Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)." },
+      { key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000, top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000, top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
+      { key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000, top: "#694028", left: "#452817", right: "#573420", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
+      { key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000, top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)." },
+      { key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000, top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
+      { key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000, top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)." },
+      { key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000, top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." },
+      { key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000, top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
+      { key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000, top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." }
     ];
 
     const TAG_CLASSES = {
@@ -864,10 +839,18 @@
 
     let currentFilter = 'All';
     let selectedCut = '';
-    let showCutBox = false; // Hidden until a cut selection option is clicked
-    let openDescCards = {}; // Closed by default when the box appears
+    let showCutBox = false;
+    let openDescCards = {};
     let cart = [];
     let autoCloseTimer = null;
+
+    function openTruckloadRef() {
+      document.getElementById('truck-ref-modal').classList.add('open');
+    }
+
+    function closeTruckloadRef() {
+      document.getElementById('truck-ref-modal').classList.remove('open');
+    }
 
     function isWoodNA(key, cut = '') {
       if (NA_WOODS.includes(key)) return true;
@@ -949,7 +932,7 @@
     function selectGlobalCut(cut) {
       selectedCut = cut;
       showCutBox = true;
-      openDescCards = {}; // Always starts closed when appearing
+      openDescCards = {};
 
       ['1x1Cut', 'Uncut'].forEach(opt => {
         const btn = document.getElementById(`cut-btn-${opt}`);
@@ -1003,20 +986,6 @@
           </g>
         </svg>
       `;
-    }
-
-    function renderWoodVisual(p, isBig) {
-      if (p.image && p.image.trim() !== '') {
-        return `
-          <img
-            src="${p.image}"
-            alt="${p.name}"
-            class="${isBig ? 'big-plank' : ''}"
-            onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(generatePlankSVG(p, isBig))}')"
-          >
-        `;
-      }
-      return generatePlankSVG(p, isBig);
     }
 
     function getPrice(product, cut) {
@@ -1109,7 +1078,7 @@
           <div class="card ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="card-top">
               <span class="condition-badge ${badgeClass}">${p.tag}</span>
-              ${renderWoodVisual(p, isBig)}
+              ${generatePlankSVG(p, isBig)}
             </div>
             <div class="card-body">
               <div class="card-top-row">
@@ -1321,6 +1290,7 @@
   </script>
 </body>
 </html>
+
 
 
 
