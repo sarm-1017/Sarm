@@ -96,6 +96,26 @@
       background: var(--forest-hover);
       transform: translateY(-1px);
     }
+    .cart-btn.flash-green {
+      background: #16a34a !important;
+      border-color: #4ade80 !important;
+      color: #ffffff !important;
+    }
+
+    @keyframes cartHeartbeatShake {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      14% { transform: translate(-4px, -4px) scale(1.18) rotate(-5deg); }
+      28% { transform: translate(4px, 1px) scale(0.95) rotate(4deg); }
+      42% { transform: translate(-3px, -5px) scale(1.22) rotate(-4deg); }
+      56% { transform: translate(3px, 2px) scale(0.96) rotate(3deg); }
+      72% { transform: translate(-2px, -2px) scale(1.09) rotate(-2deg); }
+      86% { transform: translate(2px, 0) scale(0.99) rotate(1deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+
+    .cart-btn.heartbeat-shake {
+      animation: cartHeartbeatShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
 
     .hero {
       background:
@@ -458,6 +478,11 @@
       color: #ffffff;
       transform: translateY(-1px);
     }
+    .add-btn.flash-green {
+      background: #16a34a !important;
+      border-color: #4ade80 !important;
+      color: #ffffff !important;
+    }
     .add-btn:disabled {
       background: #25242c;
       color: #6b6878;
@@ -685,7 +710,7 @@
     <div class="logo">🪵 Sarm's <span>Wood Store</span></div>
     <div class="header-actions">
       <button type="button" class="ref-btn" onclick="openTruckloadRef()">🚚 Truckload reference</button>
-      <button type="button" class="cart-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>/10)</button>
+      <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">🛒 (<span id="cart-count">0</span>/10)</button>
     </div>
   </header>
 
@@ -852,6 +877,29 @@
     let cart = [];
     let autoCloseTimer = null;
     let scrollRafId = null;
+
+    function flashGreen(el) {
+      if (!el) return;
+      el.classList.remove('flash-green');
+      void el.offsetWidth;
+      el.classList.add('flash-green');
+      if (el._greenTimer) clearTimeout(el._greenTimer);
+      el._greenTimer = setTimeout(() => {
+        el.classList.remove('flash-green');
+      }, 1000);
+    }
+
+    function shakeCartHeartbeat() {
+      const cartBtn = document.getElementById('cart-btn');
+      if (!cartBtn) return;
+      cartBtn.classList.remove('heartbeat-shake');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('heartbeat-shake');
+      if (cartBtn._shakeTimer) clearTimeout(cartBtn._shakeTimer);
+      cartBtn._shakeTimer = setTimeout(() => {
+        cartBtn.classList.remove('heartbeat-shake');
+      }, 750);
+    }
 
     function updateScrollProgress() {
       scrollRafId = null;
@@ -1123,7 +1171,7 @@
               </div>
               ${descBoxHtml}
               <div class="card-price">${formatLB(price)}</div>
-              <button class="add-btn" ${canAdd ? '' : 'disabled'} onclick="addToCart('${p.key}')">
+              <button class="add-btn" ${canAdd ? '' : 'disabled'} onclick="addToCart('${p.key}', this)">
                 ${btnLabel}
               </button>
             </div>
@@ -1136,7 +1184,10 @@
       return cart.reduce((sum, i) => sum + i.qty, 0);
     }
 
-    function addToCart(key) {
+    function addToCart(key, btnEl) {
+      flashGreen(btnEl);
+      shakeCartHeartbeat();
+
       if (!selectedCut) {
         showNoticeMessage("please choose if you want 1x1cut or uncut", true);
         return;
@@ -1172,6 +1223,10 @@
       }
       updateCartUI();
       renderProducts();
+      if (btnEl) {
+        const refreshedBtn = document.querySelector(`.card .add-btn[onclick*="'${key}'"]`);
+        flashGreen(refreshedBtn || btnEl);
+      }
     }
 
     function changeQty(cartKey, delta) {
@@ -1231,6 +1286,11 @@
 
     function toggleCart() {
       document.getElementById('cart-overlay').classList.toggle('open');
+    }
+
+    function flashAndToggleCart(btnEl) {
+      flashGreen(btnEl);
+      toggleCart();
     }
 
     function startAutoCloseCountdown() {
@@ -1316,6 +1376,7 @@
   </script>
 </body>
 </html>
+
 
 
 
