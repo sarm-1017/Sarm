@@ -134,11 +134,6 @@
       color: white;
       border-color: var(--forest);
     }
-    .cut-option-btn.na-btn.selected {
-      background: #b91c1c;
-      color: white;
-      border-color: #b91c1c;
-    }
     .cut-status {
       margin-top: 0.35rem;
       font-size: 0.8rem;
@@ -358,7 +353,7 @@
   <div id="store-content">
     <section class="hero">
       <h1>Sarm's Wood Store</h1>
-      <p>Choose <strong>1x1Cut</strong>, <strong>Uncut</strong>, or <strong>Not Available</strong> on the side panel, pick wood (max 10 per person), copy &amp; paste order on <strong>My Post</strong>.</p>
+      <p>Choose <strong>1x1Cut</strong> or <strong>Uncut</strong> on the side panel, pick wood (max 10 per person), copy &amp; paste order on <strong>My Post</strong>.</p>
     </section>
 
     <div class="controls">
@@ -378,7 +373,6 @@
         <p>One-time selection for all woods:</p>
         <button type="button" class="cut-option-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
         <button type="button" class="cut-option-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
-        <button type="button" class="cut-option-btn na-btn" id="cut-btn-Not Available" onclick="selectGlobalCut('Not Available')">Not Available</button>
         <div class="cut-status" id="cut-status">please choose cut selection</div>
       </aside>
 
@@ -563,19 +557,14 @@
 
     function selectGlobalCut(cut) {
       selectedCut = cut;
-      ['1x1Cut', 'Uncut', 'Not Available'].forEach(opt => {
+      ['1x1Cut', 'Uncut'].forEach(opt => {
         const btn = document.getElementById(`cut-btn-${opt}`);
         if (btn) btn.classList.toggle('selected', cut === opt);
       });
 
       const statusEl = document.getElementById('cut-status');
-      if (cut === 'Not Available') {
-        statusEl.textContent = "Not Available selected for all woods";
-        statusEl.classList.remove('ready');
-      } else {
-        statusEl.textContent = `Selected for all woods: ${cut}`;
-        statusEl.classList.add('ready');
-      }
+      statusEl.textContent = `Selected for all woods: ${cut}`;
+      statusEl.classList.add('ready');
       hideNoticeMessage();
       renderProducts();
     }
@@ -646,8 +635,7 @@
       const search = document.getElementById('search-input').value.toLowerCase();
       const grid = document.getElementById('product-grid');
       const crateFull = getCartTotalQty() >= MAX_PER_PERSON;
-      const isNotAvailableCut = selectedCut === 'Not Available';
-      const activeCut = (!selectedCut || isNotAvailableCut) ? '1x1Cut' : selectedCut;
+      const activeCut = selectedCut || '1x1Cut';
 
       const filtered = products.filter(p => {
         const matchesFilter = currentFilter === 'All' || p.tag === currentFilter;
@@ -662,13 +650,12 @@
         const anyStock = hasAnyStock(p.key);
         const cartItem = cart.find(i => i.cartKey === `${p.key}-${activeCut}`);
         const left = limited ? Math.max(0, maxStock - (cartItem ? cartItem.qty : 0)) : Infinity;
-        const canAdd = !woodNA && !isNotAvailableCut && Boolean(selectedCut) && (!limited || left > 0) && !crateFull;
+        const canAdd = !woodNA && Boolean(selectedCut) && (!limited || left > 0) && !crateFull;
         const isBig = activeCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
 
         let btnLabel = 'Add';
         if (woodNA) btnLabel = 'N/A';
-        else if (isNotAvailableCut) btnLabel = 'Not Available';
         else if (!selectedCut) btnLabel = 'Choose Cut First';
         else if (limited && !anyStock) btnLabel = 'Out';
         else if (crateFull) btnLabel = 'Limit 10 Reached';
@@ -708,10 +695,6 @@
     function addToCart(key) {
       if (!selectedCut) {
         showNoticeMessage("please choose if you want 1x1cut or uncut", true);
-        return;
-      }
-      if (selectedCut === 'Not Available') {
-        showNoticeMessage("Not Available is selected for all woods", true);
         return;
       }
       if (isWoodNA(key, selectedCut)) {
@@ -843,15 +826,11 @@
         showNoticeMessage("please choose if you want 1x1cut or uncut", true);
         return;
       }
-      if (selectedCut === 'Not Available') {
-        showNoticeMessage("Not Available is selected for all woods", true);
-        return;
-      }
       if (cart.length === 0) return;
 
       const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       const lines = cart.map(i => {
-        const code = i.cut === 'Uncut' ? 'UNCUT' : (i.cut === 'Not Available' ? 'N/A' : '1x1CUT');
+        const code = i.cut === 'Uncut' ? 'UNCUT' : '1x1CUT';
         return `${i.qty}x ${i.name} [${code}] - ${formatLB(i.price * i.qty)}`;
       }).join("\n");
       const receipt = `${lines}\nTotal: ${formatLB(total)}`;
