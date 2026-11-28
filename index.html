@@ -258,7 +258,21 @@
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
-    .card-top img { width: 100%; height: 100%; object-fit: cover; }
+    .card-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.24s ease;
+    }
+    .card:hover .card-top img {
+      transform: scale(1.04);
+    }
+    .card-top img.big-plank {
+      transform: scale(1.12);
+    }
+    .card:hover .card-top img.big-plank {
+      transform: scale(1.16);
+    }
 
     .plank-3d {
       width: 130px;
@@ -308,8 +322,6 @@
       margin-bottom: 0.3rem;
       min-height: 1.15rem;
     }
-    .stock-text { font-size: 0.78rem; font-weight: 700; color: var(--wood-mid); }
-    .stock-none { color: #c83232; }
     .wiki-link {
       font-size: 0.75rem;
       font-weight: 600;
@@ -323,14 +335,48 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
       color: var(--wood-dark);
     }
     .card-cut-label {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    /* Stock Breakdown for 1x1Cut & Uncut */
+    .stock-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
       margin-bottom: 0.65rem;
+    }
+    .stock-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.38rem 0.5rem;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .stock-pill-label {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.69rem;
+    }
+    .stock-pill-val {
+      font-weight: 800;
+      color: var(--wood-dark);
+      font-size: 0.78rem;
+    }
+    .stock-pill-val.zero {
+      color: #c83232;
+    }
+    .stock-pill-val.unlimited {
+      color: var(--forest);
     }
 
     /* Hidden Until Cut Option Clicked, Clickable Box, Closed by Default */
@@ -636,11 +682,11 @@
     //    Any wood NOT listed in STOCK has unlimited stock.
     // =========================================================================
     const STOCK = {
-      "Phantom":   [0,  0]
-      "Sinister":  [5,  0]
-      "Spooky":    [5,  0]
-      "Bluespruce":[5, 0]
-      "Maple":     [50, 10]
+      "Phantom":     [0, 0],
+      "Sinister":    [5, 0],
+      "Spooky":      [5, 0],
+      "Blue Spruce": [5, 0],
+      "Maple":       [50, 10]
     };
 
     // =========================================================================
@@ -661,123 +707,148 @@
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
+    // =========================================================================
+    // 3. WOOD IMAGES: Put an image URL or local file path in `image` for any
+    //    wood. If left empty ("") or if an image fails to load, the 3D plank
+    //    SVG automatically shows instead.
+    // =========================================================================
     const products = [
       {
         key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000,
+        image: "",
         top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil",
         desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000,
+        image: "",
         top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000,
+        image: "",
         top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000,
+        image: "",
         top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000,
+        image: "",
         top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)."
       },
       {
         key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)."
       },
       {
         key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000,
+        image: "",
         top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
       },
       {
         key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)."
       },
       {
         key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000,
+        image: "",
         top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)."
       },
       {
         key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: " Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)."
       },
       {
         key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)."
       },
       {
         key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000,
+        image: "",
         top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
       },
       {
         key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000,
+        image: "",
         top: "#694028", left: "#452817", right: "#573420", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)."
       },
       {
         key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000,
+        image: "",
         top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)."
       },
       {
         key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000,
+        image: "",
         top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
       },
       {
         key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000,
+        image: "",
         top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)."
       },
       {
         key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000,
+        image: "",
         top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
       },
       {
         key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000,
+        image: "",
         top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)."
       },
       {
         key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000,
+        image: "",
         top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood",
         desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).",
         descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)."
@@ -812,6 +883,13 @@
       if (!hasLimitedStock(key)) return Infinity;
       const pair = STOCK[key] || [0, 0];
       return cut === 'Uncut' ? (pair[1] || 0) : (pair[0] || 0);
+    }
+
+    function getRemainingCutStock(key, cut) {
+      if (!hasLimitedStock(key)) return Infinity;
+      const base = getStock(key, cut);
+      const inCart = cart.find(i => i.cartKey === `${key}-${cut}`);
+      return Math.max(0, base - (inCart ? inCart.qty : 0));
     }
 
     function hasAnyStock(key) {
@@ -927,6 +1005,20 @@
       `;
     }
 
+    function renderWoodVisual(p, isBig) {
+      if (p.image && p.image.trim() !== '') {
+        return `
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            class="${isBig ? 'big-plank' : ''}"
+            onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(generatePlankSVG(p, isBig))}')"
+          >
+        `;
+      }
+      return generatePlankSVG(p, isBig);
+    }
+
     function getPrice(product, cut) {
       return cut === 'Uncut' ? Math.round(product.price * UNCUT_MULTIPLIER) : product.price;
     }
@@ -952,6 +1044,20 @@
       renderProducts();
     }
 
+    function formatCutStockText(key, cut) {
+      if (isWoodNA(key, cut)) {
+        return { text: 'N/A', cls: 'zero' };
+      }
+      if (!hasLimitedStock(key)) {
+        return { text: 'Unlimited', cls: 'unlimited' };
+      }
+      const rem = getRemainingCutStock(key, cut);
+      if (rem <= 0) {
+        return { text: '0 (Out)', cls: 'zero' };
+      }
+      return { text: `${rem}`, cls: '' };
+    }
+
     function renderProducts() {
       const search = document.getElementById('search-input').value.toLowerCase();
       const grid = document.getElementById('product-grid');
@@ -974,7 +1080,9 @@
         const canAdd = !woodNA && Boolean(selectedCut) && (!limited || left > 0) && !crateFull;
         const isBig = activeCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
-        const isZeroStock = limited && (maxStock === 0 || left === 0);
+
+        const cut1x1Stock = formatCutStockText(p.key, '1x1Cut');
+        const cutUncutStock = formatCutStockText(p.key, 'Uncut');
 
         const descLabel = selectedCut === 'Uncut' ? 'Description about Uncut' : 'Description about 1x1cut';
         const descText = selectedCut === 'Uncut' ? p.descUncut : p.desc1x1;
@@ -997,25 +1105,28 @@
         else if (crateFull) btnLabel = 'Limit 10 Reached';
         else if (limited && left === 0) btnLabel = 'Out of Stock';
 
-        const stockBadgeHtml = limited
-          ? (isZeroStock
-              ? `<span class="stock-text stock-none">Out of Stock</span>`
-              : `<span class="stock-text">Stock: ${left}</span>`)
-          : '';
-
         return `
           <div class="card ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="card-top">
               <span class="condition-badge ${badgeClass}">${p.tag}</span>
-              ${p.image ? `<img src="${p.image}" alt="${p.name}">` : generatePlankSVG(p, isBig)}
+              ${renderWoodVisual(p, isBig)}
             </div>
             <div class="card-body">
               <div class="card-top-row">
-                ${stockBadgeHtml}
                 <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
               </div>
               <h3 class="card-title">${p.name}</h3>
               <div class="card-cut-label">Cut: ${selectedCut ? selectedCut : 'Not selected'}</div>
+              <div class="stock-breakdown">
+                <div class="stock-pill">
+                  <span class="stock-pill-label">1x1Cut Stock</span>
+                  <span class="stock-pill-val ${cut1x1Stock.cls}">${cut1x1Stock.text}</span>
+                </div>
+                <div class="stock-pill">
+                  <span class="stock-pill-label">Uncut Stock</span>
+                  <span class="stock-pill-val ${cutUncutStock.cls}">${cutUncutStock.text}</span>
+                </div>
+              </div>
               ${descBoxHtml}
               <div class="card-price">${formatLB(price)}</div>
               <button class="add-btn" ${canAdd ? '' : 'disabled'} onclick="addToCart('${p.key}')">
@@ -1210,5 +1321,7 @@
   </script>
 </body>
 </html>
+
+
 
 
