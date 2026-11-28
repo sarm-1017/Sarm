@@ -717,7 +717,7 @@
   <div id="store-content">
     <section class="hero">
       <h1>Sarm's Wood Store</h1>
-      <p>Choose <strong>1x1Cut</strong> or <strong>Uncut</strong> on the side panel, pick wood (max 10 per person), copy &amp; paste order on <strong>My Post</strong>.</p>
+      <p>Choose <strong>1x1Cut</strong> or <strong>Uncut</strong> on the Cut Selection , copy &amp; paste order on <strong>My Post</strong>.</p>
     </section>
 
     <div class="controls">
@@ -737,7 +737,7 @@
         <p>selection:</p>
         <button type="button" class="cut-option-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
         <button type="button" class="cut-option-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
-        <div class="cut-status" id="cut-status">please choose cut selection</div>
+        <div class="cut-status" id="cut-status">please choose cut options</div>
       </aside>
 
       <main class="container" style="padding: 0;">
@@ -796,7 +796,7 @@
         </div>
       </div>
       <div class="cart-items" id="cart-items">
-        <div class="cart-notice" id="cart-notice">please choose cut option</div>
+        <div class="cart-notice" id="cart-notice">please choose cut options</div>
         <div id="cart-items-list"></div>
       </div>
       <div class="cart-footer">
@@ -836,7 +836,7 @@
 
     const MAX_PER_PERSON = 10;
     const UNCUT_MULTIPLIER = 3;
-    const AUTO_CLOSE_SECONDS = 10;
+    const AUTO_CLOSE_SECONDS = 30;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
@@ -1189,7 +1189,7 @@
       shakeCartHeartbeat();
 
       if (!selectedCut) {
-        showNoticeMessage("please choose if you want 1x1cut or uncut", true);
+        showNoticeMessage("please choose on (cut selection) if you want 1x1cut or uncut", true);
         return;
       }
       if (isWoodNA(key, selectedCut)) {
