@@ -446,7 +446,7 @@
 
     const MAX_PER_PERSON = 10;
     const UNCUT_MULTIPLIER = 3;
-    const AUTO_CLOSE_SECONDS = 3;
+    const AUTO_CLOSE_SECONDS = 10;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
@@ -653,16 +653,19 @@
         const canAdd = !woodNA && Boolean(selectedCut) && (!limited || left > 0) && !crateFull;
         const isBig = activeCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
+        const isZeroStock = limited && (maxStock === 0 || left === 0);
 
         let btnLabel = 'Add';
         if (woodNA) btnLabel = 'N/A';
         else if (!selectedCut) btnLabel = 'Choose Cut First';
-        else if (limited && !anyStock) btnLabel = 'Out';
+        else if (limited && maxStock === 0) btnLabel = 'Out of Stock';
         else if (crateFull) btnLabel = 'Limit 10 Reached';
-        else if (limited && left === 0) btnLabel = 'Max in Crate';
+        else if (limited && left === 0) btnLabel = 'Out of Stock';
 
         const stockBadgeHtml = limited
-          ? `<span class="stock-text ${left === 0 ? 'stock-none' : ''}">Stock: ${left}</span>`
+          ? (isZeroStock
+              ? `<span class="stock-text stock-none">Out of Stock</span>`
+              : `<span class="stock-text">Stock: ${left}</span>`)
           : '';
 
         return `
@@ -871,5 +874,4 @@
   </script>
 </body>
 </html>
-
 
