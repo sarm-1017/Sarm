@@ -1078,6 +1078,10 @@
       return `${compactNum(amount)} LB`;
     }
 
+    function formatReceiptAmount(amount) {
+      return compactNum(amount);
+    }
+
     function setFilter(filter, btn) {
       currentFilter = filter;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1334,10 +1338,11 @@
 
       const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       const lines = cart.map(i => {
-        const code = i.cut === 'Uncut' ? 'UNCUT' : '1x1CUT';
-        return `${i.qty}x ${i.name} [${code}] - ${formatLB(i.price * i.qty)}`;
+        const woodLabel = i.key.toLowerCase();
+        const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
+        return `  - __${qtyPrefix}${woodLabel}  =${formatReceiptAmount(i.price * i.qty)}__`;
       }).join("\n");
-      const receipt = `${lines}\nTotal: ${formatLB(total)}`;
+      const receipt = `- Order\n${lines}\n\n-# Total :  ${formatLB(total)}.\n||@sarm1017||`;
 
       document.getElementById('receipt-text').value = receipt;
       document.getElementById('copy-btn').innerText = "Copy Again";
@@ -1376,6 +1381,7 @@
   </script>
 </body>
 </html>
+
 
 
 
