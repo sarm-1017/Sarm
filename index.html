@@ -195,9 +195,12 @@
       border-radius: 6px;
       text-transform: uppercase;
       z-index: 2;
+      border: 1px solid rgba(0,0,0,0.12);
     }
-    .cond-truckload { background: #dcfce7; color: #166534; }
-    .cond-seasonal { background: #f3e8ff; color: #6b21a8; }
+    .cond-common { background: #ffffff; color: #1f2937; }
+    .cond-rare { background: #22c55e; color: #ffffff; }
+    .cond-unique { background: #ef4444; color: #ffffff; }
+    .cond-seasonal { background: #a855f7; color: #ffffff; }
 
     .card-body { padding: 1.1rem; flex-grow: 1; display: flex; flex-direction: column; }
     .card-top-row {
@@ -357,8 +360,10 @@
       <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
       <div class="filters">
         <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
+        <button class="filter-btn" onclick="setFilter('Common', this)">Common</button>
+        <button class="filter-btn" onclick="setFilter('Rare', this)">Rare</button>
+        <button class="filter-btn" onclick="setFilter('Unique', this)">Unique</button>
         <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
-        <button class="filter-btn" onclick="setFilter('Truckload', this)">Truckload</button>
       </div>
     </div>
 
@@ -432,27 +437,34 @@
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const products = [
-      { key: "Phantom",     name: "Phantom Wood",     wiki: "Phantom_Wood",     tag: "Unique", price: 2000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil" },
-      { key: "Sinister",    name: "Sinister Wood",    wiki: "Sinister_Wood",    tag: "Seasonal",  price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon" },
-      { key: "Spooky",      name: "Spooky Wood",      wiki: "Spooky_Wood",      tag: "Seasonal",  price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite" },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal",  price: 1000000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood" },
-      { key: "Maple",       name: "Maple Wood",       wiki: "Maple_Wood",       tag: "Seasonal",  price: 500000, top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood" },
-      { key: "Frost",       name: "Frost Wood",       wiki: "Frost_Wood",       tag: "Rare", price: 150000,  top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice" },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000,  top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon" },
-      { key: "Gold",        name: "Gold Wood",        wiki: "Gold_Wood",        tag: "Rare", price: 150000,  top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood" },
-      { key: "Zombie",      name: "Zombie Wood",      wiki: "Zombie_Wood",      tag: "Rare", price: 150000,  top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood" },
-      { key: "Volcano",     name: "Volcano Wood",     wiki: "Lava_Wood",        tag: "Common", price: 100000,  top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon" },
-      { key: "Palm",        name: "Palm Wood",        wiki: "Palm_Wood",        tag: "Rare", price: 150000,  top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood" },
-      { key: "Snowglow",    name: "Snowglow Wood",    wiki: "Snowglow_Wood",    tag: "Rare", price: 150000,  top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon" },
-      { key: "Koa",         name: "Koa Wood",         wiki: "Koa_Wood",         tag: "Rare", price: 200000,  top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood" },
-      { key: "Walnut",      name: "Walnut Wood",      wiki: "Walnut_Wood",      tag: "Rare", price: 150000,  top: "#694028", left: "#452817", right: "#573420", style: "wood" },
-      { key: "Fir",         name: "Fir Wood",         wiki: "Fir_Wood",         tag: "Common", price: 150000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Pine",        name: "Pine Wood",        wiki: "Pine_Wood",        tag: "Common", price: 150000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Birch",       name: "Birch Wood",       wiki: "Birch_Wood",       tag: "Common", price: 150000,  top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood" },
-      { key: "Cherry",      name: "Cherry Wood",      wiki: "Cherry_Wood",      tag: "Common", price: 100000,  top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood" },
-      { key: "Elm",         name: "Elm Wood",         wiki: "Elm_Wood",         tag: "Common", price: 100000,  top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood" },
-      { key: "Oak",         name: "Oak Wood",         wiki: "Oak_Wood",         tag: "Common", price: 150000,  top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood" }
+      { key: "Phantom",     name: "Phantom Wood",     wiki: "Phantom_Wood",     tag: "Unique",   price: 2000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil" },
+      { key: "Sinister",    name: "Sinister Wood",    wiki: "Sinister_Wood",    tag: "Seasonal", price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon" },
+      { key: "Spooky",      name: "Spooky Wood",      wiki: "Spooky_Wood",      tag: "Seasonal", price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite" },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood" },
+      { key: "Maple",       name: "Maple Wood",       wiki: "Maple_Wood",       tag: "Seasonal", price: 500000,  top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood" },
+      { key: "Frost",       name: "Frost Wood",       wiki: "Frost_Wood",       tag: "Rare",     price: 150000,  top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice" },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare",     price: 100000,  top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon" },
+      { key: "Gold",        name: "Gold Wood",        wiki: "Gold_Wood",        tag: "Rare",     price: 150000,  top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood" },
+      { key: "Zombie",      name: "Zombie Wood",      wiki: "Zombie_Wood",      tag: "Rare",     price: 150000,  top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood" },
+      { key: "Volcano",     name: "Volcano Wood",     wiki: "Lava_Wood",        tag: "Common",   price: 100000,  top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon" },
+      { key: "Palm",        name: "Palm Wood",        wiki: "Palm_Wood",        tag: "Rare",     price: 150000,  top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood" },
+      { key: "Snowglow",    name: "Snowglow Wood",    wiki: "Snowglow_Wood",    tag: "Rare",     price: 150000,  top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon" },
+      { key: "Koa",         name: "Koa Wood",         wiki: "Koa_Wood",         tag: "Rare",     price: 200000,  top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood" },
+      { key: "Walnut",      name: "Walnut Wood",      wiki: "Walnut_Wood",      tag: "Rare",     price: 150000,  top: "#694028", left: "#452817", right: "#573420", style: "wood" },
+      { key: "Fir",         name: "Fir Wood",         wiki: "Fir_Wood",         tag: "Common",   price: 150000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
+      { key: "Pine",        name: "Pine Wood",        wiki: "Pine_Wood",        tag: "Common",   price: 150000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
+      { key: "Birch",       name: "Birch Wood",       wiki: "Birch_Wood",       tag: "Common",   price: 150000,  top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood" },
+      { key: "Cherry",      name: "Cherry Wood",      wiki: "Cherry_Wood",      tag: "Common",   price: 100000,  top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood" },
+      { key: "Elm",         name: "Elm Wood",         wiki: "Elm_Wood",         tag: "Common",   price: 100000,  top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood" },
+      { key: "Oak",         name: "Oak Wood",         wiki: "Oak_Wood",         tag: "Common",   price: 150000,  top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood" }
     ];
+
+    const TAG_CLASSES = {
+      Common: "cond-common",
+      Rare: "cond-rare",
+      Unique: "cond-unique",
+      Seasonal: "cond-seasonal"
+    };
 
     let currentFilter = 'All';
     let selectedCut = '';
@@ -617,6 +629,7 @@
         const left = limited ? Math.max(0, maxStock - (cartItem ? cartItem.qty : 0)) : Infinity;
         const canAdd = (!limited || left > 0) && !crateFull;
         const isBig = activeCut === 'Uncut';
+        const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
 
         let btnLabel = 'Add';
         if (!selectedCut) btnLabel = 'Choose Cut First';
@@ -631,7 +644,7 @@
         return `
           <div class="card ${anyStock ? '' : 'sold-out'}">
             <div class="card-top">
-              <span class="condition-badge ${p.tag === 'Seasonal' ? 'cond-seasonal' : 'cond-truckload'}">${p.tag}</span>
+              <span class="condition-badge ${badgeClass}">${p.tag}</span>
               ${p.image ? `<img src="${p.image}" alt="${p.name}">` : generatePlankSVG(p, isBig)}
             </div>
             <div class="card-body">
@@ -830,6 +843,7 @@
   </script>
 </body>
 </html>
+
 
 
 
