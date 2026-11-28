@@ -424,14 +424,14 @@
     // limited [1x1Cut, Uncut] stock. All other woods are infinite.
     // =========================================================================
     const STOCK = {
-      "Phantom": [3, 2],
-      "Sinister": [1, 1],
-      "Spooky":  [2, 1],
-      "Maple":   [3, 1]
+      "Phantom": [0, 0],
+      "Sinister": [2, 0],
+      "Spooky":  [2, ],
+      "Maple":   [5, 15]
     };
 
     const MAX_PER_PERSON = 10;
-    const UNCUT_MULTIPLIER = 1.75;
+    const UNCUT_MULTIPLIER = 3;
     const AUTO_CLOSE_SECONDS = 3;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
@@ -500,7 +500,7 @@
     }
 
     function showMissingCutMessage() {
-      const msg = "please choose if you want 1x1cut or uncut";
+      const msg = "please choose cut selection";
       const statusEl = document.getElementById('cut-status');
       if (statusEl) {
         statusEl.textContent = msg;
