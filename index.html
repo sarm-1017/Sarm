@@ -227,6 +227,10 @@
     }
     .modal-box h3 { margin-bottom: 0.4rem; color: var(--wood-dark); }
     .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .autoclose-note {
+      font-size: 0.82rem; font-weight: 700; color: var(--forest);
+      margin-bottom: 0.7rem;
+    }
     .receipt-preview {
       width: 100%; height: 150px; background: #f8fafc; border: 1px solid #cbd5e1;
       border-radius: 8px; padding: 0.7rem; font-family: monospace; font-size: 0.85rem;
@@ -242,6 +246,38 @@
       background: #e2e8f0; color: #1e293b; border: none; padding: 0.65rem;
       border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
     }
+
+    /* Store Closed Screen */
+    .closed-screen {
+      display: none;
+      min-height: 75vh;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .closed-screen.open { display: flex; }
+    .closed-card {
+      background: white;
+      max-width: 420px;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      border-radius: 14px;
+      border: 1px solid #e5e0d8;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .closed-card h2 { color: var(--wood-dark); margin-bottom: 0.5rem; }
+    .closed-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .reopen-btn {
+      background: var(--wood-dark);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .reopen-btn:hover { background: var(--forest); }
   </style>
 </head>
 <body>
@@ -251,24 +287,34 @@
     <button class="cart-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>/10)</button>
   </header>
 
-  <section class="hero">
-    <h1>Sarm's Wood Store</h1>
-    <p>Pick wood, choose <strong>SingleUnitCut</strong> or <strong>BigSizePlank</strong> (max 10 per person), copy &amp; paste order in my post.</p>
-  </section>
+  <div id="store-content">
+    <section class="hero">
+      <h1>Sarm's Wood Store</h1>
+      <p>Pick wood, choose <strong>SingleUnitCut</strong> or <strong>BigSizePlank</strong> (max 10 per person), copy &amp; paste order in DM.</p>
+    </section>
 
-  <div class="controls">
-    <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
-    <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
-      <button class="filter-btn" onclick="setFilter('SingleUnitCut', this)">SingleUnitCut</button>
-      <button class="filter-btn" onclick="setFilter('BigSizePlank', this)">BigSizePlank</button>
-      <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
+    <div class="controls">
+      <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
+        <button class="filter-btn" onclick="setFilter('SingleUnitCut', this)">SingleUnitCut</button>
+        <button class="filter-btn" onclick="setFilter('BigSizePlank', this)">BigSizePlank</button>
+        <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
+      </div>
     </div>
+
+    <main class="container">
+      <div class="product-grid" id="product-grid"></div>
+    </main>
   </div>
 
-  <main class="container">
-    <div class="product-grid" id="product-grid"></div>
-  </main>
+  <div class="closed-screen" id="closed-screen">
+    <div class="closed-card">
+      <h2>🔒 Store Closed</h2>
+      <p>Order copied. Paste it in DM to finish your trade.</p>
+      <button class="reopen-btn" onclick="reopenStore()">Reopen Store</button>
+    </div>
+  </div>
 
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-drawer">
@@ -283,7 +329,7 @@
       <div class="cart-footer">
         <div class="total-row">
           <span>Total:</span>
-          <span id="cart-total">$0 LB</span>
+          <span id="cart-total">0 LB</span>
         </div>
         <button class="checkout-btn" onclick="generateOrder()">Copy Order</button>
       </div>
@@ -293,11 +339,12 @@
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
       <h3>Copied!</h3>
-      <p>Paste this to my post:</p>
+      <p>Paste this in DM to order:</p>
+      <div class="autoclose-note" id="autoclose-countdown"></div>
       <textarea id="receipt-text" class="receipt-preview" readonly onclick="this.select()"></textarea>
       <div class="modal-actions">
         <button id="copy-btn" class="btn-copy-primary" onclick="copyReceiptAgain()">Copy Again</button>
-        <button class="btn-close-modal" onclick="closeModal()">Close</button>
+        <button class="btn-close-modal" onclick="closeStoreNow()">Close Now</button>
       </div>
     </div>
   </div>
@@ -308,43 +355,44 @@
     // limited [SingleUnitCut, BigSizePlank] stock. All other woods are infinite.
     // =========================================================================
     const STOCK = {
-      "Phantom": [0, 0],
-      "Sinister": [2, 0],
-      "Spooky":  [2, 0],
-      "Maple":   [5, 15]
+      "Phantom": [3, 2],
+      "Sinister": [1, 1],
+      "Spooky":  [2, 1],
+      "Maple":   [3, 1]
     };
 
     const MAX_PER_PERSON = 10;
-    const BSP_MULTIPLIER = 3;
+    const BSP_MULTIPLIER = 1.75;
+    const AUTO_CLOSE_SECONDS = 3;
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    // Isometric 3D Plank colors (top, left, right faces) matched from LT2 plank charts
     const products = [
-      { key: "Phantom",     name: "Phantom Wood",     wiki: "Phantom_Wood",     tag: "Truckload", price: 1000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil" },
-      { key: "Sinister",    name: "Sinister Wood",    wiki: "Sinister_Wood",    tag: "Seasonal",  price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon" },
-      { key: "Spooky",      name: "Spooky Wood",      wiki: "Spooky_Wood",      tag: "Seasonal",  price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite" },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal",  price: 1500000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood" },
-      { key: "Maple",       name: "Maple Wood",       wiki: "Maple_Wood",       tag: "Seasonal",  price: 500000, top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood" },
-      { key: "Frost",       name: "Frost Wood",       wiki: "Frost_Wood",       tag: "Truckload", price: 200000,  top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice" },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Truckload", price: 200000,  top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon" },
-      { key: "Gold",        name: "Gold Wood",        wiki: "Gold_Wood",        tag: "Truckload", price: 100000,  top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood" },
-      { key: "Zombie",      name: "Zombie Wood",      wiki: "Zombie_Wood",      tag: "Truckload", price: 100000,  top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood" },
-      { key: "Volcano",     name: "Volcano Wood",     wiki: "Lava_Wood",        tag: "Truckload", price: 100000,  top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon" },
-      { key: "Palm",        name: "Palm Wood",        wiki: "Palm_Wood",        tag: "Truckload", price: 200000,  top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood" },
-      { key: "Snowglow",    name: "Snowglow Wood",    wiki: "Snowglow_Wood",    tag: "Truckload", price: 200000,  top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon" },
-      { key: "Koa",         name: "Koa Wood",         wiki: "Koa_Wood",         tag: "Truckload", price: 200000,  top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood" },
-      { key: "Walnut",      name: "Walnut Wood",      wiki: "Walnut_Wood",      tag: "Truckload", price: 150000,  top: "#694028", left: "#452817", right: "#573420", style: "wood" },
-      { key: "Fir",         name: "Fir Wood",         wiki: "Fir_Wood",         tag: "Truckload", price: 100000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Pine",        name: "Pine Wood",        wiki: "Pine_Wood",        tag: "Truckload", price: 100000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
-      { key: "Birch",       name: "Birch Wood",       wiki: "Birch_Wood",       tag: "Truckload", price: 150000,  top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood" },
-      { key: "Cherry",      name: "Cherry Wood",      wiki: "Cherry_Wood",      tag: "Truckload", price: 150000,  top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood" },
-      { key: "Elm",         name: "Elm Wood",         wiki: "Elm_Wood",         tag: "Truckload", price: 100000,  top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood" },
-      { key: "Oak",         name: "Oak Wood",         wiki: "Oak_Wood",         tag: "Truckload", price: 150000,  top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood" }
+      { key: "Phantom",     name: "Phantom Wood",     wiki: "Phantom_Wood",     tag: "Truckload", price: 150000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil" },
+      { key: "Sinister",    name: "Sinister Wood",    wiki: "Sinister_Wood",    tag: "Seasonal",  price: 500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon" },
+      { key: "Spooky",      name: "Spooky Wood",      wiki: "Spooky_Wood",      tag: "Seasonal",  price: 400000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite" },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal",  price: 180000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood" },
+      { key: "Maple",       name: "Maple Wood",       wiki: "Maple_Wood",       tag: "Seasonal",  price: 140000, top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood" },
+      { key: "Frost",       name: "Frost Wood",       wiki: "Frost_Wood",       tag: "Truckload", price: 95000,  top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice" },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Truckload", price: 85000,  top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon" },
+      { key: "Gold",        name: "Gold Wood",        wiki: "Gold_Wood",        tag: "Truckload", price: 65000,  top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood" },
+      { key: "Zombie",      name: "Zombie Wood",      wiki: "Zombie_Wood",      tag: "Truckload", price: 60000,  top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood" },
+      { key: "Volcano",     name: "Volcano Wood",     wiki: "Lava_Wood",        tag: "Truckload", price: 45000,  top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon" },
+      { key: "Palm",        name: "Palm Wood",        wiki: "Palm_Wood",        tag: "Truckload", price: 50000,  top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood" },
+      { key: "Snowglow",    name: "Snowglow Wood",    wiki: "Snowglow_Wood",    tag: "Truckload", price: 55000,  top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon" },
+      { key: "Koa",         name: "Koa Wood",         wiki: "Koa_Wood",         tag: "Truckload", price: 35000,  top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood" },
+      { key: "Walnut",      name: "Walnut Wood",      wiki: "Walnut_Wood",      tag: "Truckload", price: 25000,  top: "#694028", left: "#452817", right: "#573420", style: "wood" },
+      { key: "Fir",         name: "Fir Wood",         wiki: "Fir_Wood",         tag: "Truckload", price: 25000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
+      { key: "Pine",        name: "Pine Wood",        wiki: "Pine_Wood",        tag: "Truckload", price: 25000,  top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood" },
+      { key: "Birch",       name: "Birch Wood",       wiki: "Birch_Wood",       tag: "Truckload", price: 20000,  top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood" },
+      { key: "Cherry",      name: "Cherry Wood",      wiki: "Cherry_Wood",      tag: "Truckload", price: 18000,  top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood" },
+      { key: "Elm",         name: "Elm Wood",         wiki: "Elm_Wood",         tag: "Truckload", price: 15000,  top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood" },
+      { key: "Oak",         name: "Oak Wood",         wiki: "Oak_Wood",         tag: "Truckload", price: 12000,  top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood" }
     ];
 
     let currentFilter = 'All';
     let selectedCuts = {};
     let cart = [];
+    let autoCloseTimer = null;
 
     products.forEach(p => { selectedCuts[p.key] = 'SingleUnitCut'; });
 
@@ -353,7 +401,6 @@
         ? `style="filter: drop-shadow(0 0 8px ${p.top});"`
         : '';
 
-      // Isometric 3D rectangular block matching LT2 wiki plank renders
       let extraOverlay = '';
       if (p.style === 'foil') {
         extraOverlay = `
@@ -377,11 +424,8 @@
       return `
         <svg class="plank-3d ${isBig ? 'big-plank' : ''}" viewBox="0 0 106 96" aria-label="${p.name} plank">
           <g ${glowStyle}>
-            <!-- Top face -->
             <polygon points="62,18 96,38 44,68 10,48" fill="${p.top}"/>
-            <!-- Left front face -->
             <polygon points="10,48 44,68 44,86 10,66" fill="${p.left}"/>
-            <!-- Right front face -->
             <polygon points="44,68 96,38 96,56 44,86" fill="${p.right}"/>
             ${extraOverlay}
           </g>
@@ -409,8 +453,18 @@
       return cut === 'BigSizePlank' ? Math.round(product.price * BSP_MULTIPLIER) : product.price;
     }
 
+    function compactNum(amount) {
+      if (amount >= 1000000) {
+        return `${Number((amount / 1000000).toFixed(2))}m`;
+      }
+      if (amount >= 1000) {
+        return `${Number((amount / 1000).toFixed(2))}k`;
+      }
+      return `${amount}`;
+    }
+
     function formatLB(amount) {
-      return `$${amount.toLocaleString()} LB`;
+      return `${compactNum(amount)} LB`;
     }
 
     function setFilter(filter, btn) {
@@ -564,7 +618,7 @@
         <div class="cart-item">
           <div>
             <h4>${item.name} [${item.cut}]</h4>
-            <span style="font-size:0.82rem;color:#6b7280;">$${item.price.toLocaleString()} LB</span>
+            <span style="font-size:0.82rem;color:#6b7280;">${formatLB(item.price)}</span>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty('${item.cartKey}', -1)">-</button>
@@ -580,42 +634,81 @@
       document.getElementById('cart-overlay').classList.toggle('open');
     }
 
+    function startAutoCloseCountdown() {
+      if (autoCloseTimer) clearInterval(autoCloseTimer);
+      let remaining = AUTO_CLOSE_SECONDS;
+      const note = document.getElementById('autoclose-countdown');
+      note.innerText = `Closing store in ${remaining}s...`;
+
+      autoCloseTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          closeStoreNow();
+        } else {
+          note.innerText = `Closing store in ${remaining}s...`;
+        }
+      }, 1000);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const temp = document.getElementById('receipt-text');
+        temp.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        return false;
+      }
+    }
+
     async function generateOrder() {
       if (cart.length === 0) return;
       const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       const lines = cart.map(i => {
         const code = i.cut === 'BigSizePlank' ? 'BSP' : 'SUP';
-        return `${i.qty}x ${i.name} [${code}] - $${(i.price * i.qty).toLocaleString()} LB`;
+        return `${i.qty}x ${i.name} [${code}] - ${formatLB(i.price * i.qty)}`;
       }).join("\n");
-      const receipt = `${lines}\nTotal: $${total.toLocaleString()} LB`;
+      const receipt = `${lines}\nTotal: ${formatLB(total)}`;
 
       document.getElementById('receipt-text').value = receipt;
       document.getElementById('copy-btn').innerText = "Copy Again";
 
-      try { await navigator.clipboard.writeText(receipt); } catch (e) {}
+      await copyToClipboard(receipt);
 
       toggleCart();
       document.getElementById('order-modal').classList.add('open');
+      startAutoCloseCountdown();
     }
 
     async function copyReceiptAgain() {
       const textarea = document.getElementById('receipt-text');
       const btn = document.getElementById('copy-btn');
-      try {
-        await navigator.clipboard.writeText(textarea.value);
-        btn.innerText = "Copied!";
-      } catch (e) {
-        textarea.select();
-        document.execCommand('copy');
-        btn.innerText = "Copied!";
-      }
+      await copyToClipboard(textarea.value);
+      btn.innerText = "Copied!";
+      startAutoCloseCountdown();
     }
 
-    function closeModal() {
+    function closeStoreNow() {
+      if (autoCloseTimer) {
+        clearInterval(autoCloseTimer);
+        autoCloseTimer = null;
+      }
       document.getElementById('order-modal').classList.remove('open');
+      document.getElementById('store-content').style.display = 'none';
+      document.getElementById('closed-screen').classList.add('open');
       cart = [];
       updateCartUI();
       renderProducts();
+    }
+
+    function reopenStore() {
+      if (autoCloseTimer) {
+        clearInterval(autoCloseTimer);
+        autoCloseTimer = null;
+      }
+      document.getElementById('closed-screen').classList.remove('open');
+      document.getElementById('store-content').style.display = '';
     }
 
     renderProducts();
@@ -623,3 +716,4 @@
   </script>
 </body>
 </html>
+
