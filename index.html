@@ -2513,31 +2513,17 @@
       return false;
     }
 
-    function getFirstAvailableOption(item) {
-      return ITEM_OPTIONS.find(opt => !isItemOptionBlocked(item, opt)) || '';
-    }
-
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
-      return getFirstAvailableOption(item);
+      return '';
     }
 
     function getItemDisplayPrice(item, chosenOption) {
       if (chosenOption && !isItemOptionBlocked(item, chosenOption)) {
         return getItemOptionPrice(item, chosenOption);
       }
-      const availablePrices = ITEM_OPTIONS
-        .filter(opt => !isItemOptionBlocked(item, opt))
-        .map(opt => getItemOptionPrice(item, opt))
-        .filter(price => price > 0);
-      if (availablePrices.length > 0) {
-        return Math.min(...availablePrices);
-      }
-      const anyPrices = ITEM_OPTIONS
-        .map(opt => getItemOptionPrice(item, opt))
-        .filter(price => price > 0);
-      return anyPrices.length > 0 ? Math.min(...anyPrices) : 0;
+      return 0;
     }
 
     function setItemCategory(category, btn) {
@@ -2545,18 +2531,17 @@
       document.querySelectorAll('#item-filters .filter-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
 
-      if (category === 'All') {
-        selectedItemOptions = {};
-        itemDraftQty = {};
-        itemEntryErrors = {};
-      } else if (category === 'Gift' || category === 'Box' || category === 'Loose') {
+      selectedItemOptions = {};
+      itemDraftQty = {};
+      itemEntryErrors = {};
+
+      if (category === 'Gift' || category === 'Box' || category === 'Loose') {
         ITEMS.forEach((item, idx) => {
           if (!item || !item.name || !item.name.trim()) return;
           if (!isItemOptionBlocked(item, category)) {
             selectedItemOptions[idx] = category;
             const inCartQty = getItemOptionTotalInCart(idx, category);
             itemDraftQty[idx] = inCartQty > 0 ? String(inCartQty) : '';
-            delete itemEntryErrors[idx];
           }
         });
       }
@@ -3001,10 +2986,11 @@
         const unitPrice = getItemDisplayPrice(item, chosenOption);
 
         let stockLabel = 'Stock: N/A';
-        let stockZero = !hasOption;
+        let stockZero = true;
         if (hasOption && !isChosenBlocked) {
           if (!hasItemOptionLimitedStock(item, chosenOption)) {
             stockLabel = `Stock: Unlim`;
+            stockZero = false;
           } else {
             const rem = getItemRemainingStockForOption(item, idx, chosenOption);
             stockLabel = `Stock: ${rem}`;
@@ -3472,5 +3458,4 @@
   </script>
 </body>
 </html>
-
 
