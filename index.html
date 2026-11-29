@@ -690,9 +690,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-      padding: 0.3rem 0.45rem;
+      justify-content: flex-end;
+      padding: 0;
       overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
@@ -701,16 +700,20 @@
     }
 
     .plank-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-height: 58px;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.12);
+      transform-origin: center;
       display: block;
     }
 
     .plank-box-name {
       position: relative;
       z-index: 2;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1.15;
@@ -718,11 +721,12 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
+      max-width: calc(100% - 0.6rem);
+      margin-bottom: 0.32rem;
       padding: 0.16rem 0.5rem;
       border-radius: 8px;
-      background: rgba(4, 8, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 8, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .woodbox-sub-row {
@@ -1365,15 +1369,13 @@
       }
       .plank-stage {
         min-height: 82px;
-        padding: 0.24rem 0.3rem;
+        padding: 0;
         border-radius: 9px;
       }
-      .plank-img {
-        max-height: 48px;
-      }
       .plank-box-name {
-        font-size: 0.82rem;
-        padding: 0.14rem 0.4rem;
+        font-size: 0.8rem;
+        margin-bottom: 0.24rem;
+        padding: 0.12rem 0.38rem;
       }
       .card-box-total {
         font-size: 0.6rem;
@@ -3476,4 +3478,5 @@
   </script>
 </body>
 </html>
+
 
