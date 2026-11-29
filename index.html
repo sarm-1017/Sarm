@@ -48,28 +48,52 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Cyber Header */
+    /* Sticky Cyber Header: Far-Left Cart | Center ItemShop | Right Cut Selection & Controls */
     header {
-      background: rgba(5, 8, 20, 0.95);
+      background: rgba(5, 8, 20, 0.96);
       backdrop-filter: blur(12px);
       padding: 0.65rem 3%;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 1.5px solid rgba(0, 240, 255, 0.34);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.78);
+      gap: 0.6rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
       gap: 0.55rem;
+      justify-content: flex-start;
       flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 1.15rem;
+      gap: 0.38rem;
+      font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -81,14 +105,14 @@
       background: var(--cyan-dim);
       border: 1.5px solid var(--cyan);
       color: var(--cyan);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 6px;
       letter-spacing: 0.08em;
     }
 
-    /* Header Cut Mode Dock */
+    /* Header Cut Selection Dock */
     .header-cut-dock {
       background: #070d24;
       border: 1.5px solid var(--cyan);
@@ -97,7 +121,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .header-cut-dock:hover {
+      border-color: #ffffff;
+      box-shadow: 0 0 22px var(--cyan-glow);
     }
     .header-cut-dock.hidden {
       display: none;
@@ -155,11 +185,130 @@
       box-shadow: 0 0 14px var(--cyan-glow);
     }
 
-    .header-actions {
-      display: flex;
+    /* Cut Selection Popup with Slow Slide-Up Connecting to Cut Selection Dock */
+    .cut-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 460;
+      padding: 1rem;
+      transition: opacity 1.35s ease, background 1.35s ease, backdrop-filter 1.35s ease;
+    }
+    .cut-popup-overlay.open {
+      display: flex;
+    }
+    .cut-popup-overlay.sliding-out {
+      background: rgba(2, 5, 14, 0);
+      backdrop-filter: blur(0px);
+      pointer-events: none;
+    }
+    .cut-popup-card {
+      width: 100%;
+      max-width: 420px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18), transparent 62%),
+        linear-gradient(165deg, #0e183d 0%, #070d24 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      padding: 1.35rem 1.25rem;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 240, 255, 0.28);
+      text-align: center;
+      --slide-x: 0px;
+      --slide-y: 0px;
+      transform: translate(0px, 0px) scale(1);
+      opacity: 1;
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.35s ease-in;
+      will-change: transform, opacity;
+    }
+    .cut-popup-card.sliding-to-top-right {
+      transform: translate(var(--slide-x), var(--slide-y)) scale(0.35);
+      opacity: 0.22;
+    }
+    .cut-popup-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .cut-popup-card h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .cut-popup-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.05rem;
+    }
+    .cut-popup-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+    .cut-choice-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14rem;
+      transition: all 0.15s ease;
+    }
+    .cut-choice-btn small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cut-choice-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: #13204a;
+      transform: translateY(-1px);
+    }
+    .cut-choice-btn.selected {
+      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
+      color: #030b1c;
+      border-color: #ffffff;
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+    .cut-choice-btn.selected small {
+      color: #031526;
+    }
+    .cut-popup-dismiss {
+      width: 100%;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cut-popup-dismiss:hover {
+      color: #ffffff;
+      border-color: var(--cyan);
     }
 
     .header-total-badge {
@@ -215,57 +364,51 @@
       border-color: var(--cyan);
       color: var(--cyan);
     }
-    .nav-btn.store-switch-btn {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: var(--cyan-dim);
-    }
-    .nav-btn.store-switch-btn.active-mode {
-      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
+
+    /* Centered Standout ItemShop Button */
+    .itemshop-center-btn {
+      background: linear-gradient(135deg, #00f0ff 0%, #0077ff 100%);
       color: #030b1c;
-      border-color: #ffffff;
-    }
-
-    .crate-step-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      flex-wrap: wrap;
-    }
-
-    .copy-order-callout {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1.5px solid var(--cyan);
-      color: var(--cyan);
-      padding: 0.38rem 0.65rem;
-      border-radius: 9px;
-      font-size: 0.76rem;
+      border: 2px solid #b8f8ff;
+      min-height: 42px;
+      padding: 0.48rem 1.25rem;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
       font-weight: 900;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.48);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
       white-space: nowrap;
     }
-    .copy-order-arrow {
-      color: var(--emerald);
-      font-weight: 900;
+    .itemshop-center-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.72);
+    }
+    .itemshop-center-btn.active-mode {
+      background: linear-gradient(135deg, #ffd166 0%, #ff7b00 100%);
+      color: #180900;
+      border-color: #fff3c4;
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.55);
     }
 
     .cart-btn {
       background: linear-gradient(135deg, #00ff88 0%, #00c86b 100%);
       color: #03180e;
       border: 2px solid #b8ffde;
-      min-height: 38px;
+      min-height: 40px;
       padding: 0.48rem 1rem;
       border-radius: 10px;
       cursor: pointer;
       touch-action: manipulation;
       font-weight: 900;
       font-size: 0.9rem;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.4);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
       white-space: nowrap;
     }
@@ -400,7 +543,7 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
       gap: 0.85rem;
       align-items: start;
     }
@@ -441,55 +584,71 @@
     }
 
     .woodbox-hud {
-      background: rgba(4, 8, 22, 0.82);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
-      padding: 0.42rem 0.58rem 0.36rem;
+      background: rgba(4, 8, 22, 0.88);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      padding: 0.36rem 0.5rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
+      align-items: center;
+      justify-content: center;
       flex: 0 0 auto;
     }
-    .woodbox-hud-top {
-      display: flex;
+
+    .woodbox-top-price-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 0.25rem;
     }
-    .woodbox-hud-left {
-      display: flex;
+    .price-and-badges {
+      display: inline-flex;
       align-items: center;
-      gap: 0.28rem;
+      gap: 0.24rem;
       flex-wrap: wrap;
+      justify-self: start;
+    }
+    .card-price-top-center {
+      grid-column: 2;
+      justify-self: center;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1.05;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 0 14px var(--emerald-glow);
     }
 
     .card-cut-chip {
-      font-size: 0.6rem;
+      font-size: 0.54rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 1.5px 6px;
+      padding: 1.5px 5px;
       border-radius: 999px;
-      background: rgba(14, 22, 51, 0.9);
+      background: rgba(14, 22, 51, 0.92);
       border: 1px solid var(--border-strong);
-      color: var(--muted);
+      color: var(--amber);
       white-space: nowrap;
     }
     .card-cut-chip.active-cut {
       color: var(--cyan);
-      border-color: rgba(0, 240, 255, 0.5);
-      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.55);
+      background: rgba(0, 240, 255, 0.14);
     }
 
     .wiki-link {
-      font-size: 0.68rem;
+      grid-column: 3;
+      justify-self: end;
+      font-size: 0.62rem;
       font-weight: 800;
       color: var(--cyan);
       text-decoration: none;
       white-space: nowrap;
-      padding: 2px 6px;
+      padding: 1.5px 5px;
       border-radius: 6px;
-      background: rgba(0, 240, 255, 0.08);
-      border: 1px solid rgba(0, 240, 255, 0.24);
+      background: rgba(0, 240, 255, 0.09);
+      border: 1px solid rgba(0, 240, 255, 0.28);
     }
     .wiki-link:hover {
       background: var(--cyan);
@@ -497,10 +656,10 @@
     }
 
     .condition-badge {
-      font-size: 0.58rem;
+      font-size: 0.52rem;
       font-weight: 900;
-      letter-spacing: 0.05em;
-      padding: 1.5px 6px;
+      letter-spacing: 0.04em;
+      padding: 1.5px 5px;
       border-radius: 999px;
       text-transform: uppercase;
       white-space: nowrap;
@@ -510,19 +669,9 @@
     .cond-unique { background: rgba(255, 42, 133, 0.22); color: #ff85b8; border: 1px solid #ff2a85; }
     .cond-seasonal { background: rgba(255, 209, 102, 0.18); color: #ffe08a; border: 1px solid #ffd166; }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .woodbox-body {
       flex: 1 1 auto;
-      padding: 0.36rem 0.58rem 0.48rem;
+      padding: 0.34rem 0.52rem 0.44rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -530,73 +679,66 @@
       min-height: 0;
     }
 
-    .woodbox-showcase {
-      background: linear-gradient(135deg, rgba(6, 11, 28, 0.92) 0%, rgba(13, 23, 56, 0.85) 100%);
-      border: 1px solid rgba(0, 240, 255, 0.24);
-      border-radius: 11px;
-      padding: 0.32rem 0.48rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-
     .plank-stage {
-      width: 50px;
-      height: 44px;
-      border-radius: 9px;
-      background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.15), rgba(5, 9, 22, 0.72));
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .plank-3d {
-      width: 42px;
-      height: 36px;
-      display: block;
-      transition: transform 0.2s ease;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.8));
-    }
-    .plank-3d.big-plank {
-      transform: scale(1.14);
-    }
-
-    .woodbox-pricing {
-      flex: 1 1 auto;
+      position: relative;
+      width: 100%;
+      flex: 1.25 1 auto;
+      min-height: 92px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background-color: #070d24;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      gap: 0.06rem;
-      text-align: right;
+      gap: 0.2rem;
+      padding: 0.3rem 0.45rem;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .plank-stage.big-plank {
+      border-color: var(--cyan);
     }
 
-    .unit-price-tag {
-      font-size: 0.56rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cyan);
+    .plank-img {
+      width: 100%;
+      max-height: 58px;
+      object-fit: contain;
+      display: block;
     }
 
-    .card-price-center {
-      font-size: 1.28rem;
+    .plank-box-name {
+      position: relative;
+      z-index: 2;
+      font-size: 0.96rem;
       font-weight: 900;
-      color: var(--emerald);
-      line-height: 1.04;
-      text-shadow: 0 0 14px var(--emerald-glow);
+      color: #ffffff;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      padding: 0.16rem 0.5rem;
+      border-radius: 8px;
+      background: rgba(4, 8, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .woodbox-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
     }
 
     .card-box-total {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--muted);
-      padding: 1px 6px;
+      padding: 1.5px 8px;
       border-radius: 999px;
-      background: rgba(14, 22, 51, 0.8);
+      background: rgba(14, 22, 51, 0.85);
       border: 1px solid var(--border);
     }
     .card-box-total.active-total {
@@ -609,13 +751,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.3rem;
+      flex: 0 0 auto;
     }
 
     .stock-pill {
       background: rgba(6, 11, 28, 0.88);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.2rem 0.38rem;
+      padding: 0.18rem 0.38rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -625,13 +768,13 @@
     .stock-pill-label {
       font-weight: 800;
       color: var(--muted);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       text-transform: uppercase;
     }
     .stock-pill-val {
       font-weight: 900;
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
     .stock-pill-val.zero { color: var(--pink); }
     .stock-pill-val.unlimited { color: var(--emerald); }
@@ -639,7 +782,8 @@
     .woodbox-controls {
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.26rem;
+      flex: 0 0 auto;
     }
 
     .live-qty-row {
@@ -647,7 +791,7 @@
       grid-template-columns: 1.75fr 0.75fr 1.75fr;
       gap: 0.34rem;
       align-items: stretch;
-      height: 36px;
+      height: 34px;
     }
 
     .live-step-btn {
@@ -657,7 +801,7 @@
       border: 1.5px solid var(--border-strong);
       background: linear-gradient(180deg, #16234f 0%, #0e1736 100%);
       color: #ffffff;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
       line-height: 1;
       display: inline-flex;
@@ -696,7 +840,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       color: var(--text);
     }
@@ -706,14 +850,16 @@
     }
 
     .cutinfo-btn {
-      width: 100%;
-      height: 30px;
+      width: fit-content;
+      max-width: 100%;
+      height: 23px;
+      margin: 0 auto;
       background: rgba(0, 240, 255, 0.09);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      border-radius: 8px;
-      padding: 0 0.45rem;
-      font-size: 0.72rem;
-      font-weight: 900;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 6px;
+      padding: 0 0.42rem;
+      font-size: 0.62rem;
+      font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--cyan);
@@ -808,7 +954,7 @@
       cursor: pointer;
       touch-action: manipulation;
     }
-    .item-type-btn:hover:not(.blocked) {
+    .item-type-btn:hover {
       border-color: var(--cyan);
       color: var(--cyan);
     }
@@ -816,12 +962,6 @@
       background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
       color: #030b1c;
       border-color: #ffffff;
-    }
-    .item-type-btn.blocked {
-      border-color: var(--pink);
-      color: #ff85b8;
-      background: rgba(255, 42, 133, 0.12);
-      cursor: not-allowed;
     }
     .item-error-msg {
       min-height: 1.1rem;
@@ -1072,19 +1212,48 @@
       text-transform: uppercase;
     }
 
-    /* Phone-Specific Convenience Tuning */
+    /* Responsive / Phone Tuning */
+    @media (max-width: 900px) {
+      header {
+        grid-template-columns: 1fr 1fr;
+        padding: 0.5rem 2.5%;
+        gap: 0.42rem;
+      }
+      .header-left {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+      .header-center {
+        justify-content: flex-start;
+      }
+      .header-right {
+        justify-content: flex-end;
+      }
+    }
+
     @media (max-width: 640px) {
       header {
         padding: 0.5rem 2.5%;
         gap: 0.38rem;
       }
       .logo {
-        font-size: 0.98rem;
-        gap: 0.32rem;
+        font-size: 0.95rem;
+        gap: 0.3rem;
       }
       .logo-badge {
-        font-size: 0.58rem;
+        font-size: 0.56rem;
         padding: 1.5px 5px;
+      }
+      .cart-btn {
+        min-height: 36px;
+        padding: 0.36rem 0.72rem;
+        font-size: 0.78rem;
+      }
+      .itemshop-center-btn {
+        min-height: 36px;
+        padding: 0.34rem 0.78rem;
+        font-size: 0.78rem;
+        border-radius: 10px;
       }
       .header-cut-dock {
         padding: 0.24rem 0.42rem;
@@ -1102,11 +1271,6 @@
         padding: 0 0.58rem;
         font-size: 0.76rem;
       }
-      .header-actions {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.32rem;
-      }
       .header-total-badge {
         padding: 0.34rem 0.52rem;
         font-size: 0.76rem;
@@ -1118,14 +1282,6 @@
         min-height: 34px;
         padding: 0.32rem 0.5rem;
         font-size: 0.7rem;
-      }
-      .copy-order-callout {
-        display: none;
-      }
-      .cart-btn {
-        min-height: 36px;
-        padding: 0.38rem 0.72rem;
-        font-size: 0.78rem;
       }
 
       .command-deck {
@@ -1179,79 +1335,80 @@
       }
       .card {
         aspect-ratio: auto;
-        min-height: 214px;
+        min-height: 232px;
         border-radius: 13px;
       }
       .woodbox-hud {
-        padding: 0.36rem 0.45rem 0.3rem;
-        gap: 0.14rem;
+        padding: 0.28rem 0.36rem;
+      }
+      .woodbox-top-price-bar {
+        gap: 0.16rem;
+      }
+      .price-and-badges {
+        gap: 0.16rem;
       }
       .condition-badge,
       .card-cut-chip {
-        font-size: 0.52rem;
-        padding: 1px 4.5px;
+        font-size: 0.46rem;
+        padding: 1px 3.5px;
       }
       .wiki-link {
-        font-size: 0.6rem;
-        padding: 1px 4.5px;
+        font-size: 0.54rem;
+        padding: 1px 4px;
       }
-      .card-title {
-        font-size: 0.86rem;
+      .card-price-top-center {
+        font-size: 1.12rem;
       }
       .woodbox-body {
-        padding: 0.32rem 0.45rem 0.42rem;
-        gap: 0.25rem;
-      }
-      .woodbox-showcase {
-        padding: 0.26rem 0.38rem;
-        gap: 0.3rem;
-        border-radius: 9px;
+        padding: 0.3rem 0.42rem 0.4rem;
+        gap: 0.24rem;
       }
       .plank-stage {
-        width: 40px;
-        height: 36px;
-        border-radius: 7px;
+        min-height: 82px;
+        padding: 0.24rem 0.3rem;
+        border-radius: 9px;
       }
-      .plank-3d {
-        width: 34px;
-        height: 30px;
+      .plank-img {
+        max-height: 48px;
       }
-      .card-price-center {
-        font-size: 1.08rem;
+      .plank-box-name {
+        font-size: 0.82rem;
+        padding: 0.14rem 0.4rem;
       }
       .card-box-total {
-        font-size: 0.62rem;
-        padding: 1px 5px;
+        font-size: 0.6rem;
+        padding: 1px 6px;
       }
       .stock-breakdown {
         gap: 0.24rem;
       }
       .stock-pill {
-        padding: 0.18rem 0.3rem;
+        padding: 0.18rem 0.28rem;
         border-radius: 6px;
       }
       .stock-pill-label {
-        font-size: 0.54rem;
+        font-size: 0.52rem;
       }
       .stock-pill-val {
-        font-size: 0.68rem;
+        font-size: 0.66rem;
       }
       .live-qty-row {
-        height: 38px;
+        height: 36px;
         gap: 0.26rem;
       }
       .live-step-btn {
-        font-size: 1.25rem;
+        font-size: 1.22rem;
         border-radius: 8px;
       }
       .live-qty-num {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         border-radius: 8px;
       }
       .cutinfo-btn {
-        height: 32px;
-        font-size: 0.66rem;
-        border-radius: 8px;
+        height: 22px;
+        padding: 0 0.36rem;
+        font-size: 0.58rem;
+        border-radius: 6px;
       }
       .item-entry-img {
         width: 118px;
@@ -1351,7 +1508,7 @@
       cursor: pointer;
     }
 
-    /* Centered Crate Popup */
+    /* Centered Cart Popup */
     .cart-overlay {
       position: fixed;
       inset: 0;
@@ -1815,43 +1972,62 @@
 <body>
 
   <header>
-    <div class="logo">🪵 Sarm's Wood Store <span class="logo-badge">LT2</span></div>
-
-    <div class="header-cut-dock" id="side-cut-panel">
-      <div class="cut-dock-label">
-        <span class="cut-dock-title">Cut Mode</span>
-        <span class="cut-dock-status" id="cut-status">Choose cut</span>
-      </div>
-      <div class="cut-toggle-group">
-        <button type="button" class="cut-pill-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
-        <button type="button" class="cut-pill-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
-      </div>
+    <div class="header-left">
+      <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CART (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
+      <div class="logo">🪵 Sarm's <span class="logo-badge">LT2</span></div>
     </div>
 
-    <div class="header-actions">
+    <div class="header-center">
+      <button type="button" class="itemshop-center-btn" id="store-mode-btn" onclick="toggleStoreMode()">ItemShop</button>
+    </div>
+
+    <div class="header-right">
+      <div class="header-cut-dock" id="side-cut-panel" onclick="if(event.target.tagName !== 'BUTTON') openCutPopup()">
+        <div class="cut-dock-label">
+          <span class="cut-dock-title">Cut Selection</span>
+          <span class="cut-dock-status" id="cut-status">Choose cut</span>
+        </div>
+        <div class="cut-toggle-group">
+          <button type="button" class="cut-pill-btn" id="cut-btn-1x1Cut" onclick="event.stopPropagation(); selectGlobalCut('1x1Cut', true)">1x1Cut</button>
+          <button type="button" class="cut-pill-btn" id="cut-btn-Uncut" onclick="event.stopPropagation(); selectGlobalCut('Uncut', true)">Uncut</button>
+        </div>
+      </div>
+
       <div class="header-total-badge" id="header-total-badge">
         <span class="total-label">Total</span>
         <span class="total-amount" id="header-total">$0</span>
       </div>
-      <button type="button" class="nav-btn store-switch-btn" id="store-mode-btn" onclick="toggleStoreMode()">item store</button>
       <button type="button" class="nav-btn" onclick="openTutorialModal()">Tutorial</button>
       <button type="button" class="nav-btn" onclick="openTruckloadRef()">Truckload Ref</button>
-      <div class="crate-step-group">
-        <div class="copy-order-callout">
-          <span>Copy your order here</span>
-          <span class="copy-order-arrow">→</span>
-        </div>
-        <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CRATE (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
-      </div>
     </div>
   </header>
+
+  <!-- Cut Selection Popup (Slides Directly Into Cut Selection Dock) -->
+  <div class="cut-popup-overlay" id="cut-popup-overlay" onclick="if(event.target === this) closeCutPopup()">
+    <div class="cut-popup-card" id="cut-popup-card" onclick="event.stopPropagation()">
+      <span class="cut-popup-kicker">Cut Selection</span>
+      <h3>Choose Your Cut</h3>
+      <p>Pick a cut below — it slides right into <strong>Cut Selection</strong> in the header so you know where to change it.</p>
+      <div class="cut-popup-choices">
+        <button type="button" class="cut-choice-btn" id="popup-cut-1x1Cut" onclick="chooseCutFromPopup('1x1Cut')">
+          <span>1x1Cut</span>
+          <small>Base price</small>
+        </button>
+        <button type="button" class="cut-choice-btn" id="popup-cut-Uncut" onclick="chooseCutFromPopup('Uncut')">
+          <span>Uncut</span>
+          <small>3x base price</small>
+        </button>
+      </div>
+      <button type="button" class="cut-popup-dismiss" onclick="closeCutPopup()">Browse Without Selecting</button>
+    </div>
+  </div>
 
   <div id="store-content">
     <section class="command-deck">
       <div class="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">Sarm's <span>Wood Store</span></h1>
-          <p id="banner-subtitle">Pick a cut option in the header, and paste your order on <strong>My Post</strong>.</p>
+          <p id="banner-subtitle">Pick a cut in <strong>Cut Selection</strong> at the top, and paste your order on <strong>My Post</strong>.</p>
         </div>
       </div>
 
@@ -1863,6 +2039,12 @@
           <button class="filter-btn" onclick="setFilter('Rare', this)">Rare</button>
           <button class="filter-btn" onclick="setFilter('Unique', this)">Unique</button>
           <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
+        </div>
+        <div class="filters hidden" id="item-filters">
+          <button class="filter-btn active" data-item-cat="All" onclick="setItemCategory('All', this)">All</button>
+          <button class="filter-btn" data-item-cat="Gift" onclick="setItemCategory('Gift', this)">Gift</button>
+          <button class="filter-btn" data-item-cat="Box" onclick="setItemCategory('Box', this)">Box</button>
+          <button class="filter-btn" data-item-cat="Loose" onclick="setItemCategory('Loose', this)">Loose</button>
         </div>
       </div>
     </section>
@@ -1926,14 +2108,14 @@
         <h3>Shop Tutorial</h3>
         <button type="button" class="close-btn" onclick="closeTutorialModal()">&times;</button>
       </div>
-      <p>Follow these steps to browse wood, check cut sizes, build your crate, and copy your order.</p>
+      <p>Follow these steps to browse wood, check cut sizes, build your cart, and copy your order.</p>
       <div class="tutorial-steps">
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 1</span>
-            <h4>Pick a Cut Mode</h4>
+            <h4>Pick a Cut</h4>
           </div>
-          <p>In the top <strong>Cut Mode</strong> control, choose <strong>1x1Cut</strong> or <strong>Uncut</strong>. <strong>Uncut</strong> costs 3x the base price and shows larger plank dimensions,there is a truckload reference on top click it.</p>
+          <p>In the cut popup or top <strong>Cut Selection</strong> dock, choose <strong>1x1Cut</strong> or <strong>Uncut</strong>. <strong>Uncut</strong> costs 3x the base price and shows larger plank dimensions, there is a truckload reference on top click it.</p>
         </div>
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
@@ -1947,14 +2129,14 @@
             <span class="tutorial-num">Step 3</span>
             <h4>Add Wood &amp; View Cut Info</h4>
           </div>
-          <p>Click <strong>+</strong> to add wood to your crate and <strong>−</strong> to remove it. Click <strong>Info</strong> on any card to check exact cross-plank dimensions.</p>
+          <p>Click <strong>+</strong> to add wood to your cart and <strong>−</strong> to remove it. Click <strong>Info</strong> on any card to check exact cross-plank dimensions.</p>
         </div>
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 4</span>
-            <h4>Open Crate &amp; Copy Order</h4>
+            <h4>Open Cart &amp; Copy Order</h4>
           </div>
-          <p>Each store has its own crate limit (<strong>10</strong> for Wood Store, <strong>100</strong> for Item Store). Open <strong>CRATE</strong> to see both sections together and press <strong>Copy Order</strong> to copy your combined order for <strong>My Post</strong>.</p>
+          <p>Each store has its own cart limit (<strong>10</strong> for Wood Store, <strong>100</strong> for ItemShop). Open <strong>CART</strong> to see both sections together and press <strong>Copy Order</strong> to copy your combined order for <strong>My Post</strong>.</p>
         </div>
       </div>
       <div class="modal-actions">
@@ -2003,23 +2185,23 @@
     </div>
   </div>
 
-  <!-- Centered Crate Popup -->
+  <!-- Centered Cart Popup -->
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-popup">
       <div class="cart-header">
-        <h2>COMBINED CRATE</h2>
+        <h2>COMBINED CART</h2>
         <div class="cart-header-actions">
           <button class="clear-all-btn" onclick="clearAllCart()">Clear All</button>
           <button class="close-btn" onclick="toggleCart()">&times;</button>
         </div>
       </div>
-      <p class="cart-desc">Separate store crates below — Copy Order copies both together</p>
+      <p class="cart-desc">Separate store carts below — Copy Order copies both together</p>
       <div class="cart-items" id="cart-items">
         <div class="cart-notice" id="cart-notice">please choose cut options</div>
 
         <div class="store-crate-section wood-section">
           <div class="store-crate-head">
-            <span class="store-crate-title">🪵 Wood Crate (<span id="wood-crate-count">0</span>/<span id="wood-crate-max">10</span>)</span>
+            <span class="store-crate-title">🪵 Wood Cart (<span id="wood-crate-count">0</span>/<span id="wood-crate-max">10</span>)</span>
             <div class="store-crate-meta">
               <span class="store-crate-sub" id="wood-crate-subtotal">$0</span>
               <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('wood')">Clear Wood</button>
@@ -2030,7 +2212,7 @@
 
         <div class="store-crate-section item-section">
           <div class="store-crate-head">
-            <span class="store-crate-title">🎁 Item Crate (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
+            <span class="store-crate-title">🎁 ItemShop Cart (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
             <div class="store-crate-meta">
               <span class="store-crate-sub" id="item-crate-subtotal">$0</span>
               <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">Clear Items</button>
@@ -2064,17 +2246,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // SUPER EASY ITEM STORE CONFIG:
-    // Each item has its OWN manual price & stock for:
-    //   - Gift
-    //   - Box
-    //   - Loose
-    //
-    // For each option:
-    //   price: exact price (e.g. 500000, 250000, 100000) — NO multiplier!
-    //   stock: "" = unlimited, 0 = blocked (N/A), 1+ = limited count
-    // =========================================================================
     function makeItem(name, image, giftPrice, boxPrice, loosePrice, giftStock = "", boxStock = "", looseStock = "") {
       return {
         name,
@@ -2088,7 +2259,6 @@
     }
 
     const ITEMS = [
-      // Example: makeItem("Many Axe", "./Image/many-axe.png", 500000, 250000, 100000, 3, 5, 10),
       makeItem("YellowboneTurkey", "Image/THUMBBOXYellowTurkey.webp", 0, 50000, 0,  0, 1500, 0),
       makeItem("BlueberryPie", "Image/THUMBBOXBlueberryPie.webp", 0, 50000, 0,  0, 1000, 0),
       makeItem("HauntedHatchet", "Image/THUMBBOXSpookyAxe.webp", 0, 100000, 0,  0, 300, 0),
@@ -2102,7 +2272,6 @@
       makeItem("", "", 0, 0, 0,  0, 0, 0)
     ];
 
-    // Order of option buttons shown on each item card:
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
 
     const STOCK = {
@@ -2124,26 +2293,26 @@
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const products = [
-      { key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000, top: "#f8fafc", left: "#cbd5e1", right: "#e2e8f0", style: "foil", desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000, top: "#ff7b00", left: "#c2410c", right: "#ea580c", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000, top: "#5c2d16", left: "#381a0b", right: "#4a2311", style: "granite", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, top: "#9aa8ba", left: "#717e8f", right: "#8593a6", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000, top: "#9e908f", left: "#756968", right: "#8a7d7c", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)." },
-      { key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000, top: "#9bd3e8", left: "#6ea5bd", right: "#83bdd4", style: "ice", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)." },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000, top: "#102adc", left: "#09188a", right: "#0d21b3", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000, top: "#e29b40", left: "#ad7226", right: "#c78632", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
-      { key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000, top: "#348e40", left: "#21612a", right: "#2a7835", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
-      { key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000, top: "#ff0000", left: "#b30000", right: "#d90000", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)." },
-      { key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000, top: "#e2dcbc", left: "#b3ad8f", right: "#ccc6a6", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)." },
-      { key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000, top: "#ffff00", left: "#c7c700", right: "#e6e600", style: "neon", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000, top: "#8f4c2a", left: "#613119", right: "#783e21", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
-      { key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000, top: "#694028", left: "#452817", right: "#573420", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
-      { key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000, top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)." },
-      { key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000, top: "#d7c59a", left: "#a89872", right: "#c0af86", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
-      { key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000, top: "#d4d4d4", left: "#a3a3a3", right: "#bdbdbd", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)." },
-      { key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000, top: "#a34b4b", left: "#733131", right: "#8c3e3e", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." },
-      { key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000, top: "#eab892", left: "#ba8d6b", right: "#d4a37e", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
-      { key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000, top: "#cc8e69", left: "#9c6849", right: "#b57b59", style: "wood", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." }
+      { key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000, plankImg: "Image/THUMBlonecaveplank.webp", desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000, plankImg: "Image/THUMBsinisterplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000, plankImg: "Image/THUMBspookplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, plankImg: "Image/THUMBbluespruceplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000, plankImg: "Image/THUMBmapleplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)." },
+      { key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBfrostplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)." },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000, plankImg: "Image/THUMBcaveplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBgoldplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
+      { key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBzombieplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
+      { key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBvolcanoplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)." },
+      { key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBpalmplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)." },
+      { key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBsnowglowplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
+      { key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000, plankImg: "Image/THUMBkoaplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
+      { key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBwalnutplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
+      { key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000, plankImg: "Image/THUMBpineplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)." },
+      { key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBpineplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
+      { key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000, plankImg: "Image/THUMBbirchplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)." },
+      { key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBcherryplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." },
+      { key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBelmplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
+      { key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000, plankImg: "Image/THUMBoakplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." }
     ];
 
     const TAG_CLASSES = {
@@ -2155,14 +2324,84 @@
 
     let activeStore = 'wood'; // 'wood' or 'item'
     let currentFilter = 'All';
+    let currentItemCategory = 'All'; // 'All' | 'Gift' | 'Box' | 'Loose'
     let selectedCut = '';
-    let selectedItemOptions = {}; // { [itemIndex]: 'Gift' | 'Box' | 'Loose' }
-    let itemDraftQty = {}; // { [itemIndex]: string }
-    let itemEntryErrors = {}; // { [itemIndex]: { text, isInfo } }
+    let cutSlideTimer = null;
+    let selectedItemOptions = {};
+    let itemDraftQty = {};
+    let itemEntryErrors = {};
     let activeKeypadItemIndex = null;
     let woodCrate = [];
     let itemCrate = [];
     let autoCloseTimer = null;
+
+    function syncCutButtons() {
+      ['1x1Cut', 'Uncut'].forEach(opt => {
+        const headerBtn = document.getElementById(`cut-btn-${opt}`);
+        const popupBtn = document.getElementById(`popup-cut-${opt}`);
+        if (headerBtn) headerBtn.classList.toggle('selected', selectedCut === opt);
+        if (popupBtn) popupBtn.classList.toggle('selected', selectedCut === opt);
+      });
+    }
+
+    function openCutPopup() {
+      if (activeStore !== 'wood') return;
+      if (cutSlideTimer) {
+        clearTimeout(cutSlideTimer);
+        cutSlideTimer = null;
+      }
+      syncCutButtons();
+      const overlay = document.getElementById('cut-popup-overlay');
+      const card = document.getElementById('cut-popup-card');
+      overlay.classList.remove('sliding-out');
+      card.style.setProperty('--slide-x', '0px');
+      card.style.setProperty('--slide-y', '0px');
+      card.classList.remove('sliding-to-top-right');
+      overlay.classList.add('open');
+    }
+
+    function closeCutPopup() {
+      if (cutSlideTimer) {
+        clearTimeout(cutSlideTimer);
+        cutSlideTimer = null;
+      }
+      const overlay = document.getElementById('cut-popup-overlay');
+      const card = document.getElementById('cut-popup-card');
+      overlay.classList.remove('open', 'sliding-out');
+      card.style.setProperty('--slide-x', '0px');
+      card.style.setProperty('--slide-y', '0px');
+      card.classList.remove('sliding-to-top-right');
+    }
+
+    function chooseCutFromPopup(cut) {
+      selectGlobalCut(cut, false);
+      const overlay = document.getElementById('cut-popup-overlay');
+      const card = document.getElementById('cut-popup-card');
+      const dock = document.getElementById('side-cut-panel');
+      if (!overlay || !card) return;
+
+      overlay.classList.add('open', 'sliding-out');
+
+      if (dock) {
+        const cardRect = card.getBoundingClientRect();
+        const dockRect = dock.getBoundingClientRect();
+        const cardCenterX = cardRect.left + cardRect.width / 2;
+        const cardCenterY = cardRect.top + cardRect.height / 2;
+        const dockCenterX = dockRect.left + dockRect.width / 2;
+        const dockCenterY = dockRect.top + dockRect.height / 2;
+        card.style.setProperty('--slide-x', `${Math.round(dockCenterX - cardCenterX)}px`);
+        card.style.setProperty('--slide-y', `${Math.round(dockCenterY - cardCenterY)}px`);
+      }
+
+      void card.offsetWidth;
+      card.classList.add('sliding-to-top-right');
+
+      if (cutSlideTimer) clearTimeout(cutSlideTimer);
+      cutSlideTimer = setTimeout(() => {
+        closeCutPopup();
+        flashGreen(dock);
+      }, 1400);
+    }
 
     function getCrateByStore(storeType) {
       return storeType === 'item' ? itemCrate : woodCrate;
@@ -2186,7 +2425,7 @@
     function openCyberKeypad(itemIndex) {
       const item = ITEMS[itemIndex];
       if (!item || !item.name || !item.name.trim()) return;
-      const option = selectedItemOptions[itemIndex];
+      const option = getEffectiveItemOption(itemIndex, item);
       if (!option || isItemOptionBlocked(item, option)) return;
 
       activeKeypadItemIndex = itemIndex;
@@ -2215,7 +2454,7 @@
       if (activeKeypadItemIndex === null) return;
       const idx = activeKeypadItemIndex;
       const item = ITEMS[idx];
-      const option = selectedItemOptions[idx];
+      const option = getEffectiveItemOption(idx, item);
       const raw = itemDraftQty[idx] !== undefined ? itemDraftQty[idx] : '0';
       const cleaned = String(raw).replace(/[^\d]/g, '');
       const num = cleaned === '' ? 0 : parseInt(cleaned, 10);
@@ -2340,15 +2579,50 @@
       return false;
     }
 
+    function getAvailableItemOptions(item) {
+      return ITEM_OPTIONS.filter(opt => !isItemOptionBlocked(item, opt));
+    }
+
+    function formatAvailableOptionsPrompt(options) {
+      if (!options || options.length === 0) return '';
+      if (options.length === 1) return `Choose ${options[0]}`;
+      if (options.length === 2) return `Choose ${options[0]} or ${options[1]}`;
+      return `Choose ${options.slice(0, -1).join(', ')}, or ${options[options.length - 1]}`;
+    }
+
+    function getEffectiveItemOption(itemIndex, item) {
+      const chosen = selectedItemOptions[itemIndex] || '';
+      if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
+      if (currentItemCategory !== 'All' && !isItemOptionBlocked(item, currentItemCategory)) {
+        return currentItemCategory;
+      }
+      return '';
+    }
+
+    function setItemCategory(category, btn) {
+      closeCyberKeypad();
+      currentItemCategory = category;
+      document.querySelectorAll('#item-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (category === 'Gift' || category === 'Box' || category === 'Loose') {
+        ITEMS.forEach((item, idx) => {
+          if (!item || !item.name || !item.name.trim()) return;
+          if (!isItemOptionBlocked(item, category)) {
+            selectedItemOptions[idx] = category;
+            const inCartQty = getItemOptionTotalInCart(idx, category);
+            itemDraftQty[idx] = String(inCartQty);
+            delete itemEntryErrors[idx];
+          }
+        });
+      }
+
+      renderProducts();
+    }
+
     function selectItemOption(itemIndex, option) {
       const item = ITEMS[itemIndex];
-      if (!item) return;
-
-      if (isItemOptionBlocked(item, option)) {
-        itemEntryErrors[itemIndex] = { text: `${option}: N/A`, isInfo: false };
-        renderProducts();
-        return;
-      }
+      if (!item || isItemOptionBlocked(item, option)) return;
 
       delete itemEntryErrors[itemIndex];
       selectedItemOptions[itemIndex] = option;
@@ -2363,7 +2637,7 @@
       const num = cleaned === '' ? 0 : parseInt(cleaned, 10);
 
       const item = ITEMS[itemIndex];
-      const option = selectedItemOptions[itemIndex];
+      const option = getEffectiveItemOption(itemIndex, item);
       if (!item || !option || isItemOptionBlocked(item, option)) return;
 
       const remStock = getItemRemainingStockForOption(item, itemIndex, option);
@@ -2373,7 +2647,7 @@
       if (hasItemOptionLimitedStock(item, option) && num > remStock) {
         itemEntryErrors[itemIndex] = { text: `Max stock is ${remStock}!`, isInfo: false };
       } else if (num > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `Item Crate max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
       } else {
         delete itemEntryErrors[itemIndex];
       }
@@ -2384,7 +2658,7 @@
     function updateItemCardPreview(itemIndex) {
       const item = ITEMS[itemIndex];
       if (!item) return;
-      const option = selectedItemOptions[itemIndex] || '';
+      const option = getEffectiveItemOption(itemIndex, item);
       const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
       const subEl = document.getElementById(`item-sub-${itemIndex}`);
       const errEl = document.getElementById(`item-err-${itemIndex}`);
@@ -2411,6 +2685,7 @@
       const overStock = option && hasItemOptionLimitedStock(item, option) && draftNum > remStock;
       const overCrate = draftNum > maxByCrate;
       const crateFull = getStoreTotalQty('item') >= MAX_ITEM_PER_PERSON;
+      const availOptions = getAvailableItemOptions(item);
 
       const errObj = itemEntryErrors[itemIndex];
       if (errEl) {
@@ -2421,10 +2696,10 @@
           errEl.textContent = `Max stock is ${remStock}!`;
           errEl.className = 'item-error-msg';
         } else if (overCrate) {
-          errEl.textContent = `Item Crate max is ${MAX_ITEM_PER_PERSON}!`;
+          errEl.textContent = `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`;
           errEl.className = 'item-error-msg';
         } else {
-          errEl.textContent = !option ? 'Choose Gift, Box, or Loose' : '';
+          errEl.textContent = !option ? formatAvailableOptionsPrompt(availOptions) : '';
           errEl.className = 'item-error-msg info';
         }
       }
@@ -2442,18 +2717,15 @@
       const item = ITEMS[itemIndex];
       if (!item || !item.name || !item.name.trim() || !item.image || !item.image.trim()) return;
 
-      const option = selectedItemOptions[itemIndex];
+      const availOptions = getAvailableItemOptions(item);
+      const option = getEffectiveItemOption(itemIndex, item);
       if (!option) {
-        itemEntryErrors[itemIndex] = { text: 'Choose Gift, Box, or Loose first!', isInfo: true };
+        itemEntryErrors[itemIndex] = { text: `${formatAvailableOptionsPrompt(availOptions)} first!`, isInfo: true };
         renderProducts();
         return;
       }
 
-      if (isItemOptionBlocked(item, option)) {
-        itemEntryErrors[itemIndex] = { text: `${option}: N/A`, isInfo: false };
-        renderProducts();
-        return;
-      }
+      if (isItemOptionBlocked(item, option)) return;
 
       const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
       const rawVal = inputEl ? inputEl.value : (itemDraftQty[itemIndex] ?? '0');
@@ -2478,7 +2750,7 @@
       }
 
       if (targetQty > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `Item Crate limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `ItemShop Cart limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
         renderProducts();
         return;
       }
@@ -2516,27 +2788,32 @@
       const switchBtn = document.getElementById('store-mode-btn');
       const cutDock = document.getElementById('side-cut-panel');
       const woodFilters = document.getElementById('wood-filters');
+      const itemFilters = document.getElementById('item-filters');
       const searchInput = document.getElementById('search-input');
       const bannerTitle = document.getElementById('banner-title');
       const bannerSubtitle = document.getElementById('banner-subtitle');
 
       if (activeStore === 'item') {
+        closeCutPopup();
         switchBtn.classList.add('active-mode');
-        switchBtn.textContent = 'wood store';
+        switchBtn.textContent = 'Wood Store';
         cutDock.classList.add('hidden');
         woodFilters.classList.add('hidden');
+        itemFilters.classList.remove('hidden');
         searchInput.placeholder = 'Search item...';
-        bannerTitle.innerHTML = `Sarm's <span>Item Store</span>`;
-        bannerSubtitle.innerHTML = `Choose <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, type a quantity, and click <strong>Add</strong> (Item Crate Max 100).`;
+        bannerTitle.innerHTML = `Sarm's <span>ItemShop</span>`;
+        bannerSubtitle.innerHTML = `Filter by <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, pick a quantity, and click <strong>Add</strong> (ItemShop Cart Max 100).`;
         hideNoticeMessage();
       } else {
         switchBtn.classList.remove('active-mode');
-        switchBtn.textContent = 'item store';
+        switchBtn.textContent = 'ItemShop';
         cutDock.classList.remove('hidden');
         woodFilters.classList.remove('hidden');
+        itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
         bannerTitle.innerHTML = `Sarm's <span>Wood Store</span>`;
-        bannerSubtitle.innerHTML = `Pick a cut option in the header, and paste your order on <strong>My Post</strong>.`;
+        bannerSubtitle.innerHTML = `Pick a cut in <strong>Cut Selection</strong> at the top, and paste your order on <strong>My Post</strong>.`;
+        if (!selectedCut) openCutPopup();
       }
 
       updateCartUI();
@@ -2658,23 +2935,25 @@
       if (noticeEl) noticeEl.classList.remove('show');
     }
 
-    function selectGlobalCut(cut) {
+    function selectGlobalCut(cut, shouldSlidePopup = false) {
       selectedCut = cut;
-      ['1x1Cut', 'Uncut'].forEach(opt => {
-        const btn = document.getElementById(`cut-btn-${opt}`);
-        if (btn) btn.classList.toggle('selected', selectedCut === opt);
-      });
+      syncCutButtons();
 
       const statusEl = document.getElementById('cut-status');
       statusEl.textContent = `Active: ${selectedCut}`;
       statusEl.classList.add('ready');
       hideNoticeMessage();
       renderProducts();
+
+      if (shouldSlidePopup && document.getElementById('cut-popup-overlay')?.classList.contains('open')) {
+        chooseCutFromPopup(cut);
+      }
     }
 
     function openCutInfoModal(key) {
       if (!selectedCut) {
         showNoticeMessage("Choose 1x1Cut or Uncut first", true);
+        openCutPopup();
         return;
       }
       const product = products.find(p => p.key === key);
@@ -2689,43 +2968,6 @@
 
     function closeCutInfoModal() {
       document.getElementById('cutinfo-modal').classList.remove('open');
-    }
-
-    function generatePlankSVG(p, isBig) {
-      const glowStyle = p.style === 'neon'
-        ? `style="filter: drop-shadow(0 0 6px ${p.top});"`
-        : '';
-
-      let extraOverlay = '';
-      if (p.style === 'foil') {
-        extraOverlay = `
-          <polygon points="62,18 96,38 44,68 10,48" fill="#cbd5e1" opacity="0.45"/>
-          <polygon points="36,33 62,18 76,26 50,41" fill="#ffffff" opacity="0.8"/>
-        `;
-      } else if (p.style === 'granite') {
-        extraOverlay = `
-          <circle cx="48" cy="36" r="2" fill="#1f0e06" opacity="0.5"/>
-          <circle cx="66" cy="32" r="2.5" fill="#1f0e06" opacity="0.45"/>
-          <circle cx="52" cy="50" r="2" fill="#1f0e06" opacity="0.5"/>
-          <circle cx="72" cy="54" r="2.5" fill="#1f0e06" opacity="0.45"/>
-          <circle cx="26" cy="58" r="2" fill="#1f0e06" opacity="0.45"/>
-        `;
-      } else if (p.style === 'ice') {
-        extraOverlay = `
-          <polygon points="62,18 96,38 44,68 10,48" fill="#ffffff" opacity="0.22"/>
-        `;
-      }
-
-      return `
-        <svg class="plank-3d ${isBig ? 'big-plank' : ''}" viewBox="0 0 106 96" aria-label="${p.name} plank">
-          <g ${glowStyle}>
-            <polygon points="62,18 96,38 44,68 10,48" fill="${p.top}"/>
-            <polygon points="10,48 44,68 44,86 10,66" fill="${p.left}"/>
-            <polygon points="44,68 96,38 96,56 44,86" fill="${p.right}"/>
-            ${extraOverlay}
-          </g>
-        </svg>
-      `;
     }
 
     function getPrice(product, cut) {
@@ -2748,7 +2990,7 @@
 
     function setFilter(filter, btn) {
       currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#wood-filters .filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderProducts();
     }
@@ -2769,29 +3011,31 @@
           const hasName = Boolean(item && typeof item.name === 'string' && item.name.trim());
           const hasImage = Boolean(item && typeof item.image === 'string' && item.image.trim());
           if (!hasName || !hasImage) return false;
-          return item.name.toLowerCase().includes(search);
+          if (!item.name.toLowerCase().includes(search)) return false;
+          if (currentItemCategory !== 'All') {
+            return !isItemOptionBlocked(item, currentItemCategory);
+          }
+          return getAvailableItemOptions(item).length > 0;
         });
 
       if (entries.length === 0) {
-        grid.innerHTML = '<p class="empty-store-note">No items added yet. Use <code>makeItem(...)</code> in the script.</p>';
+        grid.innerHTML = `<p class="empty-store-note">No items in ${currentItemCategory === 'All' ? 'ItemShop' : currentItemCategory}.</p>`;
         return;
       }
 
       grid.innerHTML = entries.map(({ item, idx }) => {
         const cleanName = item.name.trim();
         const cleanImage = item.image.trim();
-        const chosenOption = selectedItemOptions[idx] || '';
+        const availOptions = getAvailableItemOptions(item);
+        const chosenOption = getEffectiveItemOption(idx, item);
         const hasOption = Boolean(chosenOption);
         const isChosenBlocked = hasOption && isItemOptionBlocked(item, chosenOption);
         const unitPrice = hasOption ? getItemOptionPrice(item, chosenOption) : 0;
 
         let stockLabel = '';
         let stockZero = false;
-        if (hasOption) {
-          if (isChosenBlocked) {
-            stockLabel = `${chosenOption} Stock: N/A`;
-            stockZero = true;
-          } else if (!hasItemOptionLimitedStock(item, chosenOption)) {
+        if (hasOption && !isChosenBlocked) {
+          if (!hasItemOptionLimitedStock(item, chosenOption)) {
             stockLabel = `${chosenOption} Stock: Unlim`;
           } else {
             const rem = getItemRemainingStockForOption(item, idx, chosenOption);
@@ -2831,18 +3075,17 @@
         } else if (overStock) {
           errText = `Max stock is ${remStock}!`;
         } else if (overCrate) {
-          errText = `Item Crate max is ${MAX_ITEM_PER_PERSON}!`;
+          errText = `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`;
         } else if (crateFull) {
-          errText = `Item Crate limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+          errText = `ItemShop Cart limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
         } else if (!hasOption) {
-          errText = 'Choose Gift, Box, or Loose';
+          errText = formatAvailableOptionsPrompt(availOptions);
           errIsInfo = true;
         }
 
-        const optionButtonsHtml = ITEM_OPTIONS.map(opt => {
-          const blocked = isItemOptionBlocked(item, opt);
-          const isSelected = !blocked && chosenOption === opt;
-          return `<button type="button" class="item-type-btn ${isSelected ? 'selected' : ''} ${blocked ? 'blocked' : ''}" onclick="selectItemOption(${idx}, '${opt}')">${blocked ? `${opt} (N/A)` : opt}</button>`;
+        const optionButtonsHtml = availOptions.map(opt => {
+          const isSelected = chosenOption === opt;
+          return `<button type="button" class="item-type-btn ${isSelected ? 'selected' : ''}" onclick="selectItemOption(${idx}, '${opt}')">${opt}</button>`;
         }).join('');
 
         return `
@@ -2923,26 +3166,24 @@
         return `
           <div class="card ${inBoxQty > 0 ? 'has-items' : ''} ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="woodbox-hud">
-              <div class="woodbox-hud-top">
-                <div class="woodbox-hud-left">
+              <div class="woodbox-top-price-bar">
+                <div class="price-and-badges">
                   <span class="condition-badge ${badgeClass}">${p.tag}</span>
                   <span class="card-cut-chip ${selectedCut ? 'active-cut' : ''}">${selectedCut || 'No Cut'}</span>
                 </div>
+                <span class="card-price-top-center">${formatPrice(price)}</span>
                 <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
               </div>
-              <h3 class="card-title">${p.name}</h3>
             </div>
 
             <div class="woodbox-body">
-              <div class="woodbox-showcase">
-                <div class="plank-stage">
-                  ${generatePlankSVG(p, isBig)}
-                </div>
-                <div class="woodbox-pricing">
-                  <span class="unit-price-tag">${activeCut}</span>
-                  <div class="card-price-center">${formatPrice(price)}</div>
-                  <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">Sub: ${formatPrice(boxTotal)}</div>
-                </div>
+              <div class="plank-stage ${isBig ? 'big-plank' : ''}">
+                <img class="plank-img" src="${p.plankImg}" alt="${p.name} plank" onerror="this.style.display='none'">
+                <div class="plank-box-name">${p.name}</div>
+              </div>
+
+              <div class="woodbox-sub-row">
+                <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">Sub: ${formatPrice(boxTotal)}</div>
               </div>
 
               <div class="stock-breakdown">
@@ -2958,9 +3199,9 @@
 
               <div class="woodbox-controls">
                 <div class="live-qty-row">
-                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to wood crate">+</button>
+                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to wood cart">+</button>
                   <div class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}">${inBoxQty}</div>
-                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('wood', '${cartKey}', -1)" title="Remove from wood crate">−</button>
+                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('wood', '${cartKey}', -1)" title="Remove from wood cart">−</button>
                 </div>
 
                 <button type="button" class="cutinfo-btn" ${selectedCut ? '' : 'disabled'} onclick="openCutInfoModal('${p.key}')">${cutInfoLabel}</button>
@@ -2974,6 +3215,7 @@
     function addToCart(key, btnEl) {
       if (!selectedCut) {
         showNoticeMessage("Choose 1x1Cut or Uncut first", true);
+        openCutPopup();
         return;
       }
       if (isWoodNA(key, selectedCut)) {
@@ -3131,8 +3373,8 @@
       document.getElementById('item-crate-max').innerText = MAX_ITEM_PER_PERSON;
       document.getElementById('item-crate-subtotal').innerText = formatPrice(itemSub);
 
-      renderCrateSectionList('wood', document.getElementById('wood-crate-list'), `Wood crate is empty (0/${MAX_WOOD_PER_PERSON})`);
-      renderCrateSectionList('item', document.getElementById('item-crate-list'), `Item crate is empty (0/${MAX_ITEM_PER_PERSON})`);
+      renderCrateSectionList('wood', document.getElementById('wood-crate-list'), `Wood cart is empty (0/${MAX_WOOD_PER_PERSON})`);
+      renderCrateSectionList('item', document.getElementById('item-crate-list'), `ItemShop cart is empty (0/${MAX_ITEM_PER_PERSON})`);
     }
 
     function toggleCart() {
@@ -3227,7 +3469,11 @@
     } else {
       renderProducts();
       updateCartUI();
+      if (activeStore === 'wood' && !selectedCut) {
+        openCutPopup();
+      }
     }
   </script>
 </body>
 </html>
+
