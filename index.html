@@ -2072,7 +2072,7 @@
       const lines = cart.map(i => {
         const woodLabel = i.key.toLowerCase();
         const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
-        return `  - __${qtyPrefix}${woodLabel}  =${formatReceiptAmount(i.price * i.qty)}__`;
+        return `  - __${qtyPrefix}${woodLabel} [${i.cut}]  =${formatReceiptAmount(i.price * i.qty)}__`;
       }).join("\n");
       const receipt = `- Order\n${lines}\n\n-# Total :  ${formatPrice(total)}.\n||@sarm1017||`;
 
@@ -2112,6 +2112,7 @@
   </script>
 </body>
 </html>
+
 
 
 
