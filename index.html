@@ -577,7 +577,7 @@
     }
 
     .product-grid.itemshop-grid {
-      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
     }
 
     /* Compact Stylish Woodbox */
@@ -921,10 +921,11 @@
       cursor: not-allowed;
     }
 
-    /* 1x2 Wide ItemBox with Image Bigger Than Half of the Box & Two Separate Big Boxes (Name Top, Stock Bottom) */
+    /* ItemBox: Clean Layout Across Portrait & Landscape Previews */
     .item-entry {
-      aspect-ratio: 2 / 1;
       width: 100%;
+      min-height: 196px;
+      max-height: 280px;
       background:
         radial-gradient(circle at 28% 45%, rgba(0, 240, 255, 0.1), transparent 62%),
         linear-gradient(155deg, #0f193d 0%, #090f24 65%, #060a18 100%);
@@ -932,9 +933,9 @@
       border: 1.5px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1.38fr 1fr;
+      grid-template-columns: minmax(135px, 1.15fr) 1.1fr;
       gap: 0.65rem;
-      align-items: center;
+      align-items: stretch;
       padding: 0.6rem 0.72rem;
       overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -946,6 +947,7 @@
     }
     .item-entry-left {
       height: 100%;
+      min-height: 160px;
       border-radius: 12px;
       border: 1.5px solid rgba(0, 240, 255, 0.36);
       background:
@@ -953,8 +955,10 @@
         linear-gradient(160deg, #101d47 0%, #060b1c 100%);
       padding: 0.36rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.35rem;
       min-width: 0;
     }
     .item-entry-img {
@@ -966,12 +970,27 @@
       object-fit: contain;
       display: block;
     }
+    .item-fallback-badge {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-align: center;
+      padding: 0.4rem;
+    }
+    .item-fallback-badge.visible {
+      display: flex;
+    }
     .item-entry-right {
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.22rem;
+      gap: 0.28rem;
       min-width: 0;
     }
     .item-entry-top-row {
@@ -1058,7 +1077,7 @@
       border: 1.5px solid rgba(0, 240, 255, 0.45);
       border-radius: 9px;
       padding: 0.3rem 0.45rem;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1.1;
@@ -1073,7 +1092,7 @@
       border: 1.5px solid rgba(0, 255, 136, 0.42);
       border-radius: 9px;
       padding: 0.28rem 0.45rem;
-      font-size: 1.1rem;
+      font-size: 1.04rem;
       font-weight: 900;
       color: var(--cyan);
       line-height: 1.1;
@@ -1411,6 +1430,7 @@
       .item-entry {
         aspect-ratio: auto;
         min-height: 196px;
+        max-height: none;
         grid-template-columns: 1.25fr 1fr;
         gap: 0.38rem;
         padding: 0.42rem 0.46rem;
@@ -2493,10 +2513,14 @@
       return false;
     }
 
+    function getFirstAvailableOption(item) {
+      return ITEM_OPTIONS.find(opt => !isItemOptionBlocked(item, opt)) || '';
+    }
+
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
-      return '';
+      return getFirstAvailableOption(item);
     }
 
     function getItemDisplayPrice(item, chosenOption) {
@@ -3037,7 +3061,11 @@
         return `
           <div class="item-entry">
             <div class="item-entry-left">
-              <img class="item-entry-img" src="${cleanImage}" alt="${cleanName}">
+              <img class="item-entry-img" src="${cleanImage}" alt="${cleanName}" onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
+              <div class="item-fallback-badge">
+                <span>🎁</span>
+                <span>${cleanName}</span>
+              </div>
             </div>
             <div class="item-entry-right">
               <div class="item-entry-top-row">
@@ -3444,4 +3472,5 @@
   </script>
 </body>
 </html>
+
 
