@@ -3,626 +3,636 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarm's Wood Store</title>
+  <title>Sarm's Wood Store // Cyber Edition</title>
   <style>
     :root {
-      --wood-dark: #0a0a0c;
-      --wood-mid: #1a1921;
-      --forest: #52525b;
-      --forest-hover: #3f3f46;
-      --gold: #a855f7;
-      --bg: #08080a;
-      --surface: #121117;
-      --card: #16151c;
-      --border: #262430;
-      --border-strong: #393547;
-      --text: #f3f1f7;
-      --muted: #9893a6;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.7);
-      --scroll-progress: 0;
+      --bg: #050814;
+      --bg-elevated: #0a1026;
+      --surface: #0e1633;
+      --card: #0c132b;
+      --border: #1a2954;
+      --border-strong: #273e7a;
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.14);
+      --cyan-glow: rgba(0, 240, 255, 0.42);
+      --emerald: #00ff88;
+      --emerald-dark: #059669;
+      --emerald-glow: rgba(0, 255, 136, 0.35);
+      --pink: #ff2a85;
+      --amber: #ffd166;
+      --text: #eef6ff;
+      --muted: #7f96c4;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.55);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.8);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
     body {
-      background: rgb(
-        calc(8 + (16 - 8) * var(--scroll-progress)),
-        calc(8 + (16 - 8) * var(--scroll-progress)),
-        calc(10 + (19 - 10) * var(--scroll-progress))
-      );
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(0, 240, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(0, 255, 136, 0.08), transparent 36%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.3;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Sticky Cyber Header */
     header {
-      background: rgba(10, 10, 12, 0.96);
-      backdrop-filter: blur(8px);
-      color: white;
-      padding: 0.95rem 5%;
+      background: rgba(5, 8, 20, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 3%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .logo {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-    .logo span { color: #a1a1aa; }
-    .header-actions {
-      display: flex;
-      align-items: center;
+      border-bottom: 1.5px solid rgba(0, 240, 255, 0.34);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.78);
       gap: 0.6rem;
       flex-wrap: wrap;
     }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.42);
+      white-space: nowrap;
+    }
+    .logo-badge {
+      background: var(--cyan-dim);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Header Cut Mode Dock */
+    .header-cut-dock {
+      background: #070d24;
+      border: 1.5px solid var(--cyan);
+      border-radius: 11px;
+      padding: 0.32rem 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+    }
+    .cut-dock-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .cut-dock-title {
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+    .cut-dock-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .cut-dock-status.ready {
+      color: var(--emerald);
+    }
+
+    .cut-toggle-group {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .cut-pill-btn {
+      height: 33px;
+      padding: 0 0.72rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .cut-pill-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: #131f47;
+    }
+    .cut-pill-btn.selected {
+      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
+      color: #030b1c;
+      border-color: #ffffff;
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .header-total-badge {
       background: var(--surface);
-      border: 1.5px solid rgba(74, 222, 128, 0.55);
-      color: var(--text);
-      padding: 0.58rem 0.95rem;
-      border-radius: 11px;
-      font-size: 0.9rem;
+      border: 1.5px solid rgba(0, 255, 136, 0.45);
+      padding: 0.42rem 0.72rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      gap: 0.35rem;
       white-space: nowrap;
+      transition: all 0.2s ease;
     }
     .header-total-badge .total-label {
       color: var(--muted);
-      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     .header-total-badge .total-amount {
-      color: #4ade80;
-      font-size: 1.04rem;
+      color: var(--emerald);
+      font-size: 0.96rem;
       font-weight: 900;
+      text-shadow: 0 0 10px var(--emerald-glow);
     }
     .header-total-badge.flash-green {
-      background: #16a34a !important;
-      border-color: #bbf7d0 !important;
+      background: var(--emerald) !important;
+      border-color: #ffffff !important;
     }
     .header-total-badge.flash-green .total-label,
     .header-total-badge.flash-green .total-amount {
-      color: #ffffff !important;
+      color: #03150c !important;
+      text-shadow: none !important;
     }
 
-    .ref-btn {
+    .nav-btn {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--gold);
-      padding: 0.58rem 1rem;
-      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      padding: 0.44rem 0.72rem;
+      border-radius: 9px;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.86rem;
-      transition: all 0.18s ease;
+      font-weight: 800;
+      font-size: 0.78rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
-    .ref-btn:hover {
-      background: #1f1c29;
-      transform: translateY(-1px);
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
     .crate-step-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.42rem;
       flex-wrap: wrap;
     }
 
     .copy-order-callout {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22) 0%, rgba(168, 85, 247, 0.25) 100%);
-      border: 1.5px solid #facc15;
-      color: #fef08a;
-      padding: 0.46rem 0.82rem;
-      border-radius: 11px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      line-height: 1.2;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
+      gap: 0.32rem;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.38rem 0.65rem;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
       white-space: nowrap;
     }
     .copy-order-arrow {
-      color: #4ade80;
+      color: var(--emerald);
       font-weight: 900;
-      font-size: 0.95rem;
     }
 
     .cart-btn {
-      background: linear-gradient(135deg, #34d399 0%, #16a34a 55%, #15803d 100%);
-      color: #ffffff;
-      border: 2px solid #dcfce7;
-      padding: 0.74rem 1.45rem;
-      border-radius: 13px;
+      background: linear-gradient(135deg, #00ff88 0%, #00c86b 100%);
+      color: #03180e;
+      border: 2px solid #b8ffde;
+      padding: 0.52rem 1rem;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 900;
-      font-size: 1.04rem;
-      letter-spacing: 0.015em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28), 0 6px 22px rgba(34, 197, 94, 0.52);
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+      white-space: nowrap;
     }
     .cart-btn:hover {
-      background: linear-gradient(135deg, #4ade80 0%, #16a34a 60%, #166534 100%);
-      border-color: #ffffff;
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35), 0 8px 26px rgba(34, 197, 94, 0.68);
+      filter: brightness(1.07);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.65);
     }
     .cart-btn.flash-green {
-      background: #22c55e !important;
-      border-color: #ffffff !important;
-      color: #ffffff !important;
+      background: #ffffff !important;
+      color: #03180e !important;
     }
 
-    @keyframes cartHeartbeatShake {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      14% { transform: translate(-4px, -4px) scale(1.18) rotate(-5deg); }
-      28% { transform: translate(4px, 1px) scale(0.95) rotate(4deg); }
-      42% { transform: translate(-3px, -5px) scale(1.22) rotate(-4deg); }
-      56% { transform: translate(3px, 2px) scale(0.96) rotate(3deg); }
-      72% { transform: translate(-2px, -2px) scale(1.09) rotate(-2deg); }
-      86% { transform: translate(2px, 0) scale(0.99) rotate(1deg); }
-      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    @keyframes cratePulse {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.14) rotate(-2deg); }
+      50% { transform: scale(0.96) rotate(2deg); }
+      75% { transform: scale(1.08); }
+      100% { transform: scale(1); }
     }
-
     .cart-btn.heartbeat-shake {
-      animation: cartHeartbeatShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      animation: cratePulse 0.55s ease;
     }
 
-    .hero {
-      background:
-        radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 45%),
-        linear-gradient(135deg, #070709 0%, #18181b 100%);
-      color: white;
-      text-align: center;
-      padding: 2.75rem 1.25rem;
-      border-bottom: 3px solid var(--gold);
-    }
-    .hero h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      margin-bottom: 0.5rem;
-    }
-    .hero p {
-      color: #e4e1ea;
-      font-size: 0.96rem;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .hero strong { color: #d4d4d8; font-weight: 700; }
-
-    .controls {
-      max-width: 1280px;
-      margin: 1.4rem auto 0;
-      padding: 0 5%;
+    /* Compact Cyber Banner & Filter Strip */
+    .command-deck {
+      max-width: 1380px;
+      margin: 1rem auto 0;
+      padding: 0 3%;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      align-items: center;
+      gap: 0.75rem;
     }
+
+    .banner-bar {
+      background: linear-gradient(135deg, rgba(14, 22, 51, 0.95) 0%, rgba(10, 16, 38, 0.98) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-left: 4px solid var(--cyan);
+      border-radius: 14px;
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .banner-text h1 {
+      font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin-bottom: 0.15rem;
+    }
+    .banner-text h1 span {
+      color: var(--cyan);
+    }
+    .banner-text p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .banner-text strong {
+      color: var(--emerald);
+    }
+
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
     .search-box {
-      width: 100%;
-      max-width: 420px;
-      padding: 0.68rem 1.05rem;
-      border: 1px solid var(--border-strong);
+      flex: 1 1 220px;
+      max-width: 320px;
+      padding: 0.52rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
+      font-weight: 600;
       background: var(--card);
       color: var(--text);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-box::placeholder { color: var(--muted); }
     .search-box:focus {
       outline: none;
-      border-color: #71717a;
-      box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.25);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.18);
     }
-    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+    .filters {
+      display: flex;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }
     .filter-btn {
       background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 0.48rem 1rem;
-      border-radius: 999px;
+      color: var(--muted);
+      border: 1.5px solid var(--border-strong);
+      padding: 0.4rem 0.78rem;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.18s ease;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
     }
     .filter-btn:hover {
-      border-color: #a1a1aa;
-      transform: translateY(-1px);
+      border-color: var(--cyan);
+      color: #ffffff;
     }
     .filter-btn.active {
-      background: #71717a;
-      color: #ffffff;
-      border-color: #a1a1aa;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: var(--cyan);
     }
 
-    .shop-layout {
-      max-width: 1280px;
+    /* Compact Woodbox Grid */
+    .shop-main {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 1.35rem 5% 3.75rem;
-      display: grid;
-      grid-template-columns: 266px 1fr;
-      gap: 1.6rem;
-      align-items: start;
-    }
-
-    /* High-visibility Cut Selection Panel */
-    .side-cut-panel {
-      background:
-        linear-gradient(180deg, rgba(168, 85, 247, 0.16) 0%, rgba(22, 21, 28, 0.98) 38%, rgba(18, 17, 23, 1) 100%);
-      border: 2px solid #a855f7;
-      border-radius: 16px;
-      padding: 1.3rem 1.25rem;
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.28), var(--shadow-md);
-      position: sticky;
-      top: 78px;
-      overflow: hidden;
-    }
-    .side-cut-panel::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #c084fc, #4ade80, #c084fc);
-    }
-    .side-cut-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.45rem;
-      margin-bottom: 0.45rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.35);
-    }
-    .side-cut-panel h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.01em;
-    }
-    .cut-req-pill {
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(251, 113, 133, 0.2);
-      border: 1px solid #fb7185;
-      color: #fda4af;
-      white-space: nowrap;
-    }
-    .cut-req-pill.selected-pill {
-      background: rgba(74, 222, 128, 0.2);
-      border-color: #4ade80;
-      color: #86efac;
-    }
-    .side-cut-panel p {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #e4e1ea;
-      margin-top: 0.55rem;
-      margin-bottom: 0.85rem;
-      line-height: 1.4;
-    }
-    .cut-option-btn {
-      width: 100%;
-      min-height: 48px;
-      padding: 0.72rem 0.95rem;
-      margin-bottom: 0.65rem;
-      border-radius: 12px;
-      border: 1.5px solid rgba(192, 132, 252, 0.5);
-      background: #1d1a29;
-      color: #f5f3ff;
-      font-weight: 800;
-      font-size: 0.96rem;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-      transition: all 0.18s ease;
-    }
-    .cut-option-btn::after {
-      content: "→";
-      font-size: 0.95rem;
-      color: #c084fc;
-      transition: transform 0.15s ease;
-    }
-    .cut-option-btn:hover {
-      border-color: #e9d5ff;
-      background: #2e2642;
-      color: #ffffff;
-      transform: translateX(2px);
-    }
-    .cut-option-btn.selected {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-      border-color: #86efac;
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
-    }
-    .cut-option-btn.selected::after {
-      content: "✓";
-      color: #ffffff;
-      font-weight: 900;
-    }
-    .cut-status {
-      margin-top: 0.35rem;
-      padding: 0.55rem 0.7rem;
-      border-radius: 10px;
-      background: rgba(11, 10, 16, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #fde047;
-      line-height: 1.38;
-    }
-    .cut-status.ready {
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.45);
-    }
-
-    @media (max-width: 820px) {
-      .shop-layout { grid-template-columns: 1fr; }
-      .side-cut-panel { position: static; }
+      padding: 0.95rem 3% 3.5rem;
     }
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 1.45rem;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 0.95rem;
       align-items: start;
     }
 
-    /* 1:1 Square Wood Box */
+    /* Compact Stylish 1:1 Woodbox */
     .card {
       aspect-ratio: 1 / 1;
       width: 100%;
-      background: var(--card);
-      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(0, 240, 255, 0.08), transparent 60%),
+        linear-gradient(165deg, #0f193d 0%, #090f24 60%, #060a18 100%);
+      border-radius: 15px;
       overflow: hidden;
+      border: 1.5px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+    .card.has-items {
+      border-color: rgba(0, 255, 136, 0.75);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), 0 0 14px rgba(0, 255, 136, 0.16);
     }
     .card.sold-out {
-      opacity: 0.65;
+      opacity: 0.58;
     }
     .card.sold-out:hover {
       transform: none;
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-sm);
     }
 
-    .card-top {
-      background:
-        radial-gradient(circle at 50% 45%, rgba(46, 40, 62, 0.92), rgba(14, 13, 18, 0.96));
-      padding: 0.55rem 0.85rem;
+    .woodbox-hud {
+      background: rgba(4, 8, 22, 0.82);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+      padding: 0.42rem 0.62rem 0.38rem;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      position: relative;
-      border-bottom: 1px solid var(--border);
+      gap: 0.18rem;
       flex: 0 0 auto;
     }
-
-    .card-top-row {
+    .woodbox-hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.3rem;
     }
-
-    .card-plank-meta {
+    .woodbox-hud-left {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      min-width: 0;
+      gap: 0.3rem;
+      flex-wrap: wrap;
     }
 
-    .plank-3d {
-      width: 62px;
-      height: 54px;
-      flex-shrink: 0;
-      display: block;
-      transition: transform 0.24s ease;
-      filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.68));
-    }
-    .card:hover .plank-3d {
-      transform: scale(1.06);
-    }
-    .plank-3d.big-plank {
-      transform: scale(1.12);
-    }
-    .card:hover .plank-3d.big-plank {
-      transform: scale(1.16);
-    }
-
-    .card-cut-label {
-      font-size: 0.86rem;
-      font-weight: 800;
+    .card-cut-chip {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(14, 22, 51, 0.9);
+      border: 1px solid var(--border-strong);
       color: var(--muted);
       white-space: nowrap;
     }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      width: 100%;
-    }
-
-    .card-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: visible;
-    }
-
-    .card-top-right {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
+    .card-cut-chip.active-cut {
+      color: var(--cyan);
+      border-color: rgba(0, 240, 255, 0.5);
+      background: rgba(0, 240, 255, 0.12);
     }
 
     .wiki-link {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #c084fc;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--cyan);
       text-decoration: none;
       white-space: nowrap;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.24);
     }
-    .wiki-link:hover { text-decoration: underline; }
+    .wiki-link:hover {
+      background: var(--cyan);
+      color: #041024;
+    }
 
     .condition-badge {
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 3px 8.5px;
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 1.5px 6px;
       border-radius: 999px;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.14);
       white-space: nowrap;
     }
-    .cond-common { background: #27272a; color: #f4f4f5; }
-    .cond-rare { background: #1f8a4c; color: #ffffff; }
-    .cond-unique { background: #c83232; color: #ffffff; }
-    .cond-seasonal { background: #7e3af2; color: #ffffff; }
+    .cond-common { background: rgba(71, 85, 105, 0.28); color: #cbd5e1; border: 1px solid #64748b; }
+    .cond-rare { background: rgba(0, 240, 255, 0.16); color: #67e8f9; border: 1px solid #00f0ff; }
+    .cond-unique { background: rgba(255, 42, 133, 0.22); color: #ff85b8; border: 1px solid #ff2a85; }
+    .cond-seasonal { background: rgba(255, 209, 102, 0.18); color: #ffe08a; border: 1px solid #ffd166; }
 
-    .card-body {
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .woodbox-body {
       flex: 1 1 auto;
-      padding: 0.52rem 0.85rem 0.68rem;
+      padding: 0.38rem 0.62rem 0.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.42rem;
+      gap: 0.28rem;
       min-height: 0;
+    }
+
+    .woodbox-showcase {
+      background: linear-gradient(135deg, rgba(6, 11, 28, 0.92) 0%, rgba(13, 23, 56, 0.85) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 11px;
+      padding: 0.34rem 0.52rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .plank-stage {
+      width: 52px;
+      height: 46px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.15), rgba(5, 9, 22, 0.72));
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plank-3d {
+      width: 44px;
+      height: 38px;
+      display: block;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.8));
+    }
+    .plank-3d.big-plank {
+      transform: scale(1.14);
+    }
+
+    .woodbox-pricing {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.08rem;
+      text-align: right;
+    }
+
+    .unit-price-tag {
+      font-size: 0.58rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .card-price-center {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1.04;
+      text-shadow: 0 0 14px var(--emerald-glow);
+    }
+
+    .card-box-total {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(14, 22, 51, 0.8);
+      border: 1px solid var(--border);
+    }
+    .card-box-total.active-total {
+      color: #03180e;
+      background: var(--emerald);
+      border-color: #b8ffde;
     }
 
     .stock-breakdown {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.45rem;
+      gap: 0.32rem;
     }
 
     .stock-pill {
-      background: var(--surface);
+      background: rgba(6, 11, 28, 0.88);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.34rem 0.5rem;
+      border-radius: 8px;
+      padding: 0.22rem 0.42rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.35rem;
+      gap: 0.2rem;
       white-space: nowrap;
     }
-    .stock-pill-1x1 {
-      border-color: var(--border-strong);
-    }
     .stock-pill-label {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.62rem;
+      text-transform: uppercase;
     }
     .stock-pill-val {
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.78rem;
     }
-    .stock-pill-val.zero {
-      color: #fb7185;
-    }
-    .stock-pill-val.unlimited {
-      color: #34d399;
-    }
+    .stock-pill-val.zero { color: var(--pink); }
+    .stock-pill-val.unlimited { color: var(--emerald); }
 
-    /* Centered Middle Price + Live Box Total */
-    .card-middle-totals {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 0.42rem 0.7rem;
+    .woodbox-controls {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.16rem;
-      text-align: center;
+      gap: 0.28rem;
     }
 
-    .card-price-center {
-      font-size: 1.72rem;
-      font-weight: 900;
-      color: #4ade80;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      text-shadow: 0 0 16px rgba(74, 222, 128, 0.25);
-    }
-
-    .card-box-total {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--muted);
-      line-height: 1.15;
-    }
-    .card-box-total.active-total {
-      color: #86efac;
-    }
-
-    /* Even + and - buttons wider than the center number column */
     .live-qty-row {
       display: grid;
-      grid-template-columns: 1.8fr 0.65fr 1.8fr;
-      gap: 0.45rem;
+      grid-template-columns: 1.7fr 0.8fr 1.7fr;
+      gap: 0.34rem;
       align-items: stretch;
-      height: 46px;
+      height: 33px;
     }
 
     .live-step-btn {
       width: 100%;
       height: 100%;
-      border-radius: 11px;
+      border-radius: 8px;
       border: 1.5px solid var(--border-strong);
-      background: #27272a;
+      background: linear-gradient(180deg, #16234f 0%, #0e1736 100%);
       color: #ffffff;
-      font-size: 1.45rem;
+      font-size: 1.15rem;
       font-weight: 900;
       line-height: 1;
       display: inline-flex;
@@ -630,164 +640,147 @@
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-    .live-step-btn:hover:not(:disabled) {
-      background: var(--forest-hover);
-      border-color: #d4d4d8;
+      transition: all 0.14s ease;
     }
     .live-step-btn.plus-btn:hover:not(:disabled) {
-      background: #15803d;
-      border-color: #4ade80;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #03180e;
+      border-color: #ffffff;
     }
     .live-step-btn.minus-btn:hover:not(:disabled) {
-      background: #991b1b;
-      border-color: #f87171;
+      background: linear-gradient(135deg, #ff4d9a 0%, #9f1239 100%);
+      color: #ffffff;
+      border-color: #ffa6cd;
     }
     .live-step-btn.flash-green {
-      background: #16a34a !important;
-      border-color: #4ade80 !important;
-      color: #ffffff !important;
+      background: var(--emerald) !important;
+      border-color: #ffffff !important;
+      color: #03180e !important;
     }
     .live-step-btn:disabled {
-      opacity: 0.35;
-      background: #191820;
+      opacity: 0.3;
+      background: #080d20;
       color: var(--muted);
       cursor: not-allowed;
     }
 
     .live-qty-num {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      background: #050918;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.08rem;
+      font-size: 0.88rem;
       font-weight: 900;
       color: var(--text);
-      white-space: nowrap;
-      padding: 0 0.2rem;
     }
     .live-qty-num.has-qty {
-      color: #34d399;
-      border-color: rgba(52, 211, 153, 0.45);
-    }
-
-    .card-action-row {
-      display: flex;
-      align-items: center;
-      justify-content: stretch;
+      color: var(--emerald);
+      border-color: var(--emerald);
     }
 
     .cutinfo-btn {
       width: 100%;
-      height: 40px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28) 0%, rgba(109, 40, 217, 0.28) 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 0 0.85rem;
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #ffffff;
+      height: 28px;
+      background: rgba(0, 240, 255, 0.09);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 8px;
+      padding: 0 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cyan);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
       cursor: pointer;
-      touch-action: manipulation;
       transition: all 0.15s ease;
     }
     .cutinfo-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, #a855f7 0%, #6d28d9 100%);
-      border-color: #fde047;
+      background: var(--cyan);
+      color: #041024;
+      border-color: #ffffff;
     }
     .cutinfo-btn:disabled {
-      opacity: 0.5;
-      border-color: var(--border-strong);
-      background: var(--surface);
+      opacity: 0.4;
+      border-color: var(--border);
+      background: #080d20;
       color: var(--muted);
       cursor: not-allowed;
     }
 
-    /* Blocking Popup Overlay for Cut info */
+    /* Cut Info Popup */
     .cutinfo-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 5, 14, 0.9);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 500;
       padding: 1rem;
     }
-    .cutinfo-overlay.open {
-      display: flex;
-    }
+    .cutinfo-overlay.open { display: flex; }
     .cutinfo-popup {
       width: fit-content;
       max-width: 96vw;
       min-width: min(360px, 92vw);
-      background: #171522;
-      border: 2px solid #a855f7;
-      border-radius: 20px;
+      background: #0c142e;
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
       padding: 1.65rem 1.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 240, 255, 0.28);
       text-align: center;
     }
     .cutinfo-popup-header {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.3rem, 3.6vw, 1.8rem);
-      font-weight: 700;
-      color: #c084fc;
-      margin-bottom: 0.35rem;
-      white-space: nowrap;
+      font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      margin-bottom: 0.3rem;
     }
     .cutinfo-popup h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
-      color: var(--text);
-      margin-bottom: 1.05rem;
-      white-space: nowrap;
+      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      color: #ffffff;
+      margin-bottom: 1rem;
     }
     .cutinfo-popup-spec {
-      background: #0b0a10;
-      border: 1px solid #3f3859;
-      border-left: 5px solid #a855f7;
-      border-radius: 14px;
-      padding: 1.15rem 1.3rem;
+      background: #050814;
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
       font-family: monospace;
-      font-size: clamp(0.95rem, 4vw, 1.75rem);
+      font-size: clamp(0.95rem, 3.8vw, 1.65rem);
       font-weight: 800;
-      color: #f5f3ff;
-      line-height: 1.25;
+      color: var(--emerald);
       white-space: nowrap;
       overflow-x: auto;
-      margin-bottom: 1.3rem;
+      margin-bottom: 1.25rem;
     }
     .cutinfo-popup-close {
       width: 100%;
       min-height: 46px;
-      padding: 0.82rem 1rem;
       border-radius: 11px;
-      border: 1px solid #d8b4fe;
-      background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
-      color: #ffffff;
+      border: 1.5px solid var(--cyan);
+      background: var(--cyan);
+      color: #030b1c;
       font-size: 0.98rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
-    .cutinfo-popup-close:hover {
-      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
-    }
 
-    /* Big Centered Crate Popup Modal */
+    /* Centered Crate Popup */
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 5, 14, 0.85);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -796,16 +789,16 @@
     }
     .cart-overlay.open { display: flex; }
     .cart-popup {
-      background: #171522;
+      background: #0c142e;
       width: 100%;
       max-width: 620px;
       max-height: 88vh;
-      border-radius: 22px;
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
-      padding: 1.65rem 1.6rem;
-      border: 2px solid var(--gold);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 36px rgba(168, 85, 247, 0.28);
+      padding: 1.6rem;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 36px rgba(0, 240, 255, 0.25);
     }
     .cart-header {
       display: flex;
@@ -817,91 +810,92 @@
       flex-wrap: wrap;
     }
     .cart-header h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.55rem;
-      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #ffffff;
     }
     .cart-desc {
       font-size: 0.92rem;
-      font-weight: 600;
-      color: #c4bfd4;
+      font-weight: 700;
+      color: var(--cyan);
       margin-top: 0.55rem;
     }
     .cart-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
     .clear-all-btn {
-      background: #3f1d28;
-      color: #fecdd3;
-      border: 1.5px solid #fb7185;
-      padding: 0.55rem 1.05rem;
-      border-radius: 11px;
-      font-size: 0.92rem;
+      background: rgba(255, 42, 133, 0.16);
+      color: #ff85b8;
+      border: 1.5px solid var(--pink);
+      padding: 0.52rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .clear-all-btn:hover {
-      background: #9f1239;
+      background: var(--pink);
       color: #ffffff;
     }
     .close-btn {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      font-size: 1.65rem;
+      border: 1.5px solid var(--border-strong);
+      font-size: 1.55rem;
       width: 42px;
       height: 42px;
-      border-radius: 11px;
+      border-radius: 10px;
       cursor: pointer;
-      line-height: 1;
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .close-btn:hover { background: #27272a; }
+    .close-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
     .cart-items {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 1.15rem 0;
+      padding: 1.1rem 0;
       min-height: 180px;
     }
     .cart-notice {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #fef08a;
-      background: #2b233d;
-      border: 1px solid var(--gold);
-      padding: 0.8rem 1rem;
-      border-radius: 12px;
-      margin-bottom: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--amber);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid var(--amber);
+      padding: 0.75rem 1rem;
+      border-radius: 11px;
+      margin-bottom: 0.9rem;
       display: none;
     }
     .cart-notice.show { display: block; }
+
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.85rem;
-      margin-bottom: 0.95rem;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.85rem;
+      background: #070c1f;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 0.9rem 1rem;
       flex-wrap: wrap;
     }
     .cart-item h4 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
       margin-bottom: 0.2rem;
     }
     .cart-item-price {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      color: #4ade80;
+      color: var(--emerald);
     }
     .qty-controls {
       display: flex;
@@ -909,92 +903,93 @@
       gap: 0.35rem;
     }
     .qty-controls button {
-      min-width: 42px;
-      height: 42px;
-      padding: 0 0.65rem;
+      min-width: 40px;
+      height: 40px;
       cursor: pointer;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       border: 1.5px solid var(--border-strong);
-      background: #27272a;
-      border-radius: 10px;
+      background: #131e42;
+      border-radius: 9px;
       color: #ffffff;
-      transition: all 0.15s ease;
     }
     .qty-controls button:hover {
-      background: var(--forest-hover);
-      border-color: #d4d4d8;
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
     .qty-controls span {
-      min-width: 30px;
+      min-width: 28px;
       text-align: center;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
-      color: var(--text);
     }
     .remove-item-btn {
-      background: #3f1d28 !important;
-      color: #fecdd3 !important;
-      border: 1.5px solid #fb7185 !important;
-      border-radius: 10px !important;
-      padding: 0 0.7rem !important;
-      margin-left: 0.35rem !important;
-      font-size: 1.25rem !important;
-      cursor: pointer;
+      background: rgba(255, 42, 133, 0.16) !important;
+      color: #ff85b8 !important;
+      border-color: var(--pink) !important;
+      margin-left: 0.3rem !important;
     }
     .remove-item-btn:hover {
-      background: #be123c !important;
+      background: var(--pink) !important;
       color: #ffffff !important;
     }
+
     .cart-footer {
       border-top: 1px solid var(--border-strong);
-      padding-top: 1.15rem;
+      padding-top: 1.1rem;
     }
     .total-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.42rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      margin-bottom: 1.1rem;
-      color: var(--text);
+      margin-bottom: 1rem;
     }
     .total-row span:last-child {
-      color: #4ade80;
+      color: var(--emerald);
+      text-shadow: 0 0 12px var(--emerald-glow);
     }
     .checkout-btn {
       width: 100%;
-      min-height: 58px;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-      color: #ffffff;
-      border: 2px solid #86efac;
-      border-radius: 14px;
-      font-size: 1.22rem;
+      min-height: 56px;
+      padding: 0.95rem 1.2rem;
+      background: linear-gradient(135deg, #00ff88 0%, #00c86b 100%);
+      color: #03180e;
+      border: 2px solid #b8ffde;
+      border-radius: 13px;
+      font-size: 1.18rem;
       font-weight: 900;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.38);
-      transition: transform 0.14s ease, filter 0.15s ease;
+      box-shadow: 0 8px 24px rgba(0, 255, 136, 0.35);
     }
     .checkout-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+      filter: brightness(1.07);
     }
 
-    /* Receipt, Truckload Reference & Tutorial Modal */
+    /* Modals (Tutorial, Truckload Ref, Receipt) */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(2px);
-      display: none; align-items: center; justify-content: center;
-      z-index: 300; padding: 1rem;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1rem;
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-      background: var(--card); width: 100%; max-width: 425px;
-      border-radius: 16px; padding: 1.5rem;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      background: #0c142e;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 18px;
+      padding: 1.5rem;
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
     }
     .modal-box.ref-modal-box {
       max-width: 780px;
@@ -1009,21 +1004,27 @@
       margin-bottom: 0.5rem;
     }
     .modal-box h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      margin-bottom: 0.35rem; color: var(--text); font-size: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
     }
-    .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .modal-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
 
     .tutorial-steps {
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
     }
     .tutorial-step-card {
-      background: var(--surface);
+      background: #070c1f;
       border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--gold);
+      border-left: 4px solid var(--cyan);
       border-radius: 12px;
       padding: 0.8rem 0.95rem;
     }
@@ -1034,23 +1035,22 @@
       margin-bottom: 0.25rem;
     }
     .tutorial-num {
-      background: var(--gold);
-      color: #ffffff;
-      font-size: 0.74rem;
+      background: var(--cyan);
+      color: #030b1c;
+      font-size: 0.72rem;
       font-weight: 900;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 6px;
     }
     .tutorial-step-card h4 {
-      font-family: Georgia, "Times New Roman", serif;
       font-size: 0.98rem;
-      color: var(--text);
+      font-weight: 800;
+      color: #ffffff;
     }
     .tutorial-step-card p {
       font-size: 0.84rem;
-      color: #e4e1ea;
+      color: #cbd5e1;
       margin-bottom: 0;
-      line-height: 1.42;
     }
 
     .truck-ref-grid {
@@ -1060,74 +1060,94 @@
       margin-bottom: 1.1rem;
     }
     .truck-ref-card {
-      background: var(--surface);
+      background: #070c1f;
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
     .truck-ref-card img {
       width: 100%;
       height: 155px;
       object-fit: cover;
       border-bottom: 1px solid var(--border);
-      background: #0d0c11;
+      background: #050814;
     }
     .truck-ref-body {
       padding: 0.8rem 0.9rem;
     }
     .truck-ref-tag {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.7rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: var(--forest);
-      color: #e4e4e7;
+      letter-spacing: 0.05em;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 6px;
       margin-bottom: 0.4rem;
     }
     .truck-ref-body h4 {
-      font-family: Georgia, "Times New Roman", serif;
       font-size: 0.98rem;
-      color: var(--text);
-      margin-bottom: 0.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
     }
     .truck-ref-body p {
       font-size: 0.8rem;
-      color: #d8d4e3;
+      color: #cbd5e1;
       margin-bottom: 0;
-      line-height: 1.4;
     }
 
     .autoclose-note {
-      font-size: 0.82rem; font-weight: 700; color: #c084fc;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--cyan);
       margin-bottom: 0.7rem;
     }
     .receipt-preview {
-      width: 100%; height: 150px; background: #0e0d13;
-      border: 1px solid var(--border-strong); border-radius: 10px;
-      padding: 0.75rem; font-family: monospace; font-size: 0.85rem;
-      resize: none; margin-bottom: 0.85rem; color: var(--text);
+      width: 100%;
+      height: 150px;
+      background: #050814;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      resize: none;
+      margin-bottom: 0.85rem;
+      color: var(--emerald);
     }
-    .modal-actions { display: flex; flex-direction: column; gap: 0.55rem; }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
     .btn-copy-primary {
-      background: var(--forest); color: white; border: none; padding: 0.82rem;
-      border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      background: var(--emerald);
+      color: #03180e;
+      border: none;
+      padding: 0.82rem;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
     }
-    .btn-copy-primary:hover { background: var(--forest-hover); }
     .btn-close-modal {
-      background: #23212d; color: var(--text); border: none;
-      padding: 0.68rem; border-radius: 10px; cursor: pointer;
-      font-weight: 600; font-size: 0.88rem;
+      background: #131e42;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 0.68rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
     }
-    .btn-close-modal:hover { background: #2e2b3b; }
 
-    /* Blank Locked Screen */
+    /* Locked Session Screen */
     body.shop-locked {
-      background: #08080a;
+      background: var(--bg);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -1135,38 +1155,50 @@
       padding: 1.5rem;
     }
     .locked-box {
-      max-width: 385px;
+      max-width: 390px;
       width: 100%;
       text-align: center;
       padding: 2.1rem 1.6rem;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--card);
-      box-shadow: var(--shadow-md);
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      background: #0c142e;
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.22);
     }
     .locked-box h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--text);
-      font-size: 1.35rem;
+      color: var(--emerald);
+      font-size: 1.4rem;
+      font-weight: 900;
       margin-bottom: 0.5rem;
     }
     .locked-box p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">🪵 Sarm's <span>Wood Store</span></div>
+    <div class="logo">🪵 Sarm's Wood Store <span class="logo-badge">LT2</span></div>
+
+    <div class="header-cut-dock" id="side-cut-panel">
+      <div class="cut-dock-label">
+        <span class="cut-dock-title">Cut Mode</span>
+        <span class="cut-dock-status" id="cut-status">Choose cut</span>
+      </div>
+      <div class="cut-toggle-group">
+        <button type="button" class="cut-pill-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
+        <button type="button" class="cut-pill-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
+      </div>
+    </div>
+
     <div class="header-actions">
       <div class="header-total-badge" id="header-total-badge">
-        <span class="total-label">Total:</span>
+        <span class="total-label">Total</span>
         <span class="total-amount" id="header-total">$0</span>
       </div>
-      <button type="button" class="ref-btn" onclick="openTutorialModal()">📖 Tutorial</button>
-      <button type="button" class="ref-btn" onclick="openTruckloadRef()">🚚 Truckload reference</button>
+      <button type="button" class="nav-btn" onclick="openTutorialModal()">Tutorial</button>
+      <button type="button" class="nav-btn" onclick="openTruckloadRef()">Truckload Ref</button>
       <div class="crate-step-group">
         <div class="copy-order-callout">
           <span>Copy your order here</span>
@@ -1178,42 +1210,33 @@
   </header>
 
   <div id="store-content">
-    <section class="hero">
-      <h1>Sarm's Wood Store</h1>
-      <p>Choose <strong>1x1Cut</strong> or <strong>Uncut</strong> on the Cut Selection , copy &amp; paste order on <strong>My Post</strong>.</p>
+    <section class="command-deck">
+      <div class="banner-bar">
+        <div class="banner-text">
+          <h1>Sarm's <span>Wood Store</span></h1>
+          <p>Pick <strong>1x1Cut</strong> or <strong>Uncut</strong> in the header, add up to 10 items to your crate, and paste on <strong>My Post</strong>.</p>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
+          <button class="filter-btn" onclick="setFilter('Common', this)">Common</button>
+          <button class="filter-btn" onclick="setFilter('Rare', this)">Rare</button>
+          <button class="filter-btn" onclick="setFilter('Unique', this)">Unique</button>
+          <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
+        </div>
+      </div>
     </section>
 
-    <div class="controls">
-      <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
-      <div class="filters">
-        <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
-        <button class="filter-btn" onclick="setFilter('Common', this)">Common</button>
-        <button class="filter-btn" onclick="setFilter('Rare', this)">Rare</button>
-        <button class="filter-btn" onclick="setFilter('Unique', this)">Unique</button>
-        <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
-      </div>
-    </div>
-
-    <div class="shop-layout">
-      <aside class="side-cut-panel" id="side-cut-panel">
-        <div class="side-cut-header">
-          <h2>Cut Selection</h2>
-          <span class="cut-req-pill" id="cut-req-pill">Required</span>
-        </div>
-        <p>Pick a cut style for all woods below:</p>
-        <button type="button" class="cut-option-btn" id="cut-btn-1x1Cut" onclick="selectGlobalCut('1x1Cut')">1x1Cut</button>
-        <button type="button" class="cut-option-btn" id="cut-btn-Uncut" onclick="selectGlobalCut('Uncut')">Uncut</button>
-        <div class="cut-status" id="cut-status">please choose cut options</div>
-      </aside>
-
-      <main class="container" style="padding: 0;">
-        <div class="product-grid" id="product-grid"></div>
-      </main>
-    </div>
+    <main class="shop-main">
+      <div class="product-grid" id="product-grid"></div>
+    </main>
   </div>
 
-  <!-- Blocking Popup for Cut info -->
-  <div class="cutinfo-overlay" id="cutinfo-modal">
+  <!-- Cut Info Modal -->
+  <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
     <div class="cutinfo-popup">
       <div class="cutinfo-popup-header" id="cutinfo-popup-header">1x1Cut Information</div>
       <h3 id="cutinfo-popup-title">Wood Name</h3>
@@ -1234,30 +1257,30 @@
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 1</span>
-            <h4>Pick a Cut Option First</h4>
+            <h4>Pick a Cut Mode</h4>
           </div>
-          <p>In the <strong>Cut Selection</strong> panel, choose <strong>1x1Cut</strong> or <strong>Uncut</strong>. <strong>Uncut</strong> costs 3x the base price and shows larger plank dimensions.</p>
+          <p>In the top <strong>Cut Mode</strong> control, choose <strong>1x1Cut</strong> or <strong>Uncut</strong>. <strong>Uncut</strong> costs 3x the base price and shows larger plank dimensions.</p>
         </div>
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 2</span>
             <h4>Filter, Search &amp; Check Stock</h4>
           </div>
-          <p>Use the search bar or category buttons (<strong>All</strong>, <strong>Common</strong>, <strong>Rare</strong>, <strong>Unique</strong>, <strong>Seasonal</strong>) to find wood. Check each card's <strong>1x1Cut Stock</strong> and <strong>Uncut Stock</strong> before adding.</p>
+          <p>Use the search box or rarity tabs (<strong>All</strong>, <strong>Common</strong>, <strong>Rare</strong>, <strong>Unique</strong>, <strong>Seasonal</strong>) to find wood. Check each card's <strong>1x1Cut</strong> and <strong>Uncut</strong> stock.</p>
         </div>
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 3</span>
             <h4>Add Wood &amp; View Cut Info</h4>
           </div>
-          <p>Click <strong>+</strong> to add wood to your crate and <strong>−</strong> to remove it. Click the <strong>Info</strong> button on any card to see exact cross-plank measurements for your selected cut.</p>
+          <p>Click <strong>+</strong> to add wood to your crate and <strong>−</strong> to remove it. Click <strong>Info</strong> on any card to check exact cross-plank dimensions.</p>
         </div>
         <div class="tutorial-step-card">
           <div class="tutorial-step-top">
             <span class="tutorial-num">Step 4</span>
             <h4>Open Crate &amp; Copy Order</h4>
           </div>
-          <p>You can hold up to <strong>10</strong> total items in your crate. Open <strong>CRATE</strong>, review your total, and click <strong>Copy Order</strong> to copy your formatted order text for <strong>My Post</strong>.</p>
+          <p>Hold up to <strong>10</strong> total items in your crate. Click <strong>CRATE</strong>, review your total, and press <strong>Copy Order</strong> to copy your formatted order for <strong>My Post</strong>.</p>
         </div>
       </div>
       <div class="modal-actions">
@@ -1270,7 +1293,7 @@
   <div class="modal-overlay" id="truck-ref-modal" onclick="if(event.target === this) closeTruckloadRef()">
     <div class="modal-box ref-modal-box">
       <div class="modal-header-row">
-        <h3>Truckload reference</h3>
+        <h3>Truckload Reference</h3>
         <button type="button" class="close-btn" onclick="closeTruckloadRef()">&times;</button>
       </div>
       <p>In-game truckload reference showing <strong>Uncut</strong>, <strong>Going to Cut</strong>, and <strong>1x1Cut</strong>.</p>
@@ -1306,7 +1329,7 @@
     </div>
   </div>
 
-  <!-- Big Centered Crate Popup -->
+  <!-- Centered Crate Popup -->
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-popup">
       <div class="cart-header">
@@ -1331,6 +1354,7 @@
     </div>
   </div>
 
+  <!-- Receipt Modal -->
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
       <h3>Copied!</h3>
@@ -1396,7 +1420,6 @@
     let selectedCut = '';
     let cart = [];
     let autoCloseTimer = null;
-    let scrollRafId = null;
 
     function flashGreen(el) {
       if (!el) return;
@@ -1406,7 +1429,7 @@
       if (el._greenTimer) clearTimeout(el._greenTimer);
       el._greenTimer = setTimeout(() => {
         el.classList.remove('flash-green');
-      }, 1000);
+      }, 850);
     }
 
     function shakeCartHeartbeat() {
@@ -1420,28 +1443,12 @@
       if (cartBtn._shakeTimer) clearTimeout(cartBtn._shakeTimer);
       cartBtn._shakeTimer = setTimeout(() => {
         cartBtn.classList.remove('heartbeat-shake');
-      }, 750);
+      }, 600);
     }
-
-    function updateScrollProgress() {
-      scrollRafId = null;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!scrollRafId) {
-        scrollRafId = requestAnimationFrame(updateScrollProgress);
-      }
-    }, { passive: true });
-
-    window.addEventListener('resize', updateScrollProgress, { passive: true });
 
     function openTutorialModal() {
       document.getElementById('tutorial-modal').classList.add('open');
     }
-
     function closeTutorialModal() {
       document.getElementById('tutorial-modal').classList.remove('open');
     }
@@ -1449,7 +1456,6 @@
     function openTruckloadRef() {
       document.getElementById('truck-ref-modal').classList.add('open');
     }
-
     function closeTruckloadRef() {
       document.getElementById('truck-ref-modal').classList.remove('open');
     }
@@ -1526,27 +1532,18 @@
 
     function hideNoticeMessage() {
       const noticeEl = document.getElementById('cart-notice');
-      if (noticeEl) {
-        noticeEl.classList.remove('show');
-      }
+      if (noticeEl) noticeEl.classList.remove('show');
     }
 
     function selectGlobalCut(cut) {
       selectedCut = cut;
-
       ['1x1Cut', 'Uncut'].forEach(opt => {
         const btn = document.getElementById(`cut-btn-${opt}`);
         if (btn) btn.classList.toggle('selected', selectedCut === opt);
       });
 
-      const reqPill = document.getElementById('cut-req-pill');
-      if (reqPill) {
-        reqPill.textContent = selectedCut;
-        reqPill.classList.add('selected-pill');
-      }
-
       const statusEl = document.getElementById('cut-status');
-      statusEl.textContent = `Active cut: ${selectedCut}`;
+      statusEl.textContent = `Active: ${selectedCut}`;
       statusEl.classList.add('ready');
       hideNoticeMessage();
       renderProducts();
@@ -1554,7 +1551,7 @@
 
     function openCutInfoModal(key) {
       if (!selectedCut) {
-        showNoticeMessage("please choose on (cut selection) if you want 1x1cut or uncut", true);
+        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
         return;
       }
       const product = products.find(p => p.key === key);
@@ -1573,7 +1570,7 @@
 
     function generatePlankSVG(p, isBig) {
       const glowStyle = p.style === 'neon'
-        ? `style="filter: drop-shadow(0 0 8px ${p.top});"`
+        ? `style="filter: drop-shadow(0 0 6px ${p.top});"`
         : '';
 
       let extraOverlay = '';
@@ -1613,12 +1610,8 @@
     }
 
     function compactNum(amount) {
-      if (amount >= 1000000) {
-        return `${Number((amount / 1000000).toFixed(2))}m`;
-      }
-      if (amount >= 1000) {
-        return `${Number((amount / 1000).toFixed(2))}k`;
-      }
+      if (amount >= 1000000) return `${Number((amount / 1000000).toFixed(2))}m`;
+      if (amount >= 1000) return `${Number((amount / 1000).toFixed(2))}k`;
       return `${amount}`;
     }
 
@@ -1635,20 +1628,13 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderProducts();
-      requestAnimationFrame(updateScrollProgress);
     }
 
     function formatCutStockText(key, cut) {
-      if (isWoodNA(key, cut)) {
-        return { text: 'N/A', cls: 'zero' };
-      }
-      if (!hasLimitedStock(key)) {
-        return { text: 'Unlimited', cls: 'unlimited' };
-      }
+      if (isWoodNA(key, cut)) return { text: 'N/A', cls: 'zero' };
+      if (!hasLimitedStock(key)) return { text: 'Unlim', cls: 'unlimited' };
       const rem = getRemainingCutStock(key, cut);
-      if (rem <= 0) {
-        return { text: '0 (Out)', cls: 'zero' };
-      }
+      if (rem <= 0) return { text: '0', cls: 'zero' };
       return { text: `${rem}`, cls: '' };
     }
 
@@ -1682,50 +1668,51 @@
 
         const cut1x1Stock = formatCutStockText(p.key, '1x1Cut');
         const cutUncutStock = formatCutStockText(p.key, 'Uncut');
-
-        const cutInfoLabel = `Info:${selectedCut || 'None'}`;
+        const cutInfoLabel = `Info · ${selectedCut || 'Cut'}`;
 
         return `
-          <div class="card ${(woodNA || !anyStock) ? 'sold-out' : ''}">
-            <div class="card-top">
-              <div class="card-top-row">
-                <div class="card-plank-meta">
-                  ${generatePlankSVG(p, isBig)}
-                  <div class="card-cut-label">Cut: ${selectedCut ? selectedCut : 'None'}</div>
-                </div>
-                <div class="card-top-right">
+          <div class="card ${inBoxQty > 0 ? 'has-items' : ''} ${(woodNA || !anyStock) ? 'sold-out' : ''}">
+            <div class="woodbox-hud">
+              <div class="woodbox-hud-top">
+                <div class="woodbox-hud-left">
                   <span class="condition-badge ${badgeClass}">${p.tag}</span>
-                  <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
+                  <span class="card-cut-chip ${selectedCut ? 'active-cut' : ''}">${selectedCut || 'No Cut'}</span>
+                </div>
+                <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
+              </div>
+              <h3 class="card-title">${p.name}</h3>
+            </div>
+
+            <div class="woodbox-body">
+              <div class="woodbox-showcase">
+                <div class="plank-stage">
+                  ${generatePlankSVG(p, isBig)}
+                </div>
+                <div class="woodbox-pricing">
+                  <span class="unit-price-tag">${activeCut}</span>
+                  <div class="card-price-center">${formatPrice(price)}</div>
+                  <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">Sub: ${formatPrice(boxTotal)}</div>
                 </div>
               </div>
-              <div class="card-title-row">
-                <h3 class="card-title">${p.name}</h3>
-              </div>
-            </div>
-            <div class="card-body">
+
               <div class="stock-breakdown">
-                <div class="stock-pill stock-pill-1x1">
-                  <span class="stock-pill-label">1x1Cut Stock</span>
+                <div class="stock-pill">
+                  <span class="stock-pill-label">1x1</span>
                   <span class="stock-pill-val ${cut1x1Stock.cls}">${cut1x1Stock.text}</span>
                 </div>
                 <div class="stock-pill">
-                  <span class="stock-pill-label">Uncut Stock</span>
+                  <span class="stock-pill-label">Uncut</span>
                   <span class="stock-pill-val ${cutUncutStock.cls}">${cutUncutStock.text}</span>
                 </div>
               </div>
 
-              <div class="card-middle-totals">
-                <div class="card-price-center">${formatPrice(price)}</div>
-                <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">Total: ${formatPrice(boxTotal)}</div>
-              </div>
+              <div class="woodbox-controls">
+                <div class="live-qty-row">
+                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to crate">+</button>
+                  <div class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}">${inBoxQty}</div>
+                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('${cartKey}', -1)" title="Remove from crate">−</button>
+                </div>
 
-              <div class="live-qty-row">
-                <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to cart">+</button>
-                <div class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}">${inBoxQty}</div>
-                <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('${cartKey}', -1)" title="Remove from cart">−</button>
-              </div>
-
-              <div class="card-action-row">
                 <button type="button" class="cutinfo-btn" ${selectedCut ? '' : 'disabled'} onclick="openCutInfoModal('${p.key}')">${cutInfoLabel}</button>
               </div>
             </div>
@@ -1740,11 +1727,11 @@
 
     function addToCart(key, btnEl) {
       if (!selectedCut) {
-        showNoticeMessage("please choose on (cut selection) if you want 1x1cut or uncut", true);
+        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
         return;
       }
       if (isWoodNA(key, selectedCut)) {
-        showNoticeMessage("N/A - This wood is currently unavailable", true);
+        showNoticeMessage("N/A - Unavailable", true);
         return;
       }
       if (getCartTotalQty() >= MAX_PER_PERSON) return;
@@ -1817,7 +1804,7 @@
 
       const listContainer = document.getElementById('cart-items-list');
       if (cart.length === 0) {
-        listContainer.innerHTML = '<p style="color:#9893a6;text-align:center;margin-top:2.5rem;font-size:1.05rem;">Empty (0/10)</p>';
+        listContainer.innerHTML = '<p style="color:#7f96c4;text-align:center;margin-top:2.5rem;font-size:1.05rem;font-weight:700;">Crate is empty (0/10)</p>';
         return;
       }
 
@@ -1880,7 +1867,7 @@
         return;
       }
       if (!selectedCut) {
-        showNoticeMessage("please choose if you want 1x1cut or uncut", true);
+        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
         return;
       }
       if (cart.length === 0) return;
@@ -1925,7 +1912,6 @@
     } else {
       renderProducts();
       updateCartUI();
-      updateScrollProgress();
     }
   </script>
 </body>
