@@ -1367,12 +1367,12 @@
     .cart-popup {
       background: #0c142e;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       max-height: 88vh;
       border-radius: 20px;
       display: flex;
       flex-direction: column;
-      padding: 1.4rem;
+      padding: 1.3rem;
       border: 2px solid var(--cyan);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 36px rgba(0, 240, 255, 0.25);
     }
@@ -1381,21 +1381,21 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 0.8rem;
+      padding-bottom: 0.72rem;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
     .cart-header h2 {
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       color: #ffffff;
     }
     .cart-desc {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--cyan);
-      margin-top: 0.5rem;
+      margin-top: 0.45rem;
     }
     .cart-header-actions {
       display: flex;
@@ -1406,10 +1406,10 @@
       background: rgba(255, 42, 133, 0.16);
       color: #ff85b8;
       border: 1.5px solid var(--pink);
-      min-height: 40px;
-      padding: 0.45rem 0.85rem;
+      min-height: 38px;
+      padding: 0.4rem 0.78rem;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1421,8 +1421,8 @@
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
       font-size: 1.5rem;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       cursor: pointer;
       color: var(--text);
@@ -1435,59 +1435,116 @@
     .cart-items {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 1rem 0;
-      min-height: 160px;
+      padding: 0.8rem 0;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
     .cart-notice {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--amber);
       background: rgba(255, 209, 102, 0.12);
       border: 1px solid var(--amber);
-      padding: 0.7rem 0.95rem;
+      padding: 0.65rem 0.9rem;
       border-radius: 11px;
-      margin-bottom: 0.85rem;
       display: none;
     }
     .cart-notice.show { display: block; }
+
+    .store-crate-section {
+      background: #060b1c;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+    }
+    .store-crate-section.wood-section {
+      border-color: rgba(0, 240, 255, 0.42);
+    }
+    .store-crate-section.item-section {
+      border-color: rgba(0, 255, 136, 0.42);
+    }
+    .store-crate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+    .store-crate-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .store-crate-section.item-section .store-crate-title {
+      color: var(--emerald);
+    }
+    .store-crate-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .store-crate-sub {
+      color: var(--emerald);
+      font-weight: 900;
+    }
+    .store-crate-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 0.85rem 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-      background: #070c1f;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 0.8rem 0.9rem;
+      gap: 0.65rem;
+      margin-bottom: 0.55rem;
+      background: #0b132e;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 0.65rem 0.78rem;
       flex-wrap: wrap;
     }
+    .cart-item:last-child {
+      margin-bottom: 0;
+    }
     .cart-item h4 {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: #ffffff;
-      margin-bottom: 0.18rem;
+      margin-bottom: 0.14rem;
     }
     .cart-item-price {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--emerald);
     }
     .qty-controls {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
     }
     .qty-controls button {
-      min-width: 40px;
-      height: 40px;
+      min-width: 36px;
+      height: 36px;
       cursor: pointer;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       border: 1.5px solid var(--border-strong);
       background: #131e42;
-      border-radius: 9px;
+      border-radius: 8px;
       color: #ffffff;
     }
     .qty-controls button:hover {
@@ -1495,16 +1552,16 @@
       color: var(--cyan);
     }
     .qty-controls span {
-      min-width: 28px;
+      min-width: 24px;
       text-align: center;
-      font-size: 1.08rem;
+      font-size: 1rem;
       font-weight: 900;
     }
     .remove-item-btn {
       background: rgba(255, 42, 133, 0.16) !important;
       color: #ff85b8 !important;
       border-color: var(--pink) !important;
-      margin-left: 0.25rem !important;
+      margin-left: 0.2rem !important;
     }
     .remove-item-btn:hover {
       background: var(--pink) !important;
@@ -1513,15 +1570,15 @@
 
     .cart-footer {
       border-top: 1px solid var(--border-strong);
-      padding-top: 1rem;
+      padding-top: 0.9rem;
     }
     .total-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 900;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .total-row span:last-child {
       color: var(--emerald);
@@ -1529,13 +1586,13 @@
     }
     .checkout-btn {
       width: 100%;
-      min-height: 54px;
-      padding: 0.9rem 1.2rem;
+      min-height: 52px;
+      padding: 0.85rem 1.2rem;
       background: linear-gradient(135deg, #00ff88 0%, #00c86b 100%);
       color: #03180e;
       border: 2px solid #b8ffde;
       border-radius: 13px;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -1897,7 +1954,7 @@
             <span class="tutorial-num">Step 4</span>
             <h4>Open Crate &amp; Copy Order</h4>
           </div>
-          <p>Hold up to <strong>10</strong> wood items (or <strong>100</strong> in Item Store) in your crate. Click <strong>CRATE</strong>, review your total, and press <strong>Copy Order</strong> to copy your formatted order for <strong>My Post</strong>.</p>
+          <p>Each store has its own crate limit (<strong>10</strong> for Wood Store, <strong>100</strong> for Item Store). Open <strong>CRATE</strong> to see both sections together and press <strong>Copy Order</strong> to copy your combined order for <strong>My Post</strong>.</p>
         </div>
       </div>
       <div class="modal-actions">
@@ -1950,20 +2007,41 @@
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-popup">
       <div class="cart-header">
-        <h2>CRATE (Max <span id="cart-max-modal">10</span>)</h2>
+        <h2>COMBINED CRATE</h2>
         <div class="cart-header-actions">
           <button class="clear-all-btn" onclick="clearAllCart()">Clear All</button>
           <button class="close-btn" onclick="toggleCart()">&times;</button>
         </div>
       </div>
-      <p class="cart-desc">Copy your order here</p>
+      <p class="cart-desc">Separate store crates below — Copy Order copies both together</p>
       <div class="cart-items" id="cart-items">
         <div class="cart-notice" id="cart-notice">please choose cut options</div>
-        <div id="cart-items-list"></div>
+
+        <div class="store-crate-section wood-section">
+          <div class="store-crate-head">
+            <span class="store-crate-title">🪵 Wood Crate (<span id="wood-crate-count">0</span>/<span id="wood-crate-max">10</span>)</span>
+            <div class="store-crate-meta">
+              <span class="store-crate-sub" id="wood-crate-subtotal">$0</span>
+              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('wood')">Clear Wood</button>
+            </div>
+          </div>
+          <div id="wood-crate-list"></div>
+        </div>
+
+        <div class="store-crate-section item-section">
+          <div class="store-crate-head">
+            <span class="store-crate-title">🎁 Item Crate (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
+            <div class="store-crate-meta">
+              <span class="store-crate-sub" id="item-crate-subtotal">$0</span>
+              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">Clear Items</button>
+            </div>
+          </div>
+          <div id="item-crate-list"></div>
+        </div>
       </div>
       <div class="cart-footer">
         <div class="total-row">
-          <span>Total:</span>
+          <span>Combined Total:</span>
           <span id="cart-total">$0</span>
         </div>
         <button class="checkout-btn" onclick="generateOrder()">Copy Order</button>
@@ -2076,8 +2154,28 @@
     let itemDraftQty = {}; // { [itemIndex]: string }
     let itemEntryErrors = {}; // { [itemIndex]: { text, isInfo } }
     let activeKeypadItemIndex = null;
-    let cart = [];
+    let woodCrate = [];
+    let itemCrate = [];
     let autoCloseTimer = null;
+
+    function getCrateByStore(storeType) {
+      return storeType === 'item' ? itemCrate : woodCrate;
+    }
+
+    function getStoreTotalQty(storeType) {
+      return getCrateByStore(storeType).reduce((sum, i) => sum + i.qty, 0);
+    }
+
+    function getStoreSubtotal(storeType) {
+      return getCrateByStore(storeType).reduce((sum, i) => sum + (i.price * i.qty), 0);
+    }
+
+    function getAllCrateItems() {
+      return [
+        ...woodCrate.map(i => ({ ...i, store: 'wood' })),
+        ...itemCrate.map(i => ({ ...i, store: 'item' }))
+      ];
+    }
 
     function openCyberKeypad(itemIndex) {
       const item = ITEMS[itemIndex];
@@ -2214,7 +2312,7 @@
     }
 
     function getItemOptionTotalInCart(itemIndex, option) {
-      return cart
+      return itemCrate
         .filter(c => c.itemIndex === itemIndex && c.cut === option)
         .reduce((sum, c) => sum + c.qty, 0);
     }
@@ -2263,13 +2361,13 @@
       if (!item || !option || isItemOptionBlocked(item, option)) return;
 
       const remStock = getItemRemainingStockForOption(item, itemIndex, option);
-      const otherCartQty = getCartTotalQty() - getItemOptionTotalInCart(itemIndex, option);
-      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+      const otherItemCrateQty = getStoreTotalQty('item') - getItemOptionTotalInCart(itemIndex, option);
+      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
 
       if (hasItemOptionLimitedStock(item, option) && num > remStock) {
         itemEntryErrors[itemIndex] = { text: `Max stock is ${remStock}!`, isInfo: false };
       } else if (num > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `Crate max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `Item Crate max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
       } else {
         delete itemEntryErrors[itemIndex];
       }
@@ -2302,11 +2400,11 @@
 
       const blocked = !option || isItemOptionBlocked(item, option);
       const remStock = option ? getItemRemainingStockForOption(item, itemIndex, option) : 0;
-      const otherCartQty = getCartTotalQty() - inCartQty;
-      const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+      const otherItemCrateQty = getStoreTotalQty('item') - inCartQty;
+      const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
       const overStock = option && hasItemOptionLimitedStock(item, option) && draftNum > remStock;
       const overCrate = draftNum > maxByCrate;
-      const crateFull = getCartTotalQty() >= MAX_ITEM_PER_PERSON;
+      const crateFull = getStoreTotalQty('item') >= MAX_ITEM_PER_PERSON;
 
       const errObj = itemEntryErrors[itemIndex];
       if (errEl) {
@@ -2317,7 +2415,7 @@
           errEl.textContent = `Max stock is ${remStock}!`;
           errEl.className = 'item-error-msg';
         } else if (overCrate) {
-          errEl.textContent = `Crate max is ${MAX_ITEM_PER_PERSON}!`;
+          errEl.textContent = `Item Crate max is ${MAX_ITEM_PER_PERSON}!`;
           errEl.className = 'item-error-msg';
         } else {
           errEl.textContent = !option ? 'Choose Gift, Box, or Loose' : '';
@@ -2358,11 +2456,11 @@
 
       const cleanName = item.name.trim();
       const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
-      const existing = cart.find(c => c.cartKey === cartKey);
+      const existing = itemCrate.find(c => c.cartKey === cartKey);
       const currentItemQty = existing ? existing.qty : 0;
 
-      const otherCartQty = getCartTotalQty() - currentItemQty;
-      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+      const otherItemCrateQty = getStoreTotalQty('item') - currentItemQty;
+      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
       const maxAllowedByStock = hasItemOptionLimitedStock(item, option)
         ? Math.max(0, Number(getRawOptionStock(item, option)) || 0)
         : Infinity;
@@ -2374,7 +2472,7 @@
       }
 
       if (targetQty > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `Crate limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `Item Crate limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
         renderProducts();
         return;
       }
@@ -2383,12 +2481,12 @@
       const price = getItemOptionPrice(item, option);
 
       if (targetQty <= 0) {
-        cart = cart.filter(c => c.cartKey !== cartKey);
+        itemCrate = itemCrate.filter(c => c.cartKey !== cartKey);
       } else if (existing) {
         existing.qty = targetQty;
         existing.price = price;
       } else {
-        cart.push({
+        itemCrate.push({
           cartKey,
           itemIndex,
           key: cleanName.toLowerCase(),
@@ -2423,7 +2521,7 @@
         woodFilters.classList.add('hidden');
         searchInput.placeholder = 'Search item...';
         bannerTitle.innerHTML = `Sarm's <span>Item Store</span>`;
-        bannerSubtitle.innerHTML = `Choose <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, type a quantity, and click <strong>Add</strong> (Crate Max 100).`;
+        bannerSubtitle.innerHTML = `Choose <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, type a quantity, and click <strong>Add</strong> (Item Crate Max 100).`;
         hideNoticeMessage();
       } else {
         switchBtn.classList.remove('active-mode');
@@ -2497,7 +2595,7 @@
     function getRemainingCutStock(key, cut) {
       if (!hasLimitedStock(key)) return Infinity;
       const base = getStock(key, cut);
-      const inCart = cart.find(i => i.cartKey === `${key}-${cut}`);
+      const inCart = woodCrate.find(i => i.cartKey === `${key}-${cut}`);
       return Math.max(0, base - (inCart ? inCart.qty : 0));
     }
 
@@ -2512,7 +2610,8 @@
         sessionStorage.setItem(SAVE_LOG_KEY, JSON.stringify({
           savedAt: new Date().toISOString(),
           receipt: receiptText,
-          cart: cart
+          woodCrate,
+          itemCrate
         }));
       } catch (e) {}
     }
@@ -2656,8 +2755,8 @@
       return { text: `${rem}`, cls: '' };
     }
 
-    function renderItemsStore(search, grid, totalInCart) {
-      const crateFull = totalInCart >= MAX_ITEM_PER_PERSON;
+    function renderItemsStore(search, grid, totalItemsInCrate) {
+      const crateFull = totalItemsInCrate >= MAX_ITEM_PER_PERSON;
       const entries = ITEMS
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
@@ -2698,7 +2797,7 @@
         const cartKey = hasOption
           ? `item-${idx}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${chosenOption.toLowerCase()}`
           : '';
-        const cartItem = hasOption ? cart.find(c => c.cartKey === cartKey) : null;
+        const cartItem = hasOption ? itemCrate.find(c => c.cartKey === cartKey) : null;
         const inCartQty = cartItem ? cartItem.qty : 0;
 
         if (itemDraftQty[idx] === undefined) {
@@ -2711,8 +2810,8 @@
         const subTotal = unitPrice * displayQty;
 
         const remStock = hasOption ? getItemRemainingStockForOption(item, idx, chosenOption) : 0;
-        const otherCartQty = totalInCart - inCartQty;
-        const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+        const otherItemCrateQty = totalItemsInCrate - inCartQty;
+        const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
         const overStock = hasOption && hasItemOptionLimitedStock(item, chosenOption) && draftNum > remStock;
         const overCrate = draftNum > maxByCrate;
         const canAdd = hasOption && !isChosenBlocked && !crateFull && !overStock && !overCrate && (draftNum > 0 || remStock > 0);
@@ -2726,9 +2825,9 @@
         } else if (overStock) {
           errText = `Max stock is ${remStock}!`;
         } else if (overCrate) {
-          errText = `Crate max is ${MAX_ITEM_PER_PERSON}!`;
+          errText = `Item Crate max is ${MAX_ITEM_PER_PERSON}!`;
         } else if (crateFull) {
-          errText = `Crate limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+          errText = `Item Crate limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
         } else if (!hasOption) {
           errText = 'Choose Gift, Box, or Loose';
           errIsInfo = true;
@@ -2780,14 +2879,14 @@
     function renderProducts() {
       const search = document.getElementById('search-input').value.toLowerCase();
       const grid = document.getElementById('product-grid');
-      const totalInCart = getCartTotalQty();
 
       if (activeStore === 'item') {
-        renderItemsStore(search, grid, totalInCart);
+        renderItemsStore(search, grid, getStoreTotalQty('item'));
         return;
       }
 
-      const crateFull = totalInCart >= MAX_WOOD_PER_PERSON;
+      const totalWoodInCrate = getStoreTotalQty('wood');
+      const crateFull = totalWoodInCrate >= MAX_WOOD_PER_PERSON;
       const activeCut = selectedCut || '1x1Cut';
 
       const filtered = products.filter(p => {
@@ -2802,7 +2901,7 @@
         const maxStock = getStock(p.key, activeCut);
         const anyStock = hasAnyStock(p.key);
         const cartKey = `${p.key}-${activeCut}`;
-        const cartItem = selectedCut ? cart.find(i => i.cartKey === cartKey) : null;
+        const cartItem = selectedCut ? woodCrate.find(i => i.cartKey === cartKey) : null;
         const inBoxQty = cartItem ? cartItem.qty : 0;
         const boxTotal = price * inBoxQty;
         const left = limited ? Math.max(0, maxStock - inBoxQty) : Infinity;
@@ -2853,9 +2952,9 @@
 
               <div class="woodbox-controls">
                 <div class="live-qty-row">
-                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to crate">+</button>
+                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to wood crate">+</button>
                   <div class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}">${inBoxQty}</div>
-                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('${cartKey}', -1)" title="Remove from crate">−</button>
+                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('wood', '${cartKey}', -1)" title="Remove from wood crate">−</button>
                 </div>
 
                 <button type="button" class="cutinfo-btn" ${selectedCut ? '' : 'disabled'} onclick="openCutInfoModal('${p.key}')">${cutInfoLabel}</button>
@@ -2864,10 +2963,6 @@
           </div>
         `;
       }).join('');
-    }
-
-    function getCartTotalQty() {
-      return cart.reduce((sum, i) => sum + i.qty, 0);
     }
 
     function addToCart(key, btnEl) {
@@ -2879,13 +2974,13 @@
         showNoticeMessage("N/A - Unavailable", true);
         return;
       }
-      if (getCartTotalQty() >= MAX_WOOD_PER_PERSON) return;
+      if (getStoreTotalQty('wood') >= MAX_WOOD_PER_PERSON) return;
 
       const product = products.find(p => p.key === key);
       const cut = selectedCut;
       const maxStock = getStock(key, cut);
       const cartKey = `${key}-${cut}`;
-      const existing = cart.find(i => i.cartKey === cartKey);
+      const existing = woodCrate.find(i => i.cartKey === cartKey);
       const currentQty = existing ? existing.qty : 0;
 
       if (currentQty >= maxStock) return;
@@ -2894,7 +2989,7 @@
       if (existing) {
         existing.qty++;
       } else {
-        cart.push({
+        woodCrate.push({
           cartKey,
           key,
           name: product.name,
@@ -2911,14 +3006,15 @@
       flashGreen(refreshedPlus || btnEl);
     }
 
-    function changeQty(cartKey, delta) {
-      const item = cart.find(i => i.cartKey === cartKey);
+    function changeQty(storeType, cartKey, delta) {
+      const targetCrate = getCrateByStore(storeType);
+      const item = targetCrate.find(i => i.cartKey === cartKey);
       if (!item) return;
 
-      const itemLimit = item.itemIndex !== undefined ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
-      if (delta > 0 && getCartTotalQty() >= itemLimit) return;
+      const storeLimit = storeType === 'item' ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
+      if (delta > 0 && getStoreTotalQty(storeType) >= storeLimit) return;
 
-      if (delta > 0 && item.itemIndex !== undefined) {
+      if (delta > 0 && storeType === 'item' && item.itemIndex !== undefined) {
         const storeItem = ITEMS[item.itemIndex];
         if (storeItem && getItemRemainingStockForOption(storeItem, item.itemIndex, item.cut) <= 0) {
           return;
@@ -2928,8 +3024,14 @@
       const nextQty = item.qty + delta;
       if (nextQty > item.maxStock) return;
       item.qty = nextQty;
-      if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
-      if (item.itemIndex !== undefined) {
+      if (item.qty <= 0) {
+        if (storeType === 'item') {
+          itemCrate = itemCrate.filter(i => i.cartKey !== cartKey);
+        } else {
+          woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
+        }
+      }
+      if (storeType === 'item' && item.itemIndex !== undefined) {
         itemDraftQty[item.itemIndex] = String(Math.max(0, nextQty));
         delete itemEntryErrors[item.itemIndex];
       }
@@ -2938,58 +3040,93 @@
       if (delta > 0) shakeCartHeartbeat();
     }
 
-    function removeItem(cartKey) {
-      const removed = cart.find(i => i.cartKey === cartKey);
-      cart = cart.filter(i => i.cartKey !== cartKey);
-      if (removed && removed.itemIndex !== undefined) {
-        itemDraftQty[removed.itemIndex] = '0';
-        delete itemEntryErrors[removed.itemIndex];
+    function removeItem(storeType, cartKey) {
+      if (storeType === 'item') {
+        const removed = itemCrate.find(i => i.cartKey === cartKey);
+        itemCrate = itemCrate.filter(i => i.cartKey !== cartKey);
+        if (removed && removed.itemIndex !== undefined) {
+          itemDraftQty[removed.itemIndex] = '0';
+          delete itemEntryErrors[removed.itemIndex];
+        }
+      } else {
+        woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function clearStoreCrate(storeType) {
+      if (storeType === 'item') {
+        if (itemCrate.length === 0) return;
+        itemCrate = [];
+        itemDraftQty = {};
+        itemEntryErrors = {};
+      } else {
+        if (woodCrate.length === 0) return;
+        woodCrate = [];
       }
       updateCartUI();
       renderProducts();
     }
 
     function clearAllCart() {
-      if (cart.length === 0) return;
-      cart = [];
+      if (woodCrate.length === 0 && itemCrate.length === 0) return;
+      woodCrate = [];
+      itemCrate = [];
       itemDraftQty = {};
       itemEntryErrors = {};
       updateCartUI();
       renderProducts();
     }
 
-    function updateCartUI() {
-      const count = getCartTotalQty();
-      const crateMax = getCurrentCrateMax();
-      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const formattedTotal = formatPrice(total);
-
-      document.getElementById('cart-count').innerText = count;
-      document.getElementById('cart-max-header').innerText = crateMax;
-      document.getElementById('cart-max-modal').innerText = crateMax;
-      document.getElementById('header-total').innerText = formattedTotal;
-      document.getElementById('cart-total').innerText = formattedTotal;
-
-      const listContainer = document.getElementById('cart-items-list');
-      if (cart.length === 0) {
-        listContainer.innerHTML = `<p style="color:#7f96c4;text-align:center;margin-top:2.5rem;font-size:1.05rem;font-weight:700;">Crate is empty (0/${crateMax})</p>`;
+    function renderCrateSectionList(storeType, listEl, emptyText) {
+      const items = getCrateByStore(storeType);
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="store-crate-empty">${emptyText}</p>`;
         return;
       }
 
-      listContainer.innerHTML = cart.map(item => `
+      listEl.innerHTML = items.map(item => `
         <div class="cart-item">
           <div>
             <h4>${item.name} [${item.cut}]</h4>
             <span class="cart-item-price">${formatPrice(item.price)}</span>
           </div>
           <div class="qty-controls">
-            <button onclick="changeQty('${item.cartKey}', -1)">-</button>
+            <button onclick="changeQty('${storeType}', '${item.cartKey}', -1)">-</button>
             <span>${item.qty}</span>
-            <button onclick="changeQty('${item.cartKey}', 1)">+</button>
-            <button class="remove-item-btn" onclick="removeItem('${item.cartKey}')" title="Remove item">&times;</button>
+            <button onclick="changeQty('${storeType}', '${item.cartKey}', 1)">+</button>
+            <button class="remove-item-btn" onclick="removeItem('${storeType}', '${item.cartKey}')" title="Remove item">&times;</button>
           </div>
         </div>
       `).join('');
+    }
+
+    function updateCartUI() {
+      const woodCount = getStoreTotalQty('wood');
+      const itemCount = getStoreTotalQty('item');
+      const woodSub = getStoreSubtotal('wood');
+      const itemSub = getStoreSubtotal('item');
+      const total = woodSub + itemSub;
+      const formattedTotal = formatPrice(total);
+
+      const activeCount = activeStore === 'item' ? itemCount : woodCount;
+      const activeMax = getCurrentCrateMax();
+      document.getElementById('cart-count').innerText = activeCount;
+      document.getElementById('cart-max-header').innerText = activeMax;
+      document.getElementById('header-total').innerText = formattedTotal;
+      document.getElementById('cart-total').innerText = formattedTotal;
+
+      document.getElementById('wood-crate-count').innerText = woodCount;
+      document.getElementById('wood-crate-max').innerText = MAX_WOOD_PER_PERSON;
+      document.getElementById('wood-crate-subtotal').innerText = formatPrice(woodSub);
+
+      document.getElementById('item-crate-count').innerText = itemCount;
+      document.getElementById('item-crate-max').innerText = MAX_ITEM_PER_PERSON;
+      document.getElementById('item-crate-subtotal').innerText = formatPrice(itemSub);
+
+      renderCrateSectionList('wood', document.getElementById('wood-crate-list'), `Wood crate is empty (0/${MAX_WOOD_PER_PERSON})`);
+      renderCrateSectionList('item', document.getElementById('item-crate-list'), `Item crate is empty (0/${MAX_ITEM_PER_PERSON})`);
     }
 
     function toggleCart() {
@@ -3034,17 +3171,18 @@
         renderBlankLockedScreen();
         return;
       }
+      const allItems = getAllCrateItems();
+      if (allItems.length === 0) return;
+
       const hasCutSelected = Boolean(selectedCut);
-      const anyWoodInCart = cart.some(i => i.cut === '1x1Cut' || i.cut === 'Uncut');
-      if (anyWoodInCart && !hasCutSelected) {
+      if (woodCrate.length > 0 && !hasCutSelected) {
         showNoticeMessage("Choose 1x1Cut or Uncut first", true);
         return;
       }
-      if (cart.length === 0) return;
 
-      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const lines = cart.map(i => {
-        const isItemStoreEntry = ["Gift", "Box", "Loose"].includes(i.cut);
+      const total = getStoreSubtotal('wood') + getStoreSubtotal('item');
+      const lines = allItems.map(i => {
+        const isItemStoreEntry = i.store === 'item';
         const label = isItemStoreEntry ? i.name.toLowerCase() : i.key.toLowerCase();
         const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
         return `  - __${qtyPrefix}${label} [${i.cut}]  =${formatReceiptAmount(i.price * i.qty)}__`;
