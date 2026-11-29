@@ -738,19 +738,27 @@
       cursor: not-allowed;
     }
 
-    /* Clean Item Entry (No Inner Boxes) */
+    /* Clean Item Entry with 1x1 Image Format & Lowered Name */
     .item-entry {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.34rem;
-      padding: 0.25rem 0.2rem;
+      gap: 0.22rem;
+      padding: 0.2rem 0.2rem;
     }
     .item-entry-img {
-      width: 78px;
-      height: 78px;
+      width: 144px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      padding: 8px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.2), transparent 70%),
+        linear-gradient(155deg, #13214d 0%, #091129 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.65);
       object-fit: contain;
       display: block;
     }
@@ -760,6 +768,8 @@
       color: #ffffff;
       line-height: 1.2;
       word-break: break-word;
+      margin-top: 0.26rem;
+      margin-bottom: 0.03rem;
     }
     .item-entry-stock {
       min-height: 1.05rem;
@@ -778,11 +788,13 @@
       line-height: 1.08;
     }
     .item-type-row {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.3rem;
       flex-wrap: wrap;
+      width: fit-content;
+      max-width: 100%;
     }
     .item-type-btn {
       min-height: 28px;
@@ -845,6 +857,7 @@
       font-size: 1rem;
       font-weight: 900;
       text-align: center;
+      cursor: pointer;
     }
     .item-qty-input.has-qty {
       color: var(--emerald);
@@ -853,6 +866,10 @@
     .item-qty-input.error-input {
       border-color: var(--pink);
       color: #ff85b8;
+    }
+    .item-qty-input.keypad-active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px var(--cyan-glow);
     }
     .item-qty-input:disabled {
       opacity: 0.4;
@@ -889,6 +906,170 @@
       color: var(--muted);
       font-size: 0.95rem;
       font-weight: 700;
+    }
+
+    /* Cyber Theme Calculator Keypad (All Devices) */
+    .cyber-keypad-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 420;
+      padding: 0.65rem;
+    }
+    .cyber-keypad-backdrop.open {
+      display: flex;
+    }
+    .cyber-keypad-panel {
+      width: 100%;
+      max-width: 440px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.16), transparent 60%),
+        linear-gradient(170deg, #0d1738 0%, #070c1f 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      padding: 0.72rem 0.75rem 0.82rem;
+      box-shadow: 0 -8px 36px rgba(0, 0, 0, 0.92), 0 0 28px rgba(0, 240, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .ck-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.25rem;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.24);
+      padding-bottom: 0.5rem;
+    }
+    .ck-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.06rem;
+      min-width: 0;
+      width: 100%;
+    }
+    .ck-badge {
+      font-size: 0.58rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .ck-item-name {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .ck-display-box {
+      width: 100%;
+      background: #040816;
+      border: 1.5px solid rgba(0, 255, 136, 0.6);
+      border-radius: 12px;
+      padding: 0.42rem 0.75rem;
+      text-align: center;
+      box-shadow: inset 0 0 14px rgba(0, 255, 136, 0.14);
+    }
+    .ck-display-sub {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1.08;
+      text-shadow: 0 0 14px var(--emerald-glow);
+    }
+    .ck-display-val {
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.25;
+      margin-top: 0.12rem;
+    }
+    .ck-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+    .ck-btn {
+      height: 48px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, #14214b 0%, #0b132e 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+    .ck-btn:active {
+      transform: scale(0.95);
+    }
+    .ck-btn.num-btn:hover,
+    .ck-btn.num-btn:active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .ck-btn.op-btn {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.55);
+      color: var(--cyan);
+      font-size: 1.22rem;
+    }
+    .ck-btn.op-btn:hover,
+    .ck-btn.op-btn:active {
+      background: var(--cyan);
+      color: #030b1c;
+    }
+    .ck-btn.clear-btn {
+      background: rgba(255, 42, 133, 0.16);
+      border-color: var(--pink);
+      color: #ff85b8;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+    }
+    .ck-btn.clear-btn:hover,
+    .ck-btn.clear-btn:active {
+      background: var(--pink);
+      color: #ffffff;
+    }
+    .ck-btn.backspace-btn {
+      background: rgba(255, 209, 102, 0.14);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-size: 1.05rem;
+    }
+    .ck-btn.apply-btn {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      border-color: #b8ffde;
+      color: #03180e;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 0 16px var(--emerald-glow);
+    }
+    .ck-btn.close-kp-btn {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
     /* Phone-Specific Convenience Tuning */
@@ -1073,11 +1254,16 @@
         border-radius: 8px;
       }
       .item-entry-img {
-        width: 64px;
-        height: 64px;
+        width: 118px;
+        aspect-ratio: 1 / 1;
+        height: auto;
+        padding: 6px;
+        border-radius: 10px;
       }
       .item-entry-name {
         font-size: 0.86rem;
+        margin-top: 0.2rem;
+        margin-bottom: 0.02rem;
       }
       .item-entry-stock {
         font-size: 0.7rem;
@@ -1629,6 +1815,43 @@
     </main>
   </div>
 
+  <!-- Cyber Calculator Keypad for Quantity Input -->
+  <div class="cyber-keypad-backdrop" id="cyber-keypad-backdrop" onclick="if(event.target === this) closeCyberKeypad()">
+    <div class="cyber-keypad-panel" onclick="event.stopPropagation()">
+      <div class="ck-top">
+        <div class="ck-display-box">
+          <div class="ck-display-sub" id="ck-display-sub">$0</div>
+          <div class="ck-display-val" id="ck-display-val">Qty: 0</div>
+        </div>
+        <div class="ck-meta">
+          <span class="ck-badge">Cyber Calc // Qty</span>
+          <span class="ck-item-name" id="ck-item-name">Item</span>
+        </div>
+      </div>
+
+      <div class="ck-grid">
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('7')">7</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('8')">8</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('9')">9</button>
+        <button type="button" class="ck-btn clear-btn" onclick="keypadClear()">CLR</button>
+
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('4')">4</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('5')">5</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('6')">6</button>
+        <button type="button" class="ck-btn backspace-btn" onclick="keypadBackspace()" aria-label="Backspace">⌫</button>
+
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('1')">1</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('2')">2</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('3')">3</button>
+        <button type="button" class="ck-btn op-btn" onclick="keypadStepDelta(1)" title="+1">+1</button>
+
+        <button type="button" class="ck-btn close-kp-btn" onclick="closeCyberKeypad()">Hide</button>
+        <button type="button" class="ck-btn num-btn" onclick="keypadPressDigit('0')">0</button>
+        <button type="button" class="ck-btn apply-btn" onclick="keypadApplyAndAdd()">Add Qty</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Cut Info Modal -->
   <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
     <div class="cutinfo-popup">
@@ -1789,7 +2012,7 @@
     const ITEMS = [
       // Example: makeItem("Many Axe", "./Image/many-axe.png", 500000, 250000, 100000, 3, 5, 10),
       makeItem("YellowboneTurkey", "Image/THUMBBOXYellowTurkey.webp", 0, 50000, 0,  0, 1500, 0),
-      makeItem("", "", 0, 0, 0,  0, 0, 0),
+      makeItem("BlueberryPie", "Image/THUMBBOXBlueberryPie.webp", 0, 50000, 0,  0, 1000, 0),
       makeItem("", "", 0, 0, 0,  0, 0, 0),
       makeItem("", "", 0, 0, 0,  0, 0, 0),
       makeItem("", "", 0, 0, 0,  0, 0, 0)
@@ -1852,8 +2075,115 @@
     let selectedItemOptions = {}; // { [itemIndex]: 'Gift' | 'Box' | 'Loose' }
     let itemDraftQty = {}; // { [itemIndex]: string }
     let itemEntryErrors = {}; // { [itemIndex]: { text, isInfo } }
+    let activeKeypadItemIndex = null;
     let cart = [];
     let autoCloseTimer = null;
+
+    function openCyberKeypad(itemIndex) {
+      const item = ITEMS[itemIndex];
+      if (!item || !item.name || !item.name.trim()) return;
+      const option = selectedItemOptions[itemIndex];
+      if (!option || isItemOptionBlocked(item, option)) return;
+
+      activeKeypadItemIndex = itemIndex;
+      const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
+      if (inputEl) {
+        inputEl.blur();
+        inputEl.classList.add('keypad-active');
+      }
+
+      document.getElementById('ck-item-name').textContent = `${item.name.trim()} [${option}]`;
+      syncCyberKeypadDisplay();
+      document.getElementById('cyber-keypad-backdrop').classList.add('open');
+    }
+
+    function closeCyberKeypad() {
+      if (activeKeypadItemIndex !== null) {
+        const prevInput = document.getElementById(`item-qty-input-${activeKeypadItemIndex}`);
+        if (prevInput) prevInput.classList.remove('keypad-active');
+      }
+      activeKeypadItemIndex = null;
+      const backdrop = document.getElementById('cyber-keypad-backdrop');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function syncCyberKeypadDisplay() {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      const item = ITEMS[idx];
+      const option = selectedItemOptions[idx];
+      const raw = itemDraftQty[idx] !== undefined ? itemDraftQty[idx] : '0';
+      const cleaned = String(raw).replace(/[^\d]/g, '');
+      const num = cleaned === '' ? 0 : parseInt(cleaned, 10);
+      const unitPrice = option ? getItemOptionPrice(item, option) : 0;
+
+      const valEl = document.getElementById('ck-display-val');
+      const subEl = document.getElementById('ck-display-sub');
+      if (subEl) subEl.textContent = formatPrice(unitPrice * num);
+      if (valEl) valEl.textContent = `Qty: ${num}`;
+    }
+
+    function keypadPressDigit(digit) {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      const currentRaw = itemDraftQty[idx] !== undefined ? String(itemDraftQty[idx]) : '0';
+      const cleaned = currentRaw.replace(/[^\d]/g, '');
+      const nextStr = (cleaned === '' || cleaned === '0') ? digit : `${cleaned}${digit}`.slice(0, 4);
+      handleItemQtyInput(idx, nextStr);
+      const inputEl = document.getElementById(`item-qty-input-${idx}`);
+      if (inputEl) inputEl.value = nextStr;
+      syncCyberKeypadDisplay();
+    }
+
+    function keypadBackspace() {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      const currentRaw = itemDraftQty[idx] !== undefined ? String(itemDraftQty[idx]) : '0';
+      const cleaned = currentRaw.replace(/[^\d]/g, '');
+      const nextStr = cleaned.length > 1 ? cleaned.slice(0, -1) : '0';
+      handleItemQtyInput(idx, nextStr);
+      const inputEl = document.getElementById(`item-qty-input-${idx}`);
+      if (inputEl) inputEl.value = nextStr;
+      syncCyberKeypadDisplay();
+    }
+
+    function keypadClear() {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      handleItemQtyInput(idx, '0');
+      const inputEl = document.getElementById(`item-qty-input-${idx}`);
+      if (inputEl) inputEl.value = '0';
+      syncCyberKeypadDisplay();
+    }
+
+    function keypadStepDelta(delta) {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      const currentRaw = itemDraftQty[idx] !== undefined ? String(itemDraftQty[idx]) : '0';
+      const cleaned = currentRaw.replace(/[^\d]/g, '');
+      const currentNum = cleaned === '' ? 0 : parseInt(cleaned, 10);
+      const nextNum = Math.max(0, Math.min(9999, currentNum + delta));
+      const nextStr = String(nextNum);
+      handleItemQtyInput(idx, nextStr);
+      const inputEl = document.getElementById(`item-qty-input-${idx}`);
+      if (inputEl) inputEl.value = nextStr;
+      syncCyberKeypadDisplay();
+    }
+
+    function keypadApplyAndAdd() {
+      if (activeKeypadItemIndex === null) return;
+      const idx = activeKeypadItemIndex;
+      const currentRaw = itemDraftQty[idx] !== undefined ? String(itemDraftQty[idx]) : '0';
+      const cleaned = currentRaw.replace(/[^\d]/g, '');
+      const num = cleaned === '' ? 0 : parseInt(cleaned, 10);
+      if (num === 0) {
+        itemDraftQty[idx] = '1';
+        const inputEl = document.getElementById(`item-qty-input-${idx}`);
+        if (inputEl) inputEl.value = '1';
+      }
+      commitItemEditableQty(idx);
+      closeCyberKeypad();
+    }
 
     function getCurrentCrateMax() {
       return activeStore === 'item' ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
@@ -2077,6 +2407,7 @@
     }
 
     function toggleStoreMode() {
+      closeCyberKeypad();
       activeStore = activeStore === 'wood' ? 'item' : 'wood';
       const switchBtn = document.getElementById('store-mode-btn');
       const cutDock = document.getElementById('side-cut-panel');
@@ -2420,13 +2751,15 @@
             <div class="item-entry-sub ${displayQty > 0 ? 'active' : ''}" id="item-sub-${idx}">Sub: ${formatPrice(subTotal)}</div>
             <div class="item-editable-box">
               <input
-                type="number"
-                inputmode="numeric"
-                min="0"
+                type="text"
+                inputmode="none"
+                readonly
                 id="item-qty-input-${idx}"
-                class="item-qty-input ${displayQty > 0 ? 'has-qty' : ''} ${(overStock || overCrate) ? 'error-input' : ''}"
+                class="item-qty-input ${displayQty > 0 ? 'has-qty' : ''} ${(overStock || overCrate) ? 'error-input' : ''} ${activeKeypadItemIndex === idx ? 'keypad-active' : ''}"
                 value="${draftRaw}"
                 ${(!hasOption || isChosenBlocked) ? 'disabled' : ''}
+                onfocus="this.blur(); openCyberKeypad(${idx});"
+                onclick="this.blur(); openCyberKeypad(${idx});"
                 oninput="handleItemQtyInput(${idx}, this.value)"
                 onchange="commitItemEditableQty(${idx})"
                 aria-label="${cleanName} quantity"
@@ -2754,12 +3087,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
