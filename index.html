@@ -745,7 +745,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.32rem;
+      gap: 0.34rem;
       padding: 0.25rem 0.2rem;
     }
     .item-entry-img {
@@ -771,6 +771,7 @@
       color: var(--pink);
     }
     .item-entry-price {
+      min-height: 1.35rem;
       font-size: 1.22rem;
       font-weight: 900;
       color: var(--emerald);
@@ -810,14 +811,14 @@
       background: rgba(255, 42, 133, 0.12);
       cursor: not-allowed;
     }
-    .item-na-status {
-      min-height: 1.05rem;
+    .item-error-msg {
+      min-height: 1.1rem;
       font-size: 0.74rem;
       font-weight: 900;
-      color: var(--amber);
-    }
-    .item-na-status.na {
       color: var(--pink);
+    }
+    .item-error-msg.info {
+      color: var(--amber);
     }
     .item-entry-sub {
       font-size: 0.78rem;
@@ -827,46 +828,59 @@
     .item-entry-sub.active {
       color: var(--emerald);
     }
-    .item-entry-qty {
+    .item-editable-box {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.08rem;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-top: 0.06rem;
     }
-    .item-step-btn {
-      width: 38px;
+    .item-qty-input {
+      width: 68px;
       height: 36px;
       border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
+      border: 1.5px solid var(--cyan);
+      background: #050918;
       color: #ffffff;
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 900;
+      text-align: center;
+    }
+    .item-qty-input.has-qty {
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .item-qty-input.error-input {
+      border-color: var(--pink);
+      color: #ff85b8;
+    }
+    .item-qty-input:disabled {
+      opacity: 0.4;
+      border-color: var(--border);
+      cursor: not-allowed;
+    }
+    .item-add-btn {
+      min-height: 36px;
+      padding: 0 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid #b8ffde;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #03180e;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
     }
-    .item-step-btn.plus:hover:not(:disabled) {
-      background: var(--emerald);
-      color: #03180e;
-      border-color: #ffffff;
+    .item-add-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
     }
-    .item-step-btn.minus:hover:not(:disabled) {
-      background: var(--pink);
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-    .item-step-btn:disabled {
-      opacity: 0.3;
+    .item-add-btn:disabled {
+      opacity: 0.35;
+      background: #080d20;
+      color: var(--muted);
+      border-color: var(--border);
       cursor: not-allowed;
-    }
-    .item-qty-val {
-      min-width: 26px;
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .item-qty-val.has-qty {
-      color: var(--emerald);
     }
     .empty-store-note {
       grid-column: 1 / -1;
@@ -1075,6 +1089,16 @@
         min-height: 26px;
         padding: 0 0.4rem;
         font-size: 0.66rem;
+      }
+      .item-qty-input {
+        width: 56px;
+        height: 34px;
+        font-size: 0.9rem;
+      }
+      .item-add-btn {
+        min-height: 34px;
+        padding: 0 0.65rem;
+        font-size: 0.74rem;
       }
     }
 
@@ -1740,81 +1764,39 @@
 
   <script>
     // =========================================================================
-    // EASY ITEM STORE LIST:
-    // - name: item name (leave blank "" to hide)
-    // - price: main price (Loose = 1x, Box = 2x, Gift = 3x)
-    // - image: image path (leave blank "" to hide)
-    // - stocks: stock per option!
-    //     ""  = unlimited
-    //     0   = automatically blocked (N/A)!
-    //     1+  = limited stock count (e.g. 5, 10, 25)
-    // - blocked: optional extra list of "Gift", "Box", "Loose" to block
+    // SUPER EASY ITEM STORE CONFIG:
+    // Each item has its OWN manual price & stock for:
+    //   - Gift
+    //   - Box
+    //   - Loose
+    //
+    // For each option:
+    //   price: exact price (e.g. 500000, 250000, 100000) — NO multiplier!
+    //   stock: "" = unlimited, 0 = blocked (N/A), 1+ = limited count
     // =========================================================================
+    function makeItem(name, image, giftPrice, boxPrice, loosePrice, giftStock = "", boxStock = "", looseStock = "") {
+      return {
+        name,
+        image,
+        options: {
+          Gift:  { price: giftPrice,  stock: giftStock },
+          Box:   { price: boxPrice,   stock: boxStock },
+          Loose: { price: loosePrice, stock: looseStock }
+        }
+      };
+    }
+
     const ITEMS = [
-      {
-        name: "BlueberryPie",
-        price: 50000,
-        image: "Image/THUMBBOXBlueberryPie.webp",
-        stocks: { Loose: "0", Box: "1000", Gift: "0" },
-        blocked: []
-      },
-      {
-        name: "YellowBoneTurkey",
-        price: 50000,
-        image: "Image/THUMBBOXYellowTurkey.webp",
-        stocks: { Loose: "0", Box: "1500", Gift: "0" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      },
-      {
-        name: "",
-        price: 0,
-        image: "",
-        stocks: { Loose: "", Box: "", Gift: "" },
-        blocked: []
-      }
+      // Example: makeItem("Many Axe", "./Image/many-axe.png", 500000, 250000, 100000, 3, 5, 10),
+      makeItem("YellowboneTurkey", "Image/THUMBBOXYellowTurkey.webp", 0, 50000, 0,  0, 1500, 0),
+      makeItem("", "", 0, 0, 0,  0, 0, 0),
+      makeItem("", "", 0, 0, 0,  0, 0, 0),
+      makeItem("", "", 0, 0, 0,  0, 0, 0),
+      makeItem("", "", 0, 0, 0,  0, 0, 0)
     ];
 
-    const ITEM_OPTIONS = ["Loose", "Box", "Gift"];
-    const ITEM_MULTIPLIERS = {
-      Loose: 1,
-      Box: 2,
-      Gift: 3
-    };
+    // Order of option buttons shown on each item card:
+    const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
 
     const STOCK = {
       "Phantom":     [0, 0],
@@ -1867,8 +1849,9 @@
     let activeStore = 'wood'; // 'wood' or 'item'
     let currentFilter = 'All';
     let selectedCut = '';
-    let selectedItemOptions = {}; // { [itemIndex]: 'Loose' | 'Box' | 'Gift' }
-    let itemOptionNotices = {}; // { [itemIndex]: { text, isNA } }
+    let selectedItemOptions = {}; // { [itemIndex]: 'Gift' | 'Box' | 'Loose' }
+    let itemDraftQty = {}; // { [itemIndex]: string }
+    let itemEntryErrors = {}; // { [itemIndex]: { text, isInfo } }
     let cart = [];
     let autoCloseTimer = null;
 
@@ -1876,15 +1859,22 @@
       return activeStore === 'item' ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
     }
 
-    function getItemOptionPrice(basePrice, option) {
-      const mainPrice = Number(basePrice) || 0;
-      const mult = ITEM_MULTIPLIERS[option] || 1;
-      return Math.round(mainPrice * mult);
+    function getOptionConfig(item, option) {
+      if (!item || !item.options || !item.options[option]) {
+        return { price: 0, stock: '' };
+      }
+      return item.options[option];
+    }
+
+    function getItemOptionPrice(item, option) {
+      if (!option) return 0;
+      const cfg = getOptionConfig(item, option);
+      return Math.max(0, Number(cfg.price) || 0);
     }
 
     function getRawOptionStock(item, option) {
-      if (!item || !item.stocks) return '';
-      const val = item.stocks[option];
+      const cfg = getOptionConfig(item, option);
+      const val = cfg.stock;
       return val === undefined || val === null ? '' : val;
     }
 
@@ -1913,9 +1903,7 @@
           return true;
         }
       }
-      if (!Array.isArray(item.blocked)) return false;
-      const target = String(option).toLowerCase();
-      return item.blocked.some(b => String(b).toLowerCase() === target);
+      return false;
     }
 
     function selectItemOption(itemIndex, option) {
@@ -1923,14 +1911,169 @@
       if (!item) return;
 
       if (isItemOptionBlocked(item, option)) {
-        itemOptionNotices[itemIndex] = { text: `${option}: N/A`, isNA: true };
+        itemEntryErrors[itemIndex] = { text: `${option}: N/A`, isInfo: false };
         renderProducts();
         return;
       }
 
-      delete itemOptionNotices[itemIndex];
+      delete itemEntryErrors[itemIndex];
       selectedItemOptions[itemIndex] = option;
+      const inCartQty = getItemOptionTotalInCart(itemIndex, option);
+      itemDraftQty[itemIndex] = String(inCartQty);
       renderProducts();
+    }
+
+    function handleItemQtyInput(itemIndex, rawValue) {
+      itemDraftQty[itemIndex] = rawValue;
+      const cleaned = String(rawValue).replace(/[^\d]/g, '');
+      const num = cleaned === '' ? 0 : parseInt(cleaned, 10);
+
+      const item = ITEMS[itemIndex];
+      const option = selectedItemOptions[itemIndex];
+      if (!item || !option || isItemOptionBlocked(item, option)) return;
+
+      const remStock = getItemRemainingStockForOption(item, itemIndex, option);
+      const otherCartQty = getCartTotalQty() - getItemOptionTotalInCart(itemIndex, option);
+      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+
+      if (hasItemOptionLimitedStock(item, option) && num > remStock) {
+        itemEntryErrors[itemIndex] = { text: `Max stock is ${remStock}!`, isInfo: false };
+      } else if (num > maxAllowedByCrate) {
+        itemEntryErrors[itemIndex] = { text: `Crate max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+      } else {
+        delete itemEntryErrors[itemIndex];
+      }
+
+      updateItemCardPreview(itemIndex);
+    }
+
+    function updateItemCardPreview(itemIndex) {
+      const item = ITEMS[itemIndex];
+      if (!item) return;
+      const option = selectedItemOptions[itemIndex] || '';
+      const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
+      const subEl = document.getElementById(`item-sub-${itemIndex}`);
+      const errEl = document.getElementById(`item-err-${itemIndex}`);
+      const addBtn = document.getElementById(`item-add-btn-${itemIndex}`);
+      if (!inputEl) return;
+
+      const raw = itemDraftQty[itemIndex] !== undefined ? itemDraftQty[itemIndex] : '0';
+      const cleaned = String(raw).replace(/[^\d]/g, '');
+      const draftNum = cleaned === '' ? 0 : parseInt(cleaned, 10);
+      const unitPrice = option ? getItemOptionPrice(item, option) : 0;
+      const inCartQty = option ? getItemOptionTotalInCart(itemIndex, option) : 0;
+      const displayQty = draftNum > 0 ? draftNum : inCartQty;
+      const subTotal = unitPrice * displayQty;
+
+      if (subEl) {
+        subEl.textContent = `Sub: ${formatPrice(subTotal)}`;
+        subEl.classList.toggle('active', displayQty > 0);
+      }
+
+      const blocked = !option || isItemOptionBlocked(item, option);
+      const remStock = option ? getItemRemainingStockForOption(item, itemIndex, option) : 0;
+      const otherCartQty = getCartTotalQty() - inCartQty;
+      const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+      const overStock = option && hasItemOptionLimitedStock(item, option) && draftNum > remStock;
+      const overCrate = draftNum > maxByCrate;
+      const crateFull = getCartTotalQty() >= MAX_ITEM_PER_PERSON;
+
+      const errObj = itemEntryErrors[itemIndex];
+      if (errEl) {
+        if (errObj) {
+          errEl.textContent = errObj.text;
+          errEl.className = `item-error-msg ${errObj.isInfo ? 'info' : ''}`;
+        } else if (overStock) {
+          errEl.textContent = `Max stock is ${remStock}!`;
+          errEl.className = 'item-error-msg';
+        } else if (overCrate) {
+          errEl.textContent = `Crate max is ${MAX_ITEM_PER_PERSON}!`;
+          errEl.className = 'item-error-msg';
+        } else {
+          errEl.textContent = !option ? 'Choose Gift, Box, or Loose' : '';
+          errEl.className = 'item-error-msg info';
+        }
+      }
+
+      inputEl.classList.toggle('has-qty', displayQty > 0);
+      inputEl.classList.toggle('error-input', Boolean(overStock || overCrate));
+
+      if (addBtn) {
+        const canAdd = !blocked && !crateFull && !overStock && !overCrate && (draftNum > 0 || remStock > 0);
+        addBtn.disabled = !canAdd;
+      }
+    }
+
+    function commitItemEditableQty(itemIndex) {
+      const item = ITEMS[itemIndex];
+      if (!item || !item.name || !item.name.trim() || !item.image || !item.image.trim()) return;
+
+      const option = selectedItemOptions[itemIndex];
+      if (!option) {
+        itemEntryErrors[itemIndex] = { text: 'Choose Gift, Box, or Loose first!', isInfo: true };
+        renderProducts();
+        return;
+      }
+
+      if (isItemOptionBlocked(item, option)) {
+        itemEntryErrors[itemIndex] = { text: `${option}: N/A`, isInfo: false };
+        renderProducts();
+        return;
+      }
+
+      const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
+      const rawVal = inputEl ? inputEl.value : (itemDraftQty[itemIndex] ?? '0');
+      const cleaned = String(rawVal).replace(/[^\d]/g, '');
+      const targetQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
+
+      const cleanName = item.name.trim();
+      const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
+      const existing = cart.find(c => c.cartKey === cartKey);
+      const currentItemQty = existing ? existing.qty : 0;
+
+      const otherCartQty = getCartTotalQty() - currentItemQty;
+      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+      const maxAllowedByStock = hasItemOptionLimitedStock(item, option)
+        ? Math.max(0, Number(getRawOptionStock(item, option)) || 0)
+        : Infinity;
+
+      if (targetQty > maxAllowedByStock) {
+        itemEntryErrors[itemIndex] = { text: `Stock limit reached (${maxAllowedByStock})!`, isInfo: false };
+        renderProducts();
+        return;
+      }
+
+      if (targetQty > maxAllowedByCrate) {
+        itemEntryErrors[itemIndex] = { text: `Crate limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        renderProducts();
+        return;
+      }
+
+      delete itemEntryErrors[itemIndex];
+      const price = getItemOptionPrice(item, option);
+
+      if (targetQty <= 0) {
+        cart = cart.filter(c => c.cartKey !== cartKey);
+      } else if (existing) {
+        existing.qty = targetQty;
+        existing.price = price;
+      } else {
+        cart.push({
+          cartKey,
+          itemIndex,
+          key: cleanName.toLowerCase(),
+          name: cleanName,
+          cut: option,
+          price,
+          maxStock: Infinity,
+          qty: targetQty
+        });
+      }
+
+      itemDraftQty[itemIndex] = String(targetQty);
+      updateCartUI();
+      renderProducts();
+      if (targetQty > currentItemQty) shakeCartHeartbeat();
     }
 
     function toggleStoreMode() {
@@ -1949,7 +2092,7 @@
         woodFilters.classList.add('hidden');
         searchInput.placeholder = 'Search item...';
         bannerTitle.innerHTML = `Sarm's <span>Item Store</span>`;
-        bannerSubtitle.innerHTML = `Choose <strong>Loose</strong>, <strong>Box</strong>, or <strong>Gift</strong> first, then click <strong>+</strong> to add to crate (Max 100).`;
+        bannerSubtitle.innerHTML = `Choose <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, type a quantity, and click <strong>Add</strong> (Crate Max 100).`;
         hideNoticeMessage();
       } else {
         switchBtn.classList.remove('active-mode');
@@ -2194,7 +2337,7 @@
         });
 
       if (entries.length === 0) {
-        grid.innerHTML = '<p class="empty-store-note">No items added yet.</p>';
+        grid.innerHTML = '<p class="empty-store-note">No items added yet. Use <code>makeItem(...)</code> in the script.</p>';
         return;
       }
 
@@ -2204,7 +2347,7 @@
         const chosenOption = selectedItemOptions[idx] || '';
         const hasOption = Boolean(chosenOption);
         const isChosenBlocked = hasOption && isItemOptionBlocked(item, chosenOption);
-        const unitPrice = getItemOptionPrice(item.price, chosenOption || 'Loose');
+        const unitPrice = hasOption ? getItemOptionPrice(item, chosenOption) : 0;
 
         let stockLabel = '';
         let stockZero = false;
@@ -2225,16 +2368,40 @@
           ? `item-${idx}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${chosenOption.toLowerCase()}`
           : '';
         const cartItem = hasOption ? cart.find(c => c.cartKey === cartKey) : null;
-        const qty = cartItem ? cartItem.qty : 0;
-        const subTotal = unitPrice * qty;
+        const inCartQty = cartItem ? cartItem.qty : 0;
 
-        const remForSelected = hasOption ? getItemRemainingStockForOption(item, idx, chosenOption) : 0;
-        const canPlus = hasOption && !isChosenBlocked && remForSelected > 0 && !crateFull;
-        const canMinus = qty > 0;
+        if (itemDraftQty[idx] === undefined) {
+          itemDraftQty[idx] = String(inCartQty);
+        }
+        const draftRaw = itemDraftQty[idx];
+        const draftCleaned = String(draftRaw).replace(/[^\d]/g, '');
+        const draftNum = draftCleaned === '' ? 0 : parseInt(draftCleaned, 10);
+        const displayQty = draftNum > 0 ? draftNum : inCartQty;
+        const subTotal = unitPrice * displayQty;
 
-        const noticeObj = itemOptionNotices[idx];
-        const statusText = noticeObj ? noticeObj.text : (!hasOption ? 'Select Loose, Box, or Gift' : '');
-        const statusIsNA = Boolean(noticeObj && noticeObj.isNA);
+        const remStock = hasOption ? getItemRemainingStockForOption(item, idx, chosenOption) : 0;
+        const otherCartQty = totalInCart - inCartQty;
+        const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherCartQty);
+        const overStock = hasOption && hasItemOptionLimitedStock(item, chosenOption) && draftNum > remStock;
+        const overCrate = draftNum > maxByCrate;
+        const canAdd = hasOption && !isChosenBlocked && !crateFull && !overStock && !overCrate && (draftNum > 0 || remStock > 0);
+
+        const errObj = itemEntryErrors[idx];
+        let errText = '';
+        let errIsInfo = false;
+        if (errObj) {
+          errText = errObj.text;
+          errIsInfo = Boolean(errObj.isInfo);
+        } else if (overStock) {
+          errText = `Max stock is ${remStock}!`;
+        } else if (overCrate) {
+          errText = `Crate max is ${MAX_ITEM_PER_PERSON}!`;
+        } else if (crateFull) {
+          errText = `Crate limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+        } else if (!hasOption) {
+          errText = 'Choose Gift, Box, or Loose';
+          errIsInfo = true;
+        }
 
         const optionButtonsHtml = ITEM_OPTIONS.map(opt => {
           const blocked = isItemOptionBlocked(item, opt);
@@ -2247,14 +2414,30 @@
             <img class="item-entry-img" src="${cleanImage}" alt="${cleanName}">
             <div class="item-entry-name">${cleanName}</div>
             <div class="item-entry-stock ${stockZero ? 'zero' : ''}">${stockLabel}</div>
-            <div class="item-entry-price">${formatPrice(unitPrice)}</div>
+            <div class="item-entry-price">${hasOption ? formatPrice(unitPrice) : ''}</div>
             <div class="item-type-row">${optionButtonsHtml}</div>
-            <div class="item-na-status ${statusIsNA ? 'na' : ''}">${statusText}</div>
-            <div class="item-entry-sub ${qty > 0 ? 'active' : ''}">Sub: ${formatPrice(subTotal)}</div>
-            <div class="item-entry-qty">
-              <button type="button" class="item-step-btn plus" ${canPlus ? '' : 'disabled'} onclick="addItemToCart(${idx})" title="Add to crate">+</button>
-              <span class="item-qty-val ${qty > 0 ? 'has-qty' : ''}">${qty}</span>
-              <button type="button" class="item-step-btn minus" ${canMinus ? '' : 'disabled'} onclick="changeQty('${cartKey}', -1)" title="Remove from crate">−</button>
+            <div class="item-error-msg ${errIsInfo ? 'info' : ''}" id="item-err-${idx}">${errText}</div>
+            <div class="item-entry-sub ${displayQty > 0 ? 'active' : ''}" id="item-sub-${idx}">Sub: ${formatPrice(subTotal)}</div>
+            <div class="item-editable-box">
+              <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                id="item-qty-input-${idx}"
+                class="item-qty-input ${displayQty > 0 ? 'has-qty' : ''} ${(overStock || overCrate) ? 'error-input' : ''}"
+                value="${draftRaw}"
+                ${(!hasOption || isChosenBlocked) ? 'disabled' : ''}
+                oninput="handleItemQtyInput(${idx}, this.value)"
+                onchange="commitItemEditableQty(${idx})"
+                aria-label="${cleanName} quantity"
+              >
+              <button
+                type="button"
+                id="item-add-btn-${idx}"
+                class="item-add-btn"
+                ${canAdd ? '' : 'disabled'}
+                onclick="commitItemEditableQty(${idx})"
+              >Add</button>
             </div>
           </div>
         `;
@@ -2350,52 +2533,6 @@
       }).join('');
     }
 
-    function addItemToCart(itemIndex) {
-      const item = ITEMS[itemIndex];
-      if (!item || !item.name || !item.name.trim() || !item.image || !item.image.trim()) return;
-
-      const option = selectedItemOptions[itemIndex];
-      if (!option) {
-        itemOptionNotices[itemIndex] = { text: 'Choose Loose, Box, or Gift first!', isNA: false };
-        renderProducts();
-        return;
-      }
-
-      if (isItemOptionBlocked(item, option)) {
-        itemOptionNotices[itemIndex] = { text: `${option}: N/A`, isNA: true };
-        renderProducts();
-        return;
-      }
-
-      if (getItemRemainingStockForOption(item, itemIndex, option) <= 0) return;
-      if (getCartTotalQty() >= MAX_ITEM_PER_PERSON) return;
-
-      delete itemOptionNotices[itemIndex];
-      const cleanName = item.name.trim();
-      const price = getItemOptionPrice(item.price, option);
-      const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
-      const existing = cart.find(c => c.cartKey === cartKey);
-
-      hideNoticeMessage();
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push({
-          cartKey,
-          itemIndex,
-          key: cleanName.toLowerCase(),
-          name: cleanName,
-          cut: option,
-          price,
-          maxStock: Infinity,
-          qty: 1
-        });
-      }
-      updateCartUI();
-      renderProducts();
-      shakeCartHeartbeat();
-    }
-
     function getCartTotalQty() {
       return cart.reduce((sum, i) => sum + i.qty, 0);
     }
@@ -2459,13 +2596,22 @@
       if (nextQty > item.maxStock) return;
       item.qty = nextQty;
       if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
+      if (item.itemIndex !== undefined) {
+        itemDraftQty[item.itemIndex] = String(Math.max(0, nextQty));
+        delete itemEntryErrors[item.itemIndex];
+      }
       updateCartUI();
       renderProducts();
       if (delta > 0) shakeCartHeartbeat();
     }
 
     function removeItem(cartKey) {
+      const removed = cart.find(i => i.cartKey === cartKey);
       cart = cart.filter(i => i.cartKey !== cartKey);
+      if (removed && removed.itemIndex !== undefined) {
+        itemDraftQty[removed.itemIndex] = '0';
+        delete itemEntryErrors[removed.itemIndex];
+      }
       updateCartUI();
       renderProducts();
     }
@@ -2473,6 +2619,8 @@
     function clearAllCart() {
       if (cart.length === 0) return;
       cart = [];
+      itemDraftQty = {};
+      itemEntryErrors = {};
       updateCartUI();
       renderProducts();
     }
@@ -2563,7 +2711,7 @@
 
       const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       const lines = cart.map(i => {
-        const isItemStoreEntry = ["Loose", "Box", "Gift"].includes(i.cut);
+        const isItemStoreEntry = ["Gift", "Box", "Loose"].includes(i.cut);
         const label = isItemStoreEntry ? i.name.toLowerCase() : i.key.toLowerCase();
         const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
         return `  - __${qtyPrefix}${label} [${i.cut}]  =${formatReceiptAmount(i.price * i.qty)}__`;
@@ -2606,8 +2754,6 @@
   </script>
 </body>
 </html>
-
-
 
 
 
