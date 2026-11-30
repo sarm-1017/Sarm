@@ -2128,6 +2128,45 @@
       color: var(--emerald);
     }
 
+    /* Truck Stock Indicator Bar */
+    .vehicle-stock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: rgba(5, 9, 24, 0.92);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.36rem 0.65rem;
+    }
+    .vehicle-stock-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .vehicle-stock-badge {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 136, 0.14);
+      border: 1px solid rgba(0, 255, 136, 0.55);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .vehicle-stock-badge.limited {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.55);
+      color: var(--cyan);
+    }
+    .vehicle-stock-badge.zero {
+      background: rgba(255, 42, 133, 0.18);
+      border-color: var(--pink);
+      color: #ff85b8;
+    }
+
     .vehicle-dots {
       display: flex;
       align-items: center;
@@ -2173,10 +2212,14 @@
       touch-action: manipulation;
       transition: all 0.15s ease;
     }
-    .vehicle-all-btn:hover {
+    .vehicle-all-btn:hover:not(:disabled) {
       background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
       color: #030b1c;
       border-color: #ffffff;
+    }
+    .vehicle-all-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
     .vehicle-all-btn.hidden {
       display: none;
@@ -2195,8 +2238,15 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .vehicle-confirm-btn:hover {
+    .vehicle-confirm-btn:hover:not(:disabled) {
       filter: brightness(1.07);
+    }
+    .vehicle-confirm-btn:disabled {
+      opacity: 0.4;
+      background: #1a2442;
+      color: var(--muted);
+      border-color: var(--border-strong);
+      cursor: not-allowed;
     }
 
     @media (max-width: 640px) {
@@ -2249,6 +2299,15 @@
       .vehicle-slide-name,
       .vehicle-slide-price {
         font-size: 0.74rem;
+      }
+      .vehicle-stock-row {
+        padding: 0.28rem 0.5rem;
+      }
+      .vehicle-stock-label {
+        font-size: 0.64rem;
+      }
+      .vehicle-stock-badge {
+        font-size: 0.72rem;
       }
       .vehicle-all-btn {
         min-height: 33px;
@@ -2592,6 +2651,13 @@
 <body>
 
   <script>
+    // TRUCK STOCK CONFIG: leave blank ("") for unlimited stock, or put a number (e.g. "3", "0")
+    const TRUCK_STOCK = {
+      "Random": "",
+      "Black":  "50",
+      "Pink":   "50"
+    };
+
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
     const STOCK = {
       // Unique
@@ -2733,6 +2799,11 @@
           </div>
         </div>
         <button type="button" class="vehicle-arrow-btn" onclick="slideVehicle(1)" aria-label="Next vehicle">&rarr;</button>
+      </div>
+
+      <div class="vehicle-stock-row">
+        <span class="vehicle-stock-label" id="vehicle-stock-label">Truck Stock</span>
+        <span class="vehicle-stock-badge" id="vehicle-stock-badge">Unlimited</span>
       </div>
 
       <div class="vehicle-dots" id="vehicle-dots">
@@ -3035,6 +3106,47 @@
       document.getElementById('unli-popup-overlay').classList.remove('open');
     }
 
+    function isSlotBlank(val) {
+      return val === '' || val === null || val === undefined;
+    }
+
+    function hasTruckLimitedStock(key) {
+      if (!Object.prototype.hasOwnProperty.call(TRUCK_STOCK, key)) return false;
+      return !isSlotBlank(TRUCK_STOCK[key]);
+    }
+
+    function getTruckUsedCount(key, excludeCartKey = '', excludeStoreType = '') {
+      let count = 0;
+      woodCrate.forEach(item => {
+        if (item.vehicle === key && !(excludeStoreType === 'wood' && item.cartKey === excludeCartKey)) {
+          count += 1;
+        }
+      });
+      itemCrate.forEach(item => {
+        if (item.vehicle === key && !(excludeStoreType === 'item' && item.cartKey === excludeCartKey)) {
+          count += 1;
+        }
+      });
+      return count;
+    }
+
+    function getTruckRemainingStock(key, excludeCartKey = '', excludeStoreType = '') {
+      if (!hasTruckLimitedStock(key)) return Infinity;
+      const base = Math.max(0, Number(TRUCK_STOCK[key]) || 0);
+      return Math.max(0, base - getTruckUsedCount(key, excludeCartKey, excludeStoreType));
+    }
+
+    function getTruckStockDisplay(key, excludeCartKey = '', excludeStoreType = '') {
+      if (!hasTruckLimitedStock(key)) {
+        return { text: 'Unlimited', cls: '', available: true };
+      }
+      const rem = getTruckRemainingStock(key, excludeCartKey, excludeStoreType);
+      if (rem <= 0) {
+        return { text: '0 (Out of Stock)', cls: 'zero', available: false };
+      }
+      return { text: `${rem} left`, cls: 'limited', available: true };
+    }
+
     function getVehicleConfig(key) {
       if (!key) return null;
       return VEHICLE_SLIDES.find(v => v.key === key) || null;
@@ -3072,6 +3184,8 @@
       const imgEl = document.getElementById('vehicle-slide-img');
       const nameEl = document.getElementById('vehicle-slide-name');
       const priceEl = document.getElementById('vehicle-slide-price');
+      const stockLabelEl = document.getElementById('vehicle-stock-label');
+      const stockBadgeEl = document.getElementById('vehicle-stock-badge');
       const allBtn = document.getElementById('vehicle-all-btn');
       const confirmBtn = document.getElementById('vehicle-confirm-btn');
       const targetLabel = document.getElementById('vehicle-target-label');
@@ -3099,16 +3213,39 @@
       if (nameEl) nameEl.textContent = slide.label;
       if (priceEl) priceEl.textContent = slide.priceLabel;
 
+      const excludeKey = targetEntry ? targetEntry.cartKey : '';
+      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
+      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
+
+      if (stockLabelEl) stockLabelEl.textContent = `${slide.label} Stock`;
+      if (stockBadgeEl) {
+        stockBadgeEl.textContent = stockInfo.text;
+        stockBadgeEl.className = `vehicle-stock-badge ${stockInfo.cls}`.trim();
+      }
+
       const showAllBtn = hasMoreThanOneCartEntry();
+      const totalCartEntries = getAllCrateItems().length;
+      const canApplyToAll = hasTruckLimitedStock(slide.key)
+        ? (Math.max(0, Number(TRUCK_STOCK[slide.key]) || 0) >= totalCartEntries)
+        : true;
+
       if (allBtn) {
         allBtn.classList.toggle('hidden', !showAllBtn);
-        allBtn.textContent = `All (${slide.label})`;
+        allBtn.disabled = !stockInfo.available || !canApplyToAll;
+        allBtn.textContent = !canApplyToAll && showAllBtn
+          ? `All (${slide.label} · Need ${totalCartEntries})`
+          : `All (${slide.label})`;
       }
 
       if (confirmBtn) {
-        confirmBtn.textContent = openedFromCheckout
-          ? `Select ${slide.label} & Continue`
-          : `Select ${slide.label}`;
+        confirmBtn.disabled = !stockInfo.available;
+        if (!stockInfo.available) {
+          confirmBtn.textContent = `${slide.label} Out of Stock`;
+        } else {
+          confirmBtn.textContent = openedFromCheckout
+            ? `Select ${slide.label} & Continue`
+            : `Select ${slide.label}`;
+        }
       }
 
       VEHICLE_SLIDES.forEach((v, idx) => {
@@ -3173,7 +3310,6 @@
       if (!entry) return;
       activeVehicleTarget = { storeType, cartKey };
       openedFromCheckout = Boolean(fromCheckout);
-      // Default to index 0 (RandomTruck) as first selection
       const idx = entry.vehicle ? VEHICLE_SLIDES.findIndex(v => v.key === entry.vehicle) : 0;
       activeVehicleSlideIndex = idx >= 0 ? idx : 0;
       document.getElementById('vehicle-modal').classList.add('open');
@@ -3189,6 +3325,12 @@
     function applyTruckToAllItems() {
       const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
       if (!slide) return;
+
+      const totalEntries = getAllCrateItems().length;
+      if (hasTruckLimitedStock(slide.key)) {
+        const cap = Math.max(0, Number(TRUCK_STOCK[slide.key]) || 0);
+        if (cap < totalEntries) return;
+      }
 
       woodCrate.forEach(item => {
         item.vehicle = slide.key;
@@ -3217,6 +3359,11 @@
         closeVehicleModal();
         return;
       }
+
+      const excludeKey = activeVehicleTarget ? activeVehicleTarget.cartKey : '';
+      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
+      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
+      if (!stockInfo.available) return;
 
       if (activeVehicleTarget) {
         const entry = findCartEntry(activeVehicleTarget.storeType, activeVehicleTarget.cartKey);
@@ -3784,10 +3931,6 @@
       if (NA_WOODS.includes(key)) return true;
       if (cut && NA_WOOD_CUTS.includes(`${key}-${cut}`)) return true;
       return false;
-    }
-
-    function isSlotBlank(val) {
-      return val === '' || val === null || val === undefined;
     }
 
     function hasLimitedStock(key, cut = '') {
@@ -4539,3 +4682,4 @@
   </script>
 </body>
 </html>
+
