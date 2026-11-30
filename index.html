@@ -2384,7 +2384,7 @@
       <div class="cutinfo-popup-header" id="cutinfo-popup-header">1x1Cut Information</div>
       <h3 id="cutinfo-popup-title">Wood Name</h3>
       <div class="cutinfo-popup-img-wrap">
-        <img class="cutinfo-popup-img" id="cutinfo-popup-img" src="" alt="Cut reference">
+        <img class="cutinfo-popup-img" id="cutinfo-popup-img" src="" alt="" style="display:none;">
       </div>
       <div class="cutinfo-popup-spec" id="cutinfo-popup-spec"></div>
       <div class="cutinfo-popup-reminder">
@@ -2540,31 +2540,31 @@
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const CUT_REF_IMAGES = {
-      "1x1Cut": "./Image/1793623150519.jpg",
-      "Uncut": "./Image/1793623114309.jpg"
+      "1x1Cut": "",
+      "Uncut": ""
     };
 
     const products = [
-      { key: "Phantom", name: "Phantom Wood", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced manually by 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Sinister", name: "Sinister Wood", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Spooky", name: "Spooky Wood", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Maple", name: "Maple Wood", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
-      { key: "Frost", name: "Frost Wood", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Gold", name: "Gold Wood", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
-      { key: "Zombie", name: "Zombie Wood", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 6stud" },
-      { key: "Volcano", name: "Volcano Wood", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Palm", name: "Palm Wood", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 6stud,a maximum of 14stud" },
-      { key: "Snowglow", name: "Snowglow Wood", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 8stud" },
-      { key: "Koa", name: "Koa Wood", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 14stud" },
-      { key: "Walnut", name: "Walnut Wood", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 12stud" },
-      { key: "Fir", name: "Fir Wood", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Pine", name: "Pine Wood", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 10stud,a maximum of 15stud" },
-      { key: "Birch", name: "Birch Wood", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
-      { key: "Cherry", name: "Cherry Wood", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
-      { key: "Elm", name: "Elm Wood", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 8stud,a maximum of 15stud" },
-      { key: "Oak", name: "Oak Wood", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" }
+      { key: "Phantom", name: "Phantom Wood", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced manually by 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Sinister", name: "Sinister Wood", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Spooky", name: "Spooky Wood", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Maple", name: "Maple Wood", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
+      { key: "Frost", name: "Frost Wood", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Gold", name: "Gold Wood", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
+      { key: "Zombie", name: "Zombie Wood", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 6stud" },
+      { key: "Volcano", name: "Volcano Wood", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Palm", name: "Palm Wood", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 6stud,a maximum of 14stud" },
+      { key: "Snowglow", name: "Snowglow Wood", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 8stud" },
+      { key: "Koa", name: "Koa Wood", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 14stud" },
+      { key: "Walnut", name: "Walnut Wood", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 12stud" },
+      { key: "Fir", name: "Fir Wood", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Pine", name: "Pine Wood", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 10stud,a maximum of 15stud" },
+      { key: "Birch", name: "Birch Wood", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
+      { key: "Cherry", name: "Cherry Wood", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
+      { key: "Elm", name: "Elm Wood", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 8stud,a maximum of 15stud" },
+      { key: "Oak", name: "Oak Wood", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" }
     ];
 
     const TAG_CLASSES = {
@@ -3241,15 +3241,15 @@
       if (!product) return;
       const isUncut = selectedCut === 'Uncut';
       const spec = (isUncut ? product.descUncut : product.desc1x1).trim();
-      const refImgSrc = isUncut
-        ? (product.imgUncut || CUT_REF_IMAGES["Uncut"])
-        : (product.img1x1 || CUT_REF_IMAGES["1x1Cut"]);
+      const refImgSrc = "";
 
       document.getElementById('cutinfo-popup-header').textContent = `${selectedCut} Information`;
       document.getElementById('cutinfo-popup-title').textContent = product.name;
       const imgEl = document.getElementById('cutinfo-popup-img');
+      imgEl.removeAttribute('src');
       imgEl.src = refImgSrc;
-      imgEl.alt = `${product.name} ${selectedCut} reference`;
+      imgEl.alt = "";
+      imgEl.style.display = 'none';
       document.getElementById('cutinfo-popup-spec').textContent = spec;
       document.getElementById('cutinfo-modal').classList.add('open');
     }
@@ -3793,4 +3793,3 @@
   </script>
 </body>
 </html>
-
