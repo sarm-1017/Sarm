@@ -725,7 +725,12 @@
       justify-content: flex-end;
       padding: 0;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .plank-stage:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
     }
     .plank-stage.big-plank {
       border-color: var(--cyan);
@@ -740,6 +745,7 @@
       transform: scale(2.5);
       transform-origin: center;
       display: block;
+      pointer-events: none;
     }
 
     .plank-box-name {
@@ -759,6 +765,94 @@
       border-radius: 8px;
       background: rgba(4, 8, 20, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    /* Full View Wood Image Modal */
+    .wood-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 540;
+      padding: 1rem;
+    }
+    .wood-zoom-overlay.open {
+      display: flex;
+    }
+    .wood-zoom-card {
+      width: 100%;
+      max-width: 520px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.16), transparent 62%),
+        linear-gradient(165deg, #0f193d 0%, #070d24 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      padding: 1rem 1.1rem 1.15rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 36px rgba(0, 240, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .wood-zoom-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .wood-zoom-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .wood-zoom-title-group h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .wood-zoom-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 62vh;
+      background: #050918;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wood-zoom-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .wood-zoom-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      background: rgba(5, 9, 24, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+    }
+    .wood-zoom-price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--emerald);
+      text-shadow: 0 0 12px var(--emerald-glow);
+    }
+    .wood-zoom-cut {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--cyan);
     }
 
     .woodbox-sub-row {
@@ -2199,12 +2293,32 @@
     </div>
   </div>
 
+  <!-- Full View Wood Image Modal -->
+  <div class="wood-zoom-overlay" id="wood-zoom-modal" onclick="if(event.target === this) closeWoodZoomModal()">
+    <div class="wood-zoom-card" onclick="event.stopPropagation()">
+      <div class="wood-zoom-top">
+        <div class="wood-zoom-title-group">
+          <h3 id="wood-zoom-title">Wood Name</h3>
+          <span class="condition-badge" id="wood-zoom-tag">Common</span>
+        </div>
+        <button type="button" class="close-btn" onclick="closeWoodZoomModal()" aria-label="Close full view">&times;</button>
+      </div>
+      <div class="wood-zoom-stage">
+        <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="">
+      </div>
+      <div class="wood-zoom-meta">
+        <span class="wood-zoom-cut" id="wood-zoom-cut">1x1Cut</span>
+        <span class="wood-zoom-price" id="wood-zoom-price">$0</span>
+      </div>
+    </div>
+  </div>
+
   <div id="store-content">
     <section class="command-deck">
       <div class="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">Sarm's <span>Wood Store</span></h1>
-          <p id="banner-subtitle">you can always switch cut at the top right anytime,Browse the store and Add to Cart,get your reciept on<strong>Cart</strong>,paste your order on <strong>My Post</strong>.</p>
+          <p id="banner-subtitle">you can always switch cut at the top right anytime ,Browse the store and Add to Cart ,get your reciept on <strong>Cart</strong> ,paste your order on <strong>My Post</strong>.</p>
         </div>
       </div>
 
@@ -2495,6 +2609,31 @@
 
     function closeUnliPopup() {
       document.getElementById('unli-popup-overlay').classList.remove('open');
+    }
+
+    function openWoodZoomModal(key) {
+      const product = products.find(p => p.key === key);
+      if (!product) return;
+      const activeCut = selectedCut || '1x1Cut';
+      const price = getPrice(product, activeCut);
+      const badgeClass = TAG_CLASSES[product.tag] || 'cond-common';
+
+      document.getElementById('wood-zoom-title').textContent = product.name;
+      const tagEl = document.getElementById('wood-zoom-tag');
+      tagEl.textContent = product.tag;
+      tagEl.className = `condition-badge ${badgeClass}`;
+
+      const imgEl = document.getElementById('wood-zoom-img');
+      imgEl.src = product.plankImg;
+      imgEl.alt = `${product.name} full view`;
+
+      document.getElementById('wood-zoom-cut').textContent = selectedCut || '1x1Cut (Default)';
+      document.getElementById('wood-zoom-price').textContent = formatPrice(price);
+      document.getElementById('wood-zoom-modal').classList.add('open');
+    }
+
+    function closeWoodZoomModal() {
+      document.getElementById('wood-zoom-modal').classList.remove('open');
     }
 
     function syncCutButtons() {
@@ -3310,7 +3449,7 @@
             </div>
 
             <div class="woodbox-body">
-              <div class="plank-stage ${isBig ? 'big-plank' : ''}">
+              <div class="plank-stage ${isBig ? 'big-plank' : ''}" role="button" tabindex="0" title="Click for full view of ${p.name}" aria-label="Full view of ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
                 <img class="plank-img" src="${p.plankImg}" alt="${p.name} plank" onerror="this.style.display='none'">
                 <div class="plank-box-name">${p.name}</div>
               </div>
@@ -3610,4 +3749,3 @@
   </script>
 </body>
 </html>
-
