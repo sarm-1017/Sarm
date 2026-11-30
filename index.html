@@ -2030,6 +2030,39 @@
 </head>
 <body>
 
+  <script>
+    // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
+    const STOCK = {
+      // Unique
+      "Phantom":     [0, 0],
+
+      // Seasonal
+      "Sinister":    [5, 0],
+      "Spooky":      [5, 0],
+      "Blue Spruce": [5, 0],
+      "Maple":       [50, 10],
+
+      // Rare (blank = unlimited)
+      "Frost":       ["", ""],
+      "Cavecrawler": ["", ""],
+      "Gold":        ["", ""],
+      "Zombie":      ["", ""],
+      "Palm":        ["", ""],
+      "Snowglow":    ["", ""],
+      "Koa":         ["", ""],
+      "Walnut":      ["", ""],
+
+      // Common (blank = unlimited)
+      "Volcano":     ["", ""],
+      "Fir":         ["", ""],
+      "Pine":        ["", ""],
+      "Birch":       ["", ""],
+      "Cherry":      ["", ""],
+      "Elm":         ["", ""],
+      "Oak":         ["", ""]
+    };
+  </script>
+
   <header>
     <div class="header-left">
       <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CART (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
@@ -2296,14 +2329,6 @@
     ];
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
-
-    const STOCK = {
-      "Phantom":     [0, 0],
-      "Sinister":    [5, 0],
-      "Spooky":      [5, 0],
-      "Blue Spruce": [5, 0],
-      "Maple":       [50, 10]
-    };
 
     const NA_WOODS = ["Cavecrawler", "Snowglow"];
     const NA_WOOD_CUTS = [];
@@ -2819,18 +2844,27 @@
       return false;
     }
 
-    function hasLimitedStock(key) {
-      return Object.prototype.hasOwnProperty.call(STOCK, key);
+    function isSlotBlank(val) {
+      return val === '' || val === null || val === undefined;
+    }
+
+    function hasLimitedStock(key, cut = '') {
+      if (!Object.prototype.hasOwnProperty.call(STOCK, key)) return false;
+      const pair = STOCK[key];
+      if (!Array.isArray(pair)) return false;
+      if (cut === 'Uncut') return !isSlotBlank(pair[1]);
+      if (cut === '1x1Cut') return !isSlotBlank(pair[0]);
+      return !isSlotBlank(pair[0]) || !isSlotBlank(pair[1]);
     }
 
     function getStock(key, cut) {
-      if (!hasLimitedStock(key)) return Infinity;
-      const pair = STOCK[key] || [0, 0];
-      return cut === 'Uncut' ? (pair[1] || 0) : (pair[0] || 0);
+      if (!hasLimitedStock(key, cut)) return Infinity;
+      const pair = STOCK[key] || ['', ''];
+      return cut === 'Uncut' ? Math.max(0, Number(pair[1]) || 0) : Math.max(0, Number(pair[0]) || 0);
     }
 
     function getRemainingCutStock(key, cut) {
-      if (!hasLimitedStock(key)) return Infinity;
+      if (!hasLimitedStock(key, cut)) return Infinity;
       const base = getStock(key, cut);
       const inCart = woodCrate.find(i => i.cartKey === `${key}-${cut}`);
       return Math.max(0, base - (inCart ? inCart.qty : 0));
@@ -2838,8 +2872,10 @@
 
     function hasAnyStock(key) {
       if (!hasLimitedStock(key)) return true;
-      const pair = STOCK[key] || [0, 0];
-      return (pair[0] || 0) + (pair[1] || 0) > 0;
+      const pair = STOCK[key] || ['', ''];
+      const v0 = isSlotBlank(pair[0]) ? Infinity : (Number(pair[0]) || 0);
+      const v1 = isSlotBlank(pair[1]) ? Infinity : (Number(pair[1]) || 0);
+      return v0 + v1 > 0;
     }
 
     function saveOrderToSession(receiptText) {
@@ -2951,7 +2987,7 @@
 
     function formatCutStockText(key, cut) {
       if (isWoodNA(key, cut)) return { text: 'N/A', cls: 'zero' };
-      if (!hasLimitedStock(key)) return { text: 'Unlim', cls: 'unlimited' };
+      if (!hasLimitedStock(key, cut)) return { text: 'Unlim', cls: 'unlimited' };
       const rem = getRemainingCutStock(key, cut);
       if (rem <= 0) return { text: '0', cls: 'zero' };
       return { text: `${rem}`, cls: '' };
@@ -3128,7 +3164,7 @@
       grid.innerHTML = filtered.map(p => {
         const woodNA = isWoodNA(p.key, selectedCut ? activeCut : '');
         const price = getPrice(p, activeCut);
-        const limited = hasLimitedStock(p.key);
+        const limited = hasLimitedStock(p.key, activeCut);
         const maxStock = getStock(p.key, activeCut);
         const anyStock = hasAnyStock(p.key);
         const cartKey = `${p.key}-${activeCut}`;
