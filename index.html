@@ -1697,7 +1697,29 @@
       color: var(--emerald);
       white-space: normal;
       word-break: break-word;
+      margin-bottom: 0.7rem;
+    }
+    .cutinfo-popup-reminder {
+      background: rgba(255, 209, 102, 0.1);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1.38;
       margin-bottom: 1.05rem;
+      text-align: left;
+    }
+    .cutinfo-popup-reminder-title {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
     }
     .cutinfo-popup-close {
       width: 100%;
@@ -2365,6 +2387,10 @@
         <img class="cutinfo-popup-img" id="cutinfo-popup-img" src="" alt="Cut reference">
       </div>
       <div class="cutinfo-popup-spec" id="cutinfo-popup-spec"></div>
+      <div class="cutinfo-popup-reminder">
+        <span class="cutinfo-popup-reminder-title">Reminder</span>
+        This image is for Reference ONLY, and please read the wood cutinfo above this.
+      </div>
       <button type="button" class="cutinfo-popup-close" onclick="closeCutInfoModal()">Close</button>
     </div>
   </div>
@@ -3767,3 +3793,4 @@
   </script>
 </body>
 </html>
+
