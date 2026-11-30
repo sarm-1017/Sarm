@@ -1567,6 +1567,78 @@
       cursor: pointer;
     }
 
+    /* Unlimited Stock Reminder Popup */
+    .unli-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 520;
+      padding: 1rem;
+    }
+    .unli-popup-overlay.open { display: flex; }
+    .unli-popup-card {
+      width: 100%;
+      max-width: 420px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.16), transparent 62%),
+        linear-gradient(165deg, #0e183d 0%, #070d24 100%);
+      border: 2px solid var(--amber);
+      border-radius: 18px;
+      padding: 1.4rem 1.25rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 32px rgba(255, 209, 102, 0.25);
+      text-align: center;
+    }
+    .unli-popup-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .unli-popup-card h3 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+    .unli-popup-body {
+      background: #050814;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 1.1rem;
+      text-align: left;
+    }
+    .unli-popup-close {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--amber);
+      background: var(--amber);
+      color: #180e00;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .unli-popup-close:hover {
+      filter: brightness(1.06);
+    }
+
     /* Centered Cart Popup */
     .cart-overlay {
       position: fixed;
@@ -2100,7 +2172,7 @@
     <div class="cut-popup-card" id="cut-popup-card" onclick="event.stopPropagation()">
       <span class="cut-popup-kicker">Cut Selection</span>
       <h3>Choose Your Cut</h3>
-      <p>Pick a cut below — it slides right into the <strong>Cut</strong> switch in the top-right header so you can flip cuts anytime.</p>
+      <p>Pick a cut below.</p>
       <div class="cut-popup-choices">
         <button type="button" class="cut-choice-btn" id="popup-cut-1x1Cut" onclick="chooseCutFromPopup('1x1Cut')">
           <span>1x1Cut</span>
@@ -2115,12 +2187,24 @@
     </div>
   </div>
 
+  <!-- Unlimited Stock Reminder Popup (Shown Once Per Session) -->
+  <div class="unli-popup-overlay" id="unli-popup-overlay" onclick="if(event.target === this) closeUnliPopup()">
+    <div class="unli-popup-card" onclick="event.stopPropagation()">
+      <span class="unli-popup-kicker" id="unli-popup-cut-tag">REMINDER</span>
+      <h3>Reminder</h3>
+      <div class="unli-popup-body">
+        Unlimited Stock means i don't currently have the wood you choose.
+      </div>
+      <button type="button" class="unli-popup-close" onclick="closeUnliPopup()">Got It</button>
+    </div>
+  </div>
+
   <div id="store-content">
     <section class="command-deck">
       <div class="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">Sarm's <span>Wood Store</span></h1>
-          <p id="banner-subtitle">Flip the <strong>Cut</strong> switch at the top right anytime, and paste your order on <strong>My Post</strong>.</p>
+          <p id="banner-subtitle">you can always switch cut at the top right anytime,Browse the store and Add to Cart,get your reciept on<strong>Cart</strong>,paste your order on <strong>My Post</strong>.</p>
         </div>
       </div>
 
@@ -2215,7 +2299,7 @@
           <div class="truck-ref-body">
             <span class="truck-ref-tag">Uncut</span>
             <h4>Uncut</h4>
-            <p>Full/unprocessed wood pieces loaded before final precision 1x1 cutting.</p>
+            <p></p>
           </div>
         </div>
         <div class="truck-ref-card">
@@ -2223,7 +2307,7 @@
           <div class="truck-ref-body">
             <span class="truck-ref-tag">Going to Cut</span>
             <h4>Going to Cut</h4>
-            <p>Wood lined up and staged on the way to the sawmill/cutting setup.</p>
+            <p></p>
           </div>
         </div>
         <div class="truck-ref-card">
@@ -2231,7 +2315,7 @@
           <div class="truck-ref-body">
             <span class="truck-ref-tag">1x1Cut</span>
             <h4>1x1Cut</h4>
-            <p>all i can say is that this truckload is super lag.</p>
+            <p></p>
           </div>
         </div>
       </div>
@@ -2245,13 +2329,13 @@
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-popup">
       <div class="cart-header">
-        <h2>COMBINED CART</h2>
+        <h2>CART</h2>
         <div class="cart-header-actions">
           <button class="clear-all-btn" onclick="clearAllCart()">Clear All</button>
           <button class="close-btn" onclick="toggleCart()">&times;</button>
         </div>
       </div>
-      <p class="cart-desc">Separate store carts below — Copy Order copies both together</p>
+      <p class="cart-desc">the two shops cart is combined together.</p>
       <div class="cart-items" id="cart-items">
         <div class="cart-notice" id="cart-notice">please choose cut options</div>
 
@@ -2279,7 +2363,7 @@
       </div>
       <div class="cart-footer">
         <div class="total-row">
-          <span>Combined Total:</span>
+          <span>Total:</span>
           <span id="cart-total">$0</span>
         </div>
         <button class="checkout-btn" onclick="generateOrder()">Copy Order</button>
@@ -2338,6 +2422,7 @@
     const UNCUT_MULTIPLIER = 3;
     const AUTO_CLOSE_SECONDS = 15;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
+    const UNLI_POPUP_SESSION_KEY = "sarms_wood_store_unli_popup_shown";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const products = [
@@ -2381,6 +2466,36 @@
     let woodCrate = [];
     let itemCrate = [];
     let autoCloseTimer = null;
+    let unliPopupShownThisSession = false;
+
+    try {
+      if (sessionStorage.getItem(UNLI_POPUP_SESSION_KEY) === '1') {
+        unliPopupShownThisSession = true;
+      }
+    } catch (e) {}
+
+    function markUnliPopupShown() {
+      unliPopupShownThisSession = true;
+      try {
+        sessionStorage.setItem(UNLI_POPUP_SESSION_KEY, '1');
+      } catch (e) {}
+    }
+
+    function maybeShowUnliStockPopup(key, cut) {
+      if (unliPopupShownThisSession) return;
+      if (cut !== '1x1Cut' && cut !== 'Uncut') return;
+      if (isWoodNA(key, cut)) return;
+      if (hasLimitedStock(key, cut)) return;
+
+      markUnliPopupShown();
+      const tagEl = document.getElementById('unli-popup-cut-tag');
+      if (tagEl) tagEl.textContent = `${cut} · Unlimited Stock`;
+      document.getElementById('unli-popup-overlay').classList.add('open');
+    }
+
+    function closeUnliPopup() {
+      document.getElementById('unli-popup-overlay').classList.remove('open');
+    }
 
     function syncCutButtons() {
       const dock = document.getElementById('side-cut-panel');
@@ -3270,6 +3385,7 @@
       shakeCartHeartbeat();
       const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
       flashGreen(refreshedPlus || btnEl);
+      maybeShowUnliStockPopup(key, cut);
     }
 
     function changeQty(storeType, cartKey, delta) {
