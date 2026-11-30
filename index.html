@@ -4487,15 +4487,15 @@
           const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
           const itemTotal = i.price * i.qty;
           groupItemsTotal += itemTotal;
-          lines.push(`  - ${qtyPrefix}${label} [${i.cut}]  =${formatReceiptAmount(itemTotal)}`);
+          lines.push(`> ${qtyPrefix}${label} [${i.cut}]  =${formatReceiptAmount(itemTotal)}.`);
         });
 
         const groupTotalWithTruck = groupItemsTotal + truckFee;
         grandTotal += groupTotalWithTruck;
-        lines.push(`__${truckLabel}.__= ${formatReceiptAmount(groupTotalWithTruck)}`);
+        lines.push(`__${truckLabel}.__= ${formatReceiptAmount(groupTotalWithTruck)}.`);
       });
 
-      const receipt = `- Order\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@sarm1017||`;
+      const receipt = `ORDER!\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@franzsarm1017||`;
 
       document.getElementById('receipt-text').value = receipt;
       document.getElementById('copy-btn').innerText = "Copy Again";
@@ -4539,4 +4539,3 @@
   </script>
 </body>
 </html>
-
