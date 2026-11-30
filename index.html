@@ -3239,17 +3239,26 @@
       }
       const product = products.find(p => p.key === key);
       if (!product) return;
+
       const isUncut = selectedCut === 'Uncut';
       const spec = (isUncut ? product.descUncut : product.desc1x1).trim();
-      const refImgSrc = "";
+      const rawImg = (isUncut ? product.imgUncut : product.img1x1) || CUT_REF_IMAGES[selectedCut] || "";
+      const refImgSrc = rawImg.trim();
 
       document.getElementById('cutinfo-popup-header').textContent = `${selectedCut} Information`;
       document.getElementById('cutinfo-popup-title').textContent = product.name;
+
       const imgEl = document.getElementById('cutinfo-popup-img');
-      imgEl.removeAttribute('src');
-      imgEl.src = refImgSrc;
-      imgEl.alt = "";
-      imgEl.style.display = 'none';
+      if (refImgSrc) {
+        imgEl.src = refImgSrc;
+        imgEl.alt = `${product.name} ${selectedCut} reference`;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.alt = "";
+        imgEl.style.display = 'none';
+      }
+
       document.getElementById('cutinfo-popup-spec').textContent = spec;
       document.getElementById('cutinfo-modal').classList.add('open');
     }
