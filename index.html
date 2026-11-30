@@ -768,20 +768,30 @@
       pointer-events: none;
     }
 
-    /* Full View Wood Image Modal */
+    /* Full View Wood Image Modal with Smooth Open/Close Zoom */
     .wood-zoom-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 14, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 5, 14, 0);
+      backdrop-filter: blur(0px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 540;
       padding: 1rem;
+      opacity: 0;
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wood-zoom-overlay.mounted {
+      display: flex;
     }
     .wood-zoom-overlay.open {
-      display: flex;
+      opacity: 1;
+      background: rgba(2, 5, 14, 0.92);
+      backdrop-filter: blur(8px);
     }
     .wood-zoom-card {
       width: 100%;
@@ -796,6 +806,16 @@
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
+      transform: scale(0.56) translateY(18px);
+      opacity: 0;
+      transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .wood-zoom-overlay.open .wood-zoom-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
     }
     .wood-zoom-top {
       display: flex;
@@ -831,6 +851,16 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      transform: scale(0.84);
+      opacity: 0;
+      transition:
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .wood-zoom-overlay.open .wood-zoom-img {
+      transform: scale(1);
+      opacity: 1;
     }
     .wood-zoom-meta {
       display: flex;
@@ -1612,42 +1642,62 @@
     }
     .cutinfo-overlay.open { display: flex; }
     .cutinfo-popup {
-      width: fit-content;
-      max-width: 96vw;
-      min-width: min(340px, 92vw);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: #0c142e;
       border: 2px solid var(--cyan);
       border-radius: 18px;
-      padding: 1.5rem 1.3rem;
+      padding: 1.4rem 1.25rem;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 240, 255, 0.28);
       text-align: center;
     }
     .cutinfo-popup-header {
-      font-size: clamp(1.2rem, 3.4vw, 1.65rem);
+      font-size: clamp(1.15rem, 3.2vw, 1.5rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--cyan);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
     .cutinfo-popup h3 {
-      font-size: clamp(1rem, 2.6vw, 1.25rem);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
       color: #ffffff;
-      margin-bottom: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+    .cutinfo-popup-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 220px;
+      background: #050814;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cutinfo-popup-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .cutinfo-popup-spec {
       background: #050814;
       border: 1px solid var(--border-strong);
       border-left: 5px solid var(--emerald);
       border-radius: 12px;
-      padding: 1rem 1.1rem;
+      padding: 0.85rem 1rem;
       font-family: monospace;
-      font-size: clamp(0.88rem, 3.6vw, 1.5rem);
+      font-size: clamp(0.84rem, 3.2vw, 1.15rem);
       font-weight: 800;
       color: var(--emerald);
-      white-space: nowrap;
-      overflow-x: auto;
-      margin-bottom: 1.15rem;
+      white-space: normal;
+      word-break: break-word;
+      margin-bottom: 1.05rem;
     }
     .cutinfo-popup-close {
       width: 100%;
@@ -1985,7 +2035,7 @@
       filter: brightness(1.07);
     }
 
-    /* Modals (Tutorial, Truckload Ref, Receipt) */
+    /* Modals (Tutorial, Receipt) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -2007,8 +2057,8 @@
       border: 1.5px solid var(--cyan);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
     }
-    .modal-box.ref-modal-box {
-      max-width: 780px;
+    .modal-box.tutorial-modal-box {
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -2017,13 +2067,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
     .modal-box h3 {
       font-size: 1.22rem;
       font-weight: 900;
       color: #ffffff;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
     .modal-box p {
       font-size: 0.88rem;
@@ -2031,89 +2081,51 @@
       margin-bottom: 0.85rem;
     }
 
-    .tutorial-steps {
+    .tutorial-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      margin-bottom: 1.1rem;
+      gap: 0.55rem;
+      margin-bottom: 1.05rem;
     }
-    .tutorial-step-card {
-      background: #070c1f;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--cyan);
-      border-radius: 12px;
-      padding: 0.75rem 0.9rem;
-    }
-    .tutorial-step-top {
+    .tutorial-item {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.22rem;
-    }
-    .tutorial-num {
-      background: var(--cyan);
-      color: #030b1c;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .tutorial-step-card h4 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .tutorial-step-card p {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 0;
-    }
-
-    .truck-ref-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.1rem;
-    }
-    .truck-ref-card {
+      align-items: flex-start;
+      gap: 0.65rem;
       background: #070c1f;
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      overflow: hidden;
+      padding: 0.7rem 0.8rem;
     }
-    .truck-ref-card img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-      background: #050814;
-    }
-    .truck-ref-body {
-      padding: 0.8rem 0.9rem;
-    }
-    .truck-ref-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .tutorial-step-badge {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       background: var(--cyan-dim);
-      border: 1px solid var(--cyan);
+      border: 1.5px solid var(--cyan);
       color: var(--cyan);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
     }
-    .truck-ref-body h4 {
-      font-size: 0.98rem;
+    .tutorial-item-content h4 {
+      font-size: 0.94rem;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.16rem;
     }
-    .truck-ref-body p {
-      font-size: 0.8rem;
+    .tutorial-item-content p {
+      font-size: 0.83rem;
       color: #cbd5e1;
+      line-height: 1.38;
       margin-bottom: 0;
+    }
+    .tutorial-item-content strong {
+      color: var(--emerald);
     }
 
     .autoclose-note {
@@ -2257,7 +2269,6 @@
         <span class="total-amount" id="header-total">$0</span>
       </div>
       <button type="button" class="nav-btn" onclick="openTutorialModal()">Tutorial</button>
-      <button type="button" class="nav-btn" onclick="openTruckloadRef()">Truckload Ref</button>
     </div>
   </header>
 
@@ -2318,7 +2329,7 @@
       <div class="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">Sarm's <span>Wood Store</span></h1>
-          <p id="banner-subtitle">you can always switch cut at the top right anytime ,Browse the store and Add to Cart ,get your reciept on <strong>Cart</strong> ,paste your order on <strong>My Post</strong>.</p>
+          <p id="banner-subtitle">you can always switch cut at the top right anytime,Browse the store and Add to Cart,get your reciept on<strong>Cart</strong>,paste your order on <strong>My Post</strong>.</p>
         </div>
       </div>
 
@@ -2347,9 +2358,12 @@
 
   <!-- Cut Info Modal -->
   <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
-    <div class="cutinfo-popup">
+    <div class="cutinfo-popup" onclick="event.stopPropagation()">
       <div class="cutinfo-popup-header" id="cutinfo-popup-header">1x1Cut Information</div>
       <h3 id="cutinfo-popup-title">Wood Name</h3>
+      <div class="cutinfo-popup-img-wrap">
+        <img class="cutinfo-popup-img" id="cutinfo-popup-img" src="" alt="Cut reference">
+      </div>
       <div class="cutinfo-popup-spec" id="cutinfo-popup-spec"></div>
       <button type="button" class="cutinfo-popup-close" onclick="closeCutInfoModal()">Close</button>
     </div>
@@ -2357,84 +2371,44 @@
 
   <!-- Tutorial Modal -->
   <div class="modal-overlay" id="tutorial-modal" onclick="if(event.target === this) closeTutorialModal()">
-    <div class="modal-box ref-modal-box">
+    <div class="modal-box tutorial-modal-box">
       <div class="modal-header-row">
-        <h3>Shop Tutorial</h3>
+        <h3>How to Order</h3>
         <button type="button" class="close-btn" onclick="closeTutorialModal()">&times;</button>
       </div>
-      <p>Follow these steps to browse wood, check cut sizes, build your cart, and copy your order.</p>
-      <div class="tutorial-steps">
-        <div class="tutorial-step-card">
-          <div class="tutorial-step-top">
-            <span class="tutorial-num">Step 1</span>
-            <h4>Flip the Cut Switch</h4>
+      <p>Quick steps to pick your items and send your order.</p>
+      <ul class="tutorial-list">
+        <li class="tutorial-item">
+          <span class="tutorial-step-badge">1</span>
+          <div class="tutorial-item-content">
+            <h4>Pick 1x1Cut or Uncut (Wood Store)</h4>
+            <p>Use the <strong>Cut</strong> switch at the top right anytime. <strong>Uncut</strong> is 3x the base price.</p>
           </div>
-          <p>Tap the <strong>Cut</strong> switch in the top-right header anytime to flip between <strong>1x1Cut</strong> and <strong>Uncut</strong>. <strong>Uncut</strong> costs 3x the base price and shows larger plank dimensions — click <strong>Truckload Ref</strong> to compare.</p>
-        </div>
-        <div class="tutorial-step-card">
-          <div class="tutorial-step-top">
-            <span class="tutorial-num">Step 2</span>
-            <h4>Filter, Search &amp; Check Stock</h4>
+        </li>
+        <li class="tutorial-item">
+          <span class="tutorial-step-badge">2</span>
+          <div class="tutorial-item-content">
+            <h4>Switch Shops &amp; Find What You Want</h4>
+            <p>Tap <strong>ItemShop</strong> in the middle to switch between wood and items. Search by name or tap a category tab.</p>
           </div>
-          <p>Use the search box or rarity tabs (<strong>All</strong>, <strong>Common</strong>, <strong>Rare</strong>, <strong>Unique</strong>, <strong>Seasonal</strong>) to find wood. Check each card's <strong>1x1cut.Stock:</strong> and <strong>Uncut.Stock:</strong>.</p>
-        </div>
-        <div class="tutorial-step-card">
-          <div class="tutorial-step-top">
-            <span class="tutorial-num">Step 3</span>
-            <h4>Add Wood &amp; View Cut Info</h4>
+        </li>
+        <li class="tutorial-item">
+          <span class="tutorial-step-badge">3</span>
+          <div class="tutorial-item-content">
+            <h4>Add to Your Cart</h4>
+            <p>Tap <strong>+</strong> / <strong>−</strong> on wood cards, or pick <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, enter a number, and tap <strong>Add</strong> on items. Limits: <strong>10</strong> wood, <strong>100</strong> items.</p>
           </div>
-          <p>Click <strong>+</strong> to add wood to your cart and <strong>−</strong> to remove it. Click <strong>Info</strong> on any card to check exact cross-plank dimensions.</p>
-        </div>
-        <div class="tutorial-step-card">
-          <div class="tutorial-step-top">
-            <span class="tutorial-num">Step 4</span>
-            <h4>Open Cart &amp; Copy Order</h4>
+        </li>
+        <li class="tutorial-item">
+          <span class="tutorial-step-badge">4</span>
+          <div class="tutorial-item-content">
+            <h4>Copy Order &amp; Paste on My Post</h4>
+            <p>Open <strong>CART</strong>, tap <strong>Copy Order</strong>, and paste it into <strong>My Post</strong>.</p>
           </div>
-          <p>Each store has its own cart limit (<strong>10</strong> for Wood Store, <strong>100</strong> for ItemShop). Open <strong>CART</strong> to see both sections together and press <strong>Copy Order</strong> to copy your combined order for <strong>My Post</strong>.</p>
-        </div>
-      </div>
+        </li>
+      </ul>
       <div class="modal-actions">
-        <button type="button" class="btn-close-modal" onclick="closeTutorialModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Truckload Reference Modal -->
-  <div class="modal-overlay" id="truck-ref-modal" onclick="if(event.target === this) closeTruckloadRef()">
-    <div class="modal-box ref-modal-box">
-      <div class="modal-header-row">
-        <h3>Truckload Reference</h3>
-        <button type="button" class="close-btn" onclick="closeTruckloadRef()">&times;</button>
-      </div>
-      <p>In-game truckload reference showing <strong>Uncut</strong>, <strong>Going to Cut</strong>, and <strong>1x1Cut</strong>.</p>
-      <div class="truck-ref-grid">
-        <div class="truck-ref-card">
-          <img src="./Image/1793623114309.jpg" alt="Uncut truckload reference">
-          <div class="truck-ref-body">
-            <span class="truck-ref-tag">Uncut</span>
-            <h4>Uncut</h4>
-            <p></p>
-          </div>
-        </div>
-        <div class="truck-ref-card">
-          <img src="./Image/1793623138984.jpg" alt="Going to cut truckload reference">
-          <div class="truck-ref-body">
-            <span class="truck-ref-tag">Going to Cut</span>
-            <h4>Going to Cut</h4>
-            <p></p>
-          </div>
-        </div>
-        <div class="truck-ref-card">
-          <img src="./Image/1793623150519.jpg" alt="1x1Cut truckload reference">
-          <div class="truck-ref-body">
-            <span class="truck-ref-tag">1x1Cut</span>
-            <h4>1x1Cut</h4>
-            <p></p>
-          </div>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-close-modal" onclick="closeTruckloadRef()">Close</button>
+        <button type="button" class="btn-close-modal" onclick="closeTutorialModal()">Got It</button>
       </div>
     </div>
   </div>
@@ -2539,27 +2513,32 @@
     const UNLI_POPUP_SESSION_KEY = "sarms_wood_store_unli_popup_shown";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
+    const CUT_REF_IMAGES = {
+      "1x1Cut": "./Image/1793623150519.jpg",
+      "Uncut": "./Image/1793623114309.jpg"
+    };
+
     const products = [
-      { key: "Phantom", name: "Phantom Wood", wiki: "Phantom_Wood", tag: "Unique", price: 2000000, plankImg: "Image/THUMBlonecaveplank.webp", desc1x1: "Crossplanksection(X:1.2|Y:1.2|Z:1)all will be perfectly cut.", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Sinister", name: "Sinister Wood", wiki: "Sinister_Wood", tag: "Seasonal", price: 1500000, plankImg: "Image/THUMBsinisterplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Spooky", name: "Spooky Wood", wiki: "Spooky_Wood", tag: "Seasonal", price: 1000000, plankImg: "Image/THUMBspookplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", wiki: "Blue_Spruce_Wood", tag: "Seasonal", price: 1000000, plankImg: "Image/THUMBbluespruceplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Maple", name: "Maple Wood", wiki: "Maple_Wood", tag: "Seasonal", price: 500000, plankImg: "Image/THUMBmapleplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.8)." },
-      { key: "Frost", name: "Frost Wood", wiki: "Frost_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBfrostplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.6)." },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", wiki: "Cavecrawler_Wood", tag: "Rare", price: 100000, plankImg: "Image/THUMBcaveplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Gold", name: "Gold Wood", wiki: "Gold_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBgoldplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
-      { key: "Zombie", name: "Zombie Wood", wiki: "Zombie_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBzombieplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.9)." },
-      { key: "Volcano", name: "Volcano Wood", wiki: "Lava_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBvolcanoplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.10)." },
-      { key: "Palm", name: "Palm Wood", wiki: "Palm_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBpalmplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.12)." },
-      { key: "Snowglow", name: "Snowglow Wood", wiki: "Snowglow_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBsnowglowplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.5|max.10)." },
-      { key: "Koa", name: "Koa Wood", wiki: "Koa_Wood", tag: "Rare", price: 200000, plankImg: "Image/THUMBkoaplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
-      { key: "Walnut", name: "Walnut Wood", wiki: "Walnut_Wood", tag: "Rare", price: 150000, plankImg: "Image/THUMBwalnutplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.6|max.15)." },
-      { key: "Fir", name: "Fir Wood", wiki: "Fir_Wood", tag: "Common", price: 200000, plankImg: "Image/THUMBpineplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.10)." },
-      { key: "Pine", name: "Pine Wood", wiki: "Pine_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBpineplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
-      { key: "Birch", name: "Birch Wood", wiki: "Birch_Wood", tag: "Common", price: 150000, plankImg: "Image/THUMBbirchplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.4|max.8)." },
-      { key: "Cherry", name: "Cherry Wood", wiki: "Cherry_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBcherryplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." },
-      { key: "Elm", name: "Elm Wood", wiki: "Elm_Wood", tag: "Common", price: 100000, plankImg: "Image/THUMBelmplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.10|max.18)." },
-      { key: "Oak", name: "Oak Wood", wiki: "Oak_Wood", tag: "Common", price: 150000, plankImg: "Image/THUMBoakplank.webp", desc1x1: "Crossplanksection(X:1.8|Y:2|Z:.1).", descUncut: "Crossplanksection(X:3|Y:2.6|Z:min.3.2|max.5)." }
+      { key: "Phantom", name: "Phantom Wood", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced manually by 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Sinister", name: "Sinister Wood", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Spooky", name: "Spooky Wood", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Blue Spruce", name: "Blue Spruce Wood", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Maple", name: "Maple Wood", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
+      { key: "Frost", name: "Frost Wood", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" },
+      { key: "Cavecrawler", name: "Cavecrawler Wood", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Gold", name: "Gold Wood", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
+      { key: "Zombie", name: "Zombie Wood", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 6stud" },
+      { key: "Volcano", name: "Volcano Wood", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
+      { key: "Palm", name: "Palm Wood", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 6stud,a maximum of 14stud" },
+      { key: "Snowglow", name: "Snowglow Wood", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 8stud" },
+      { key: "Koa", name: "Koa Wood", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 14stud" },
+      { key: "Walnut", name: "Walnut Wood", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 12stud" },
+      { key: "Fir", name: "Fir Wood", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
+      { key: "Pine", name: "Pine Wood", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 10stud,a maximum of 15stud" },
+      { key: "Birch", name: "Birch Wood", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
+      { key: "Cherry", name: "Cherry Wood", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
+      { key: "Elm", name: "Elm Wood", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 8stud,a maximum of 15stud" },
+      { key: "Oak", name: "Oak Wood", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", img1x1: "./Image/1793623150519.jpg", imgUncut: "./Image/1793623114309.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" }
     ];
 
     const TAG_CLASSES = {
@@ -2581,6 +2560,9 @@
     let itemCrate = [];
     let autoCloseTimer = null;
     let unliPopupShownThisSession = false;
+    let woodZoomCloseTimer = null;
+    let woodZoomOpenRaf = null;
+    let activeZoomedWoodKey = '';
 
     try {
       if (sessionStorage.getItem(UNLI_POPUP_SESSION_KEY) === '1') {
@@ -2614,6 +2596,17 @@
     function openWoodZoomModal(key) {
       const product = products.find(p => p.key === key);
       if (!product) return;
+
+      if (woodZoomCloseTimer) {
+        clearTimeout(woodZoomCloseTimer);
+        woodZoomCloseTimer = null;
+      }
+      if (woodZoomOpenRaf) {
+        cancelAnimationFrame(woodZoomOpenRaf);
+        woodZoomOpenRaf = null;
+      }
+
+      activeZoomedWoodKey = key;
       const activeCut = selectedCut || '1x1Cut';
       const price = getPrice(product, activeCut);
       const badgeClass = TAG_CLASSES[product.tag] || 'cond-common';
@@ -2629,11 +2622,36 @@
 
       document.getElementById('wood-zoom-cut').textContent = selectedCut || '1x1Cut (Default)';
       document.getElementById('wood-zoom-price').textContent = formatPrice(price);
-      document.getElementById('wood-zoom-modal').classList.add('open');
+
+      const overlay = document.getElementById('wood-zoom-modal');
+      overlay.classList.remove('open');
+      overlay.classList.add('mounted');
+
+      woodZoomOpenRaf = requestAnimationFrame(() => {
+        woodZoomOpenRaf = requestAnimationFrame(() => {
+          overlay.classList.add('open');
+          woodZoomOpenRaf = null;
+        });
+      });
     }
 
     function closeWoodZoomModal() {
-      document.getElementById('wood-zoom-modal').classList.remove('open');
+      const overlay = document.getElementById('wood-zoom-modal');
+      if (!overlay || !overlay.classList.contains('mounted')) return;
+
+      if (woodZoomOpenRaf) {
+        cancelAnimationFrame(woodZoomOpenRaf);
+        woodZoomOpenRaf = null;
+      }
+
+      overlay.classList.remove('open');
+      activeZoomedWoodKey = '';
+
+      if (woodZoomCloseTimer) clearTimeout(woodZoomCloseTimer);
+      woodZoomCloseTimer = setTimeout(() => {
+        overlay.classList.remove('mounted');
+        woodZoomCloseTimer = null;
+      }, 420);
     }
 
     function syncCutButtons() {
@@ -3085,13 +3103,6 @@
       document.getElementById('tutorial-modal').classList.remove('open');
     }
 
-    function openTruckloadRef() {
-      document.getElementById('truck-ref-modal').classList.add('open');
-    }
-    function closeTruckloadRef() {
-      document.getElementById('truck-ref-modal').classList.remove('open');
-    }
-
     function isWoodNA(key, cut = '') {
       if (NA_WOODS.includes(key)) return true;
       if (cut && NA_WOOD_CUTS.includes(`${key}-${cut}`)) return true;
@@ -3202,10 +3213,17 @@
       }
       const product = products.find(p => p.key === key);
       if (!product) return;
-      const spec = (selectedCut === 'Uncut' ? product.descUncut : product.desc1x1).trim();
+      const isUncut = selectedCut === 'Uncut';
+      const spec = (isUncut ? product.descUncut : product.desc1x1).trim();
+      const refImgSrc = isUncut
+        ? (product.imgUncut || CUT_REF_IMAGES["Uncut"])
+        : (product.img1x1 || CUT_REF_IMAGES["1x1Cut"]);
 
       document.getElementById('cutinfo-popup-header').textContent = `${selectedCut} Information`;
       document.getElementById('cutinfo-popup-title').textContent = product.name;
+      const imgEl = document.getElementById('cutinfo-popup-img');
+      imgEl.src = refImgSrc;
+      imgEl.alt = `${product.name} ${selectedCut} reference`;
       document.getElementById('cutinfo-popup-spec').textContent = spec;
       document.getElementById('cutinfo-modal').classList.add('open');
     }
@@ -3449,7 +3467,7 @@
             </div>
 
             <div class="woodbox-body">
-              <div class="plank-stage ${isBig ? 'big-plank' : ''}" role="button" tabindex="0" title="Click for full view of ${p.name}" aria-label="Full view of ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
+              <div class="plank-stage ${isBig ? 'big-plank' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="Click to view ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
                 <img class="plank-img" src="${p.plankImg}" alt="${p.name} plank" onerror="this.style.display='none'">
                 <div class="plank-box-name">${p.name}</div>
               </div>
