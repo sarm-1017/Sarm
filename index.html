@@ -949,7 +949,7 @@
 
     .live-qty-row {
       display: grid;
-      grid-template-columns: 1.75fr 0.75fr 1.75fr;
+      grid-template-columns: 1.75fr minmax(0, 0.75fr) 1.75fr;
       gap: 0.34rem;
       align-items: stretch;
       height: 34px;
@@ -995,19 +995,28 @@
     }
 
     .live-qty-num {
+      width: 100%;
+      height: 100%;
       background: #050918;
       border: 1.5px solid var(--border-strong);
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       font-size: 0.88rem;
       font-weight: 900;
       color: var(--text);
+      cursor: text;
     }
     .live-qty-num.has-qty {
       color: var(--emerald);
       border-color: var(--emerald);
+    }
+    .live-qty-num:disabled {
+      opacity: 0.4;
+      border-color: var(--border);
+      cursor: not-allowed;
     }
 
     .cutinfo-btn {
@@ -1244,30 +1253,43 @@
 
     .item-editable-box {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 0.3rem;
-      align-items: center;
+      grid-template-columns: 1.75fr minmax(0, 0.75fr) 1.75fr;
+      gap: 0.34rem;
+      align-items: stretch;
+      height: 34px;
       width: 100%;
       flex: 0 0 auto;
     }
     .item-add-btn {
-      min-height: 34px;
-      padding: 0 0.56rem;
-      border-radius: 9px;
-      border: 1.5px solid #b8ffde;
-      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-      color: #03180e;
-      font-size: 0.76rem;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, #16234f 0%, #0e1736 100%);
+      color: #ffffff;
+      font-size: 1.18rem;
       font-weight: 900;
-      text-transform: uppercase;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
+      transition: all 0.14s ease;
     }
     .item-add-btn:hover:not(:disabled) {
-      filter: brightness(1.08);
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #03180e;
+      border-color: #ffffff;
+    }
+    .item-add-btn.flash-green {
+      background: var(--emerald) !important;
+      border-color: #ffffff !important;
+      color: #03180e !important;
     }
     .item-add-btn:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       background: #080d20;
       color: var(--muted);
       border-color: var(--border);
@@ -1275,12 +1297,12 @@
     }
     .item-qty-input {
       width: 100%;
-      height: 34px;
-      border-radius: 9px;
-      border: 1.5px solid var(--cyan);
+      height: 100%;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
       background: #050918;
-      color: #ffffff;
-      font-size: 1.04rem;
+      color: var(--text);
+      font-size: 0.88rem;
       font-weight: 900;
       text-align: center;
       cursor: text;
@@ -1303,24 +1325,30 @@
       cursor: not-allowed;
     }
     .item-clear-btn {
-      min-height: 34px;
-      padding: 0 0.52rem;
-      border-radius: 9px;
-      border: 1.5px solid var(--pink);
-      background: rgba(255, 42, 133, 0.16);
-      color: #ff85b8;
-      font-size: 0.74rem;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, #16234f 0%, #0e1736 100%);
+      color: #ffffff;
+      font-size: 1.18rem;
       font-weight: 900;
-      text-transform: uppercase;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
+      transition: all 0.14s ease;
     }
     .item-clear-btn:hover:not(:disabled) {
-      background: var(--pink);
+      background: linear-gradient(135deg, #ff4d9a 0%, #9f1239 100%);
       color: #ffffff;
+      border-color: #ffa6cd;
     }
     .item-clear-btn:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       background: #080d20;
       color: var(--muted);
       border-color: var(--border);
@@ -1610,21 +1638,20 @@
         min-height: 0.48rem;
       }
       .item-editable-box {
-        gap: 0.18rem;
+        height: 36px;
+        gap: 0.26rem;
       }
       .item-add-btn {
-        min-height: 30px;
-        padding: 0 0.36rem;
-        font-size: 0.64rem;
+        font-size: 1.22rem;
+        border-radius: 8px;
       }
       .item-qty-input {
-        height: 30px;
-        font-size: 0.88rem;
+        font-size: 0.82rem;
+        border-radius: 8px;
       }
       .item-clear-btn {
-        min-height: 30px;
-        padding: 0 0.34rem;
-        font-size: 0.64rem;
+        font-size: 1.22rem;
+        border-radius: 8px;
       }
     }
 
@@ -2589,6 +2616,50 @@
       margin-bottom: 0.85rem;
       color: var(--emerald);
     }
+
+    /* Super Small Receipt Item Thumbnails */
+    .receipt-visual-box {
+      background: #050814;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .receipt-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .receipt-mini-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: #0c142e;
+      flex-shrink: 0;
+      display: block;
+    }
+    .receipt-mini-thumb.item-thumb {
+      object-fit: contain;
+      padding: 1px;
+    }
+    .receipt-visual-meta {
+      color: var(--emerald);
+      margin-left: auto;
+      white-space: nowrap;
+      font-size: 0.74rem;
+    }
+
     .modal-actions {
       display: flex;
       flex-direction: column;
@@ -2654,8 +2725,8 @@
     // TRUCK STOCK CONFIG: leave blank ("") for unlimited stock, or put a number (e.g. "3", "0")
     const TRUCK_STOCK = {
       "Random": "",
-      "Black":  "50",
-      "Pink":   "50"
+      "Black":  "",
+      "Pink":   "3"
     };
 
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
@@ -2895,7 +2966,7 @@
           <span class="tutorial-step-badge">3</span>
           <div class="tutorial-item-content">
             <h4>Add to Your Cart</h4>
-            <p>Tap <strong>+</strong> / <strong>−</strong> on wood cards, or pick <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, enter a number, and tap <strong>Add</strong> on items. Limits: <strong>10</strong> wood, <strong>100</strong> items.</p>
+            <p>Edit the number or tap <strong>+</strong> / <strong>−</strong> on wood cards, or pick <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, edit the number or tap <strong>+</strong> / <strong>−</strong> on items. Limits: <strong>10</strong> wood, <strong>100</strong> items.</p>
           </div>
         </li>
         <li class="tutorial-item">
@@ -2964,6 +3035,7 @@
       <h3>Copied!</h3>
       <p>Paste this on <strong>My Post</strong> to order:</p>
       <div class="autoclose-note" id="autoclose-countdown"></div>
+      <div class="receipt-visual-box" id="receipt-visual-box"></div>
       <textarea id="receipt-text" class="receipt-preview" readonly onclick="this.select()"></textarea>
       <div class="modal-actions">
         <button id="copy-btn" class="btn-copy-primary" onclick="copyReceiptAgain()">Copy Again</button>
@@ -3068,6 +3140,7 @@
     let selectedItemOptions = {};
     let itemDraftQty = {};
     let itemEntryErrors = {};
+    let woodDraftQty = {};
     let woodCrate = [];
     let itemCrate = [];
     let autoCloseTimer = null;
@@ -3684,9 +3757,18 @@
       if (option && item.name && item.name.trim()) {
         const cleanName = item.name.trim();
         const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
-        itemCrate = itemCrate.filter(c => c.cartKey !== cartKey);
+        const existing = itemCrate.find(c => c.cartKey === cartKey);
+        const nextQty = existing ? Math.max(0, existing.qty - 1) : 0;
+        if (nextQty <= 0) {
+          itemCrate = itemCrate.filter(c => c.cartKey !== cartKey);
+          itemDraftQty[itemIndex] = '';
+        } else {
+          existing.qty = nextQty;
+          itemDraftQty[itemIndex] = String(nextQty);
+        }
+      } else {
+        itemDraftQty[itemIndex] = '';
       }
-      itemDraftQty[itemIndex] = '';
       delete itemEntryErrors[itemIndex];
       if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
@@ -3783,7 +3865,7 @@
       inputEl.classList.toggle('error-input', Boolean(overStock || overCrate));
 
       if (addBtn) {
-        const canAdd = !blocked && !crateFull && !overStock && !overCrate && (draftNum > 0 || remStock > 0);
+        const canAdd = !blocked && !crateFull && !overStock && !overCrate && remStock > 0;
         addBtn.disabled = !canAdd;
       }
     }
@@ -3800,15 +3882,23 @@
 
       if (isItemOptionBlocked(item, option)) return;
 
-      const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
-      const rawVal = inputEl ? inputEl.value : (itemDraftQty[itemIndex] ?? '');
-      const cleaned = String(rawVal).replace(/[^\d]/g, '');
-      const targetQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
-
       const cleanName = item.name.trim();
+      const cleanImage = item.image.trim();
       const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
       const existing = itemCrate.find(c => c.cartKey === cartKey);
       const currentItemQty = existing ? existing.qty : 0;
+
+      const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
+      const rawVal = inputEl ? inputEl.value : (itemDraftQty[itemIndex] ?? '');
+      const cleaned = String(rawVal).replace(/[^\d]/g, '');
+      const typedQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
+
+      let targetQty = typedQty;
+      if (typedQty === currentItemQty || (cleaned === '' && currentItemQty > 0)) {
+        targetQty = currentItemQty + 1;
+      } else if (typedQty <= 0 && currentItemQty === 0) {
+        targetQty = 1;
+      }
 
       const otherItemCrateQty = getStoreTotalQty('item') - currentItemQty;
       const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
@@ -3836,12 +3926,14 @@
       } else if (existing) {
         existing.qty = targetQty;
         existing.price = price;
+        existing.image = cleanImage;
       } else {
         itemCrate.push({
           cartKey,
           itemIndex,
           key: cleanName.toLowerCase(),
           name: cleanName,
+          image: cleanImage,
           cut: option,
           price,
           maxStock: Infinity,
@@ -3855,7 +3947,122 @@
       itemDraftQty[itemIndex] = targetQty > 0 ? String(targetQty) : '';
       updateCartUI();
       renderProducts();
-      if (targetQty > currentItemQty) shakeCartHeartbeat();
+      if (targetQty > currentItemQty) {
+        shakeCartHeartbeat();
+        flashGreen(document.getElementById(`item-add-btn-${itemIndex}`));
+      }
+    }
+
+    function getWoodDraftKey(key, cut) {
+      return `${key}-${cut || 'default'}`;
+    }
+
+    function focusWoodQtyInput(key, inputEl) {
+      if (!inputEl) return;
+      if (!selectedCut) {
+        inputEl.blur();
+        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
+        openCutPopup();
+        return;
+      }
+      const draftKey = getWoodDraftKey(key, selectedCut);
+      const trimmed = String(inputEl.value || '').trim();
+      if (trimmed === '0') {
+        inputEl.value = '';
+        woodDraftQty[draftKey] = '';
+      } else {
+        requestAnimationFrame(() => {
+          try { inputEl.select(); } catch (_) {}
+        });
+      }
+    }
+
+    function handleWoodQtyInput(key, rawValue) {
+      const cut = selectedCut || '1x1Cut';
+      const draftKey = getWoodDraftKey(key, cut);
+      const sanitized = String(rawValue).replace(/[^\d]/g, '');
+      woodDraftQty[draftKey] = sanitized;
+    }
+
+    function commitWoodEditableQty(key) {
+      if (!selectedCut) {
+        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
+        openCutPopup();
+        return;
+      }
+      if (isWoodNA(key, selectedCut)) {
+        showNoticeMessage("N/A - Unavailable", true);
+        return;
+      }
+
+      const product = products.find(p => p.key === key);
+      if (!product) return;
+
+      const cut = selectedCut;
+      const draftKey = getWoodDraftKey(key, cut);
+      const cartKey = `${key}-${cut}`;
+      const existing = woodCrate.find(i => i.cartKey === cartKey);
+      const currentQty = existing ? existing.qty : 0;
+
+      const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
+      const rawVal = inputEl ? inputEl.value : (woodDraftQty[draftKey] ?? '');
+      const cleaned = String(rawVal).replace(/[^\d]/g, '');
+      const typedQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
+
+      let targetQty = typedQty;
+      if (typedQty === currentQty || (cleaned === '' && currentQty > 0)) {
+        targetQty = currentQty + 1;
+      } else if (typedQty <= 0 && currentQty === 0) {
+        targetQty = 1;
+      }
+
+      const maxStock = getStock(key, cut);
+      if (targetQty > maxStock) {
+        targetQty = maxStock;
+      }
+
+      const otherWoodQty = getStoreTotalQty('wood') - currentQty;
+      const maxAllowedByCrate = Math.max(0, MAX_WOOD_PER_PERSON - otherWoodQty);
+      if (targetQty > maxAllowedByCrate) {
+        targetQty = maxAllowedByCrate;
+      }
+
+      hideNoticeMessage();
+
+      if (targetQty <= 0) {
+        woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
+      } else if (existing) {
+        existing.qty = targetQty;
+        existing.price = getPrice(product, cut);
+        existing.maxStock = maxStock;
+        existing.image = product.plankImg;
+      } else {
+        woodCrate.push({
+          cartKey,
+          key,
+          name: product.name,
+          image: product.plankImg,
+          cut,
+          price: getPrice(product, cut),
+          maxStock,
+          qty: targetQty,
+          vehicle: '',
+          vehicleMissing: false
+        });
+      }
+
+      woodDraftQty[draftKey] = targetQty > 0 ? String(targetQty) : '';
+      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
+      updateCartUI();
+      renderProducts();
+
+      if (targetQty > currentQty) {
+        shakeCartHeartbeat();
+        const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
+        flashGreen(refreshedPlus);
+        maybeShowUnliStockPopup(key, cut);
+      }
     }
 
     function toggleStoreMode() {
@@ -4158,7 +4365,7 @@
         const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
         const overStock = hasOption && hasItemOptionLimitedStock(item, chosenOption) && draftNum > remStock;
         const overCrate = draftNum > maxByCrate;
-        const canAdd = hasOption && !isChosenBlocked && !crateFull && !overStock && !overCrate && (draftNum > 0 || remStock > 0);
+        const canAdd = hasOption && !isChosenBlocked && !crateFull && !overStock && !overCrate && remStock > 0;
         const canClear = (draftNum > 0 || inCartQty > 0);
 
         const errObj = itemEntryErrors[idx];
@@ -4215,7 +4422,8 @@
                   class="item-add-btn"
                   ${canAdd ? '' : 'disabled'}
                   onclick="commitItemEditableQty(${idx})"
-                >Add</button>
+                  title="Add to item cart"
+                >+</button>
                 <input
                   type="text"
                   inputmode="numeric"
@@ -4236,7 +4444,8 @@
                   class="item-clear-btn"
                   ${canClear ? '' : 'disabled'}
                   onclick="clearItemEntry(${idx})"
-                >Clear</button>
+                  title="Remove from item cart"
+                >−</button>
               </div>
             </div>
           </div>
@@ -4274,12 +4483,16 @@
         const cartKey = `${p.key}-${activeCut}`;
         const cartItem = selectedCut ? woodCrate.find(i => i.cartKey === cartKey) : null;
         const inBoxQty = cartItem ? cartItem.qty : 0;
+        const draftKey = getWoodDraftKey(p.key, activeCut);
+        const woodInputVal = woodDraftQty[draftKey] !== undefined ? woodDraftQty[draftKey] : String(inBoxQty);
         const boxTotal = price * inBoxQty;
         const left = limited ? Math.max(0, maxStock - inBoxQty) : Infinity;
         const canPlus = !woodNA && (!limited || left > 0) && !crateFull;
         const canMinus = Boolean(selectedCut) && inBoxQty > 0;
+        const canEditNum = !woodNA && anyStock;
         const isBig = activeCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
+        const safeKeyId = p.key.replace(/[^a-zA-Z0-9_-]/g, '_');
 
         const cut1x1Stock = formatCutStockText(p.key, '1x1Cut');
         const cutUncutStock = formatCutStockText(p.key, 'Uncut');
@@ -4322,7 +4535,19 @@
               <div class="woodbox-controls">
                 <div class="live-qty-row">
                   <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to wood cart">+</button>
-                  <div class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}">${inBoxQty}</div>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="wood-qty-input-${safeKeyId}"
+                    class="live-qty-num ${inBoxQty > 0 ? 'has-qty' : ''}"
+                    value="${woodInputVal}"
+                    ${canEditNum ? '' : 'disabled'}
+                    onfocus="focusWoodQtyInput('${p.key}', this)"
+                    onclick="focusWoodQtyInput('${p.key}', this)"
+                    oninput="handleWoodQtyInput('${p.key}', this.value)"
+                    onchange="commitWoodEditableQty('${p.key}')"
+                    aria-label="${p.name} quantity"
+                  >
                   <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('wood', '${cartKey}', -1)" title="Remove from wood cart">−</button>
                 </div>
 
@@ -4363,6 +4588,7 @@
           cartKey,
           key,
           name: product.name,
+          image: product.plankImg,
           cut,
           price: getPrice(product, cut),
           maxStock,
@@ -4371,6 +4597,8 @@
           vehicleMissing: false
         });
       }
+      const nextQty = existing ? existing.qty : 1;
+      woodDraftQty[getWoodDraftKey(key, cut)] = String(nextQty);
       if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
@@ -4408,6 +4636,8 @@
       if (storeType === 'item' && item.itemIndex !== undefined) {
         itemDraftQty[item.itemIndex] = nextQty > 0 ? String(nextQty) : '';
         delete itemEntryErrors[item.itemIndex];
+      } else if (storeType === 'wood') {
+        woodDraftQty[getWoodDraftKey(item.key, item.cut)] = nextQty > 0 ? String(nextQty) : '0';
       }
       if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
@@ -4424,7 +4654,11 @@
           delete itemEntryErrors[removed.itemIndex];
         }
       } else {
+        const removed = woodCrate.find(i => i.cartKey === cartKey);
         woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
+        if (removed) {
+          woodDraftQty[getWoodDraftKey(removed.key, removed.cut)] = '0';
+        }
       }
       if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
@@ -4440,6 +4674,7 @@
       } else {
         if (woodCrate.length === 0) return;
         woodCrate = [];
+        woodDraftQty = {};
       }
       if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
@@ -4452,6 +4687,7 @@
       itemCrate = [];
       itemDraftQty = {};
       itemEntryErrors = {};
+      woodDraftQty = {};
       allTruckApplied = false;
       hideNoticeMessage();
       updateCartUI();
@@ -4566,6 +4802,36 @@
       }
     }
 
+    function getEntryImageUrl(entry) {
+      if (entry.image && String(entry.image).trim()) return String(entry.image).trim();
+      if (entry.store === 'item') {
+        const match = ITEMS.find(it => it.name && it.name.trim().toLowerCase() === String(entry.name || '').toLowerCase());
+        return match && match.image ? match.image.trim() : '';
+      }
+      const prod = products.find(p => p.key === entry.key);
+      return prod && prod.plankImg ? prod.plankImg.trim() : '';
+    }
+
+    function renderReceiptVisuals(items) {
+      const box = document.getElementById('receipt-visual-box');
+      if (!box) return;
+      box.innerHTML = items.map(i => {
+        const imgSrc = getEntryImageUrl(i);
+        const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
+        const itemTotal = i.price * i.qty;
+        const thumbHtml = imgSrc
+          ? `<img class="receipt-mini-thumb ${i.store === 'item' ? 'item-thumb' : ''}" src="${imgSrc}" alt="${i.name}" onerror="this.style.display='none'">`
+          : '';
+        return `
+          <div class="receipt-visual-row">
+            ${thumbHtml}
+            <span>${qtyPrefix}${i.name} [${i.cut}]</span>
+            <span class="receipt-visual-meta">${formatPrice(itemTotal)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     async function generateOrder() {
       if (hasSavedOrderInSession()) {
         renderBlankLockedScreen();
@@ -4638,8 +4904,9 @@
         lines.push(`__${truckLabel}.__= ${formatReceiptAmount(groupTotalWithTruck)}.`);
       });
 
-      const receipt = `ORDER!\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@sarm1017||`;
+      const receipt = `ORDER!\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@franzsarm1017||`;
 
+      renderReceiptVisuals(allItems);
       document.getElementById('receipt-text').value = receipt;
       document.getElementById('copy-btn').innerText = "Copy Again";
 
