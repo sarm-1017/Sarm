@@ -544,7 +544,7 @@
       cursor: not-allowed;
     }
 
-    /* Full View Wood Image Modal (Main + 2 Extra Images per Wood) */
+    /* Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) */
     .wood-zoom-overlay {
       position: fixed;
       inset: 0;
@@ -2331,7 +2331,7 @@
     const TRUCK_STOCK = {
       "Random": "",
       "Black":  "",
-      "Pink":   "30"
+      "Pink":   ""
     };
 
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
@@ -2408,7 +2408,7 @@
     </div>
   </header>
 
-  <!-- Full View Wood Image Modal (Main + 2 Extra Images per Wood) -->
+  <!-- Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) -->
   <div class="wood-zoom-overlay" id="wood-zoom-modal" onclick="if(event.target === this) closeWoodZoomModal()">
     <div class="wood-zoom-card" onclick="event.stopPropagation()">
       <div class="wood-zoom-top">
@@ -2422,9 +2422,9 @@
         <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="">
       </div>
       <div class="wood-zoom-thumbs">
-        <button type="button" class="wood-zoom-thumb-btn active" id="zoom-slot-btn-0" onclick="selectZoomImageSlot(0)">MAIN IMAGE</button>
-        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-1" onclick="selectZoomImageSlot(1)">EXTRA IMAGE 1</button>
-        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-2" onclick="selectZoomImageSlot(2)">EXTRA IMAGE 2</button>
+        <button type="button" class="wood-zoom-thumb-btn active" id="zoom-slot-btn-0" onclick="selectZoomImageSlot(0)">WOOD NAME</button>
+        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-1" onclick="selectZoomImageSlot(1)">1X1CUT</button>
+        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-2" onclick="selectZoomImageSlot(2)">UNCUT</button>
       </div>
       <div class="wood-zoom-meta">
         <span class="wood-zoom-cut" id="wood-zoom-cut">1X1CUT</span>
@@ -2663,28 +2663,28 @@
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    // Each wood has plankImg (main image) + extraImg1 + extraImg2
+    // Each wood has plankImg (wood name image) + 1x1Cut & Uncut images in CUT_IMAGES
     const products = [
-      { key: "Phantom", name: "Phantom", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED MANUALLY BY 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
-      { key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
-      { key: "Spooky", name: "Spooky", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
-      { key: "Blue Spruce", name: "Blue Spruce", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
-      { key: "Maple", name: "Maple", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
-      { key: "Frost", name: "Frost", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" },
-      { key: "Cavecrawler", name: "Cavecrawler", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
-      { key: "Gold", name: "Gold", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", extraImg1: "Image/gold1x1cut.jpg", extraImg2: "Image/golduncut.jpg", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
-      { key: "Zombie", name: "Zombie", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 6 STUD" },
-      { key: "Volcano", name: "Volcano", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
-      { key: "Palm", name: "Palm", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 6 STUD, MAX 14 STUD" },
-      { key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 8 STUD" },
-      { key: "Koa", name: "Koa", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 14 STUD" },
-      { key: "Walnut", name: "Walnut", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 12 STUD" },
-      { key: "Fir", name: "Fir", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
-      { key: "Pine", name: "Pine", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 10 STUD, MAX 15 STUD" },
-      { key: "Birch", name: "Birch", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
-      { key: "Cherry", name: "Cherry", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
-      { key: "Elm", name: "Elm", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 8 STUD, MAX 15 STUD" },
-      { key: "Oak", name: "Oak", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" }
+      { key: "Phantom", name: "Phantom", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", desc1x1: "SLICED MANUALLY BY 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Spooky", name: "Spooky", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Blue Spruce", name: "Blue Spruce", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Maple", name: "Maple", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
+      { key: "Frost", name: "Frost", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" },
+      { key: "Cavecrawler", name: "Cavecrawler", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Gold", name: "Gold", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
+      { key: "Zombie", name: "Zombie", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 6 STUD" },
+      { key: "Volcano", name: "Volcano", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Palm", name: "Palm", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 6 STUD, MAX 14 STUD" },
+      { key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 8 STUD" },
+      { key: "Koa", name: "Koa", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 14 STUD" },
+      { key: "Walnut", name: "Walnut", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 12 STUD" },
+      { key: "Fir", name: "Fir", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Pine", name: "Pine", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 10 STUD, MAX 15 STUD" },
+      { key: "Birch", name: "Birch", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
+      { key: "Cherry", name: "Cherry", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
+      { key: "Elm", name: "Elm", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 8 STUD, MAX 15 STUD" },
+      { key: "Oak", name: "Oak", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" }
     ];
 
     const TAG_CLASSES = {
@@ -2717,12 +2717,13 @@
 
     function getWoodCutImage(product, cut = "") {
       if (!product) return "";
+      const plank = (product.plankImg || "").trim();
       const pair = CUT_IMAGES[product.key];
       if (Array.isArray(pair)) {
         if (cut === "1x1Cut" && pair[0] && String(pair[0]).trim()) return String(pair[0]).trim();
         if (cut === "Uncut" && pair[1] && String(pair[1]).trim()) return String(pair[1]).trim();
       }
-      return (product.plankImg || "").trim();
+      return plank;
     }
 
     function makeEmptyTruckSplit() {
@@ -3043,20 +3044,18 @@
       }
     }
 
-    function getWoodImageList(product, cut = "") {
-      const activeCutImg = getWoodCutImage(product, cut);
-      return [
-        activeCutImg,
-        (product.extraImg1 || "").trim(),
-        (product.extraImg2 || "").trim()
-      ];
+    // Slot 0 = Wood Name (plankImg), Slot 1 = 1x1Cut image, Slot 2 = Uncut image
+    function getWoodImageList(product) {
+      const plank = (product && product.plankImg ? product.plankImg : "").trim();
+      const cut1x1 = getWoodCutImage(product, "1x1Cut") || plank;
+      const uncut = getWoodCutImage(product, "Uncut") || plank;
+      return [plank, cut1x1, uncut];
     }
 
     function selectZoomImageSlot(slotIdx) {
       const product = products.find(p => p.key === activeZoomedWoodKey);
       if (!product) return;
-      const boxCut = getWoodSelectedCut(product.key) || '1x1Cut';
-      const imgs = getWoodImageList(product, boxCut);
+      const imgs = getWoodImageList(product);
       const chosen = imgs[slotIdx] || imgs[0] || '';
       activeZoomSlotIndex = slotIdx;
 
@@ -3093,6 +3092,9 @@
       const tagEl = document.getElementById('wood-zoom-tag');
       tagEl.textContent = product.tag.toUpperCase();
       tagEl.className = `condition-badge ${badgeClass}`;
+
+      const slot0Btn = document.getElementById('zoom-slot-btn-0');
+      if (slot0Btn) slot0Btn.textContent = product.name.toUpperCase();
 
       document.getElementById('wood-zoom-cut').textContent = boxCut.toUpperCase();
       document.getElementById('wood-zoom-price').textContent = formatPrice(price);
@@ -3495,7 +3497,7 @@
       if (existing) {
         existing.qty = targetQty;
         existing.price = getPrice(product, cut);
-        existing.image = getWoodCutImage(product, cut);
+        existing.image = (product.plankImg || '').trim();
         existing.maxStock = maxStock;
         syncWoodBoxTruckSplit(existing);
       } else {
@@ -3503,7 +3505,7 @@
           cartKey,
           key,
           name: product.name,
-          image: getWoodCutImage(product, cut),
+          image: (product.plankImg || '').trim(),
           cut,
           price: getPrice(product, cut),
           maxStock,
@@ -3935,7 +3937,7 @@
         const boxCut = getWoodSelectedCut(p.key);
         const woodNA = isWoodNA(p.key, boxCut);
         const activeCutForPrice = boxCut || '1x1Cut';
-        const activeCutImg = getWoodCutImage(p, boxCut);
+        const plankSrc = (p.plankImg || '').trim();
         const price = getPrice(p, activeCutForPrice);
         const limited = boxCut ? hasLimitedStock(p.key, boxCut) : false;
         const maxStock = boxCut ? getStock(p.key, boxCut) : 0;
@@ -3972,7 +3974,7 @@
 
             <div class="woodbox-body">
               <div class="plank-stage ${isBig ? 'big-plank' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
-                <img class="plank-img" src="${activeCutImg}" alt="${p.name} ${boxCut || 'plank'}" onerror="this.style.display='none'">
+                <img class="plank-img" src="${plankSrc}" alt="${p.name} plank" onerror="this.style.display='none'">
                 <div class="plank-box-name">${p.name.toUpperCase()}</div>
               </div>
 
