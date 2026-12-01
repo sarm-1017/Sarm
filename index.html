@@ -3137,7 +3137,7 @@
           <span class="tutorial-step-badge">4</span>
           <div class="tutorial-item-content">
             <h4>Tap a Truck Image &amp; Copy Manually</h4>
-            <p>Tap <strong>Copy Order</strong> in <strong>CART</strong>, pick a truck image, then tap <strong>Copy Order</strong> or <strong>Copy Again</strong> on your receipt to copy manually.</p>
+            <p>Pick a truck for your cart items, edit your cart freely, then tap <strong>Copy Order</strong> inside <strong>CART</strong> to get your receipt.</p>
           </div>
         </li>
       </ul>
@@ -3435,7 +3435,7 @@
 
       if (alertBanner) {
         alertBanner.textContent = openedFromCheckout
-          ? "Tap a truck below to pick your truck and view your receipt."
+          ? "Tap a truck below to assign it, then return to your Cart."
           : "Tap any of the 3 truck images below to assign a truck to this item.";
       }
 
@@ -3520,7 +3520,7 @@
           confirmBtn.textContent = `${activeSlide.label} Out of Stock`;
         } else {
           confirmBtn.textContent = openedFromCheckout
-            ? `Confirm ${activeSlide.label} & Continue`
+            ? `Confirm ${activeSlide.label} & Return to Cart`
             : `Confirm ${activeSlide.label}`;
         }
       }
@@ -3558,6 +3558,14 @@
       document.getElementById('vehicle-modal').classList.remove('open');
     }
 
+    function returnToUnlockedCartView() {
+      closeVehicleModal();
+      const cartOverlay = document.getElementById('cart-overlay');
+      if (cartOverlay && !cartOverlay.classList.contains('open')) {
+        cartOverlay.classList.add('open');
+      }
+    }
+
     function applyTruckToAllItems() {
       const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
       if (!slide) return;
@@ -3581,25 +3589,13 @@
       hideNoticeMessage();
       updateCartUI();
       shakeCartHeartbeat();
-
-      const wasCheckout = openedFromCheckout;
-      closeVehicleModal();
-
-      if (wasCheckout) {
-        generateOrder();
-        return;
-      }
-
-      const cartOverlay = document.getElementById('cart-overlay');
-      if (cartOverlay && !cartOverlay.classList.contains('open')) {
-        cartOverlay.classList.add('open');
-      }
+      returnToUnlockedCartView();
     }
 
     function confirmVehicleSelection() {
       const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
       if (!slide) {
-        closeVehicleModal();
+        returnToUnlockedCartView();
         return;
       }
 
@@ -3630,11 +3626,7 @@
         return;
       }
 
-      closeVehicleModal();
-
-      if (wasCheckout) {
-        generateOrder();
-      }
+      returnToUnlockedCartView();
     }
 
     function openWoodZoomModal(key) {
@@ -5044,12 +5036,13 @@
 
       const receipt = `ORDER!\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@franzsarm1017||`;
 
+      saveOrderToSession(receipt);
       renderReceiptVisuals(allItems);
       const textarea = document.getElementById('receipt-text');
       textarea.value = receipt;
       const copyBtn = document.getElementById('copy-btn');
       copyBtn.innerText = "Copy Order";
-      document.getElementById('autoclose-countdown').innerText = "Manual copy enabled · tap Copy Order below";
+      document.getElementById('autoclose-countdown').innerText = "Order locked for this session · tap Copy Order below";
 
       const cartOverlay = document.getElementById('cart-overlay');
       if (cartOverlay && cartOverlay.classList.contains('open')) {
