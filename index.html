@@ -2399,6 +2399,7 @@
     }
 
     .cart-item {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -2407,8 +2408,8 @@
       background: #0b132e;
       border: 1px solid var(--border-strong);
       border-radius: 11px;
-      padding: 0.65rem 0.75rem 0.65rem 0.85rem;
-      min-height: 216px;
+      padding: 2.35rem 0.75rem 0.65rem 0.85rem;
+      min-height: 240px;
       flex-wrap: wrap;
     }
     .cart-item:last-child {
@@ -2419,7 +2420,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.9rem;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       min-width: 0;
     }
     .cart-item-text {
@@ -2429,8 +2430,8 @@
       min-width: 0;
     }
     .cart-mini-thumb {
-      width: 200px;
-      height: 200px;
+      width: 224px;
+      height: 224px;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       object-fit: cover;
@@ -2489,10 +2490,14 @@
       font-weight: 900;
     }
     .remove-item-btn {
+      position: absolute;
+      top: 0.45rem;
+      left: 0.45rem;
       background: rgba(255, 42, 133, 0.16) !important;
       color: #ff85b8 !important;
       border-color: var(--pink) !important;
-      margin-left: 0.2rem !important;
+      margin-left: 0 !important;
+      z-index: 2;
     }
     .remove-item-btn:hover {
       background: var(--pink) !important;
@@ -4760,6 +4765,7 @@
 
         return `
           <div class="cart-item">
+            <button class="remove-item-btn" onclick="removeItem('${storeType}', '${item.cartKey}')" title="Remove item">&times;</button>
             <div class="cart-item-info">
               <div class="cart-item-text">
                 <h4>${item.name} [${item.cut}]</h4>
@@ -4773,7 +4779,6 @@
                 <button onclick="changeQty('${storeType}', '${item.cartKey}', -1)">-</button>
                 <span>${item.qty}</span>
                 <button onclick="changeQty('${storeType}', '${item.cartKey}', 1)">+</button>
-                <button class="remove-item-btn" onclick="removeItem('${storeType}', '${item.cartKey}')" title="Remove item">&times;</button>
               </div>
             </div>
           </div>
@@ -4983,6 +4988,5 @@
   </script>
 </body>
 </html>
-
 
 
