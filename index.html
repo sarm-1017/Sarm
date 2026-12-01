@@ -2402,49 +2402,31 @@
       position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: stretch;
       gap: 0.75rem;
       margin-bottom: 0.55rem;
       background: #0b132e;
       border: 1px solid var(--border-strong);
       border-radius: 11px;
-      padding: 2.35rem 0.75rem 0.65rem 0.85rem;
-      min-height: 240px;
-      flex-wrap: wrap;
+      padding: 2.85rem 0.85rem 0.75rem 0.85rem;
+      min-height: 185px;
     }
     .cart-item:last-child {
       margin-bottom: 0;
     }
     .cart-item-info {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
-      flex: 1 1 280px;
+      gap: 0.65rem;
+      flex: 1 1 auto;
       min-width: 0;
     }
     .cart-item-text {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       min-width: 0;
-    }
-    .cart-mini-thumb {
-      width: 224px;
-      height: 224px;
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1.5px solid rgba(0, 240, 255, 0.5);
-      background: #050918;
-      flex-shrink: 0;
-      margin-left: auto;
-      align-self: center;
-      display: block;
-    }
-    .cart-mini-thumb.item-thumb {
-      object-fit: contain;
-      padding: 4px;
     }
     .cart-item h4 {
       font-size: 0.96rem;
@@ -2457,11 +2439,53 @@
       font-weight: 800;
       color: var(--emerald);
     }
+    .cart-item-middle-truck {
+      display: flex;
+      align-items: center;
+      margin: auto 0;
+    }
     .cart-item-actions {
       display: flex;
       align-items: center;
       gap: 0.42rem;
       flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .cart-item-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      margin-left: auto;
+      max-width: 176px;
+    }
+    .cart-mini-thumb {
+      width: 164px;
+      height: 164px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(0, 240, 255, 0.5);
+      background: #050918;
+      flex-shrink: 0;
+      display: block;
+    }
+    .cart-mini-thumb.item-thumb {
+      object-fit: contain;
+      padding: 4px;
+    }
+    .cart-media-name {
+      width: 100%;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .qty-controls {
       display: flex;
@@ -2502,6 +2526,38 @@
     .remove-item-btn:hover {
       background: var(--pink) !important;
       color: #ffffff !important;
+    }
+
+    @media (max-width: 1024px) {
+      .cart-item-media {
+        max-width: 148px;
+      }
+      .cart-mini-thumb {
+        width: 136px;
+        height: 136px;
+      }
+      .cart-media-name {
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cart-item {
+        gap: 0.5rem;
+        padding: 2.75rem 0.65rem 0.65rem 0.65rem;
+        min-height: 155px;
+      }
+      .cart-item-media {
+        max-width: 112px;
+      }
+      .cart-mini-thumb {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+      }
+      .cart-media-name {
+        font-size: 0.7rem;
+      }
     }
 
     .cart-footer {
@@ -4759,9 +4815,14 @@
           truckBtnText = '🚚 Select Truck!';
         }
 
-        const thumbHtml = thumbSrc
-          ? `<img class="cart-mini-thumb ${storeType === 'item' ? 'item-thumb' : ''}" src="${thumbSrc}" alt="${item.name}" onerror="this.style.display='none'">`
-          : '';
+        const mediaHtml = thumbSrc
+          ? `<div class="cart-item-media">
+               <img class="cart-mini-thumb ${storeType === 'item' ? 'item-thumb' : ''}" src="${thumbSrc}" alt="${item.name}" onerror="this.style.display='none'">
+               <span class="cart-media-name">${item.name}</span>
+             </div>`
+          : `<div class="cart-item-media">
+               <span class="cart-media-name">${item.name}</span>
+             </div>`;
 
         return `
           <div class="cart-item">
@@ -4771,16 +4832,18 @@
                 <h4>${item.name} [${item.cut}]</h4>
                 <span class="cart-item-price">${formatPrice(item.price)} ea · Line: ${formatPrice(rowTotal)}</span>
               </div>
-              ${thumbHtml}
-            </div>
-            <div class="cart-item-actions">
-              <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForEntry('${storeType}', '${item.cartKey}', false)">${truckBtnText}</button>
-              <div class="qty-controls">
-                <button onclick="changeQty('${storeType}', '${item.cartKey}', -1)">-</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty('${storeType}', '${item.cartKey}', 1)">+</button>
+              <div class="cart-item-middle-truck">
+                <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForEntry('${storeType}', '${item.cartKey}', false)">${truckBtnText}</button>
+              </div>
+              <div class="cart-item-actions">
+                <div class="qty-controls">
+                  <button onclick="changeQty('${storeType}', '${item.cartKey}', -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button onclick="changeQty('${storeType}', '${item.cartKey}', 1)">+</button>
+                </div>
               </div>
             </div>
+            ${mediaHtml}
           </div>
         `;
       }).join('');
@@ -4988,5 +5051,4 @@
   </script>
 </body>
 </html>
-
 
