@@ -2034,20 +2034,20 @@
     .vehicle-target-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.42rem;
+      justify-content: space-between;
+      gap: 0.75rem;
       background: rgba(0, 240, 255, 0.13);
       border: 1.5px solid rgba(0, 240, 255, 0.55);
       border-radius: 11px;
-      padding: 0.42rem 0.65rem;
+      padding: 0.45rem 0.72rem;
       min-width: 0;
     }
     .vehicle-target-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
       object-fit: cover;
-      border: 1px solid rgba(0, 240, 255, 0.65);
+      border: 1.5px solid rgba(0, 240, 255, 0.7);
       background: #050918;
       flex-shrink: 0;
       display: none;
@@ -2057,13 +2057,13 @@
     }
     .vehicle-target-thumb.item-thumb {
       object-fit: contain;
-      padding: 1px;
+      padding: 2px;
     }
     .vehicle-target-label {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 900;
       color: var(--cyan);
-      text-align: center;
+      text-align: left;
       line-height: 1.2;
       white-space: normal;
       overflow-wrap: anywhere;
@@ -2315,16 +2315,16 @@
         padding: 0.22rem 0.4rem;
       }
       .vehicle-target-row {
-        padding: 0.36rem 0.5rem;
-        gap: 0.32rem;
+        padding: 0.38rem 0.56rem;
+        gap: 0.6rem;
       }
       .vehicle-target-thumb {
-        width: 18px;
-        height: 18px;
-        border-radius: 4px;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
       }
       .vehicle-target-label {
-        font-size: 0.96rem;
+        font-size: 0.92rem;
       }
       .vehicle-carousel-wrap {
         grid-template-columns: 34px minmax(0, 1fr) 34px;
@@ -2427,7 +2427,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
       margin-bottom: 0.55rem;
       background: #0b132e;
       border: 1px solid var(--border-strong);
@@ -2441,22 +2441,24 @@
     .cart-item-info {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex: 1 1 200px;
       min-width: 0;
     }
     .cart-mini-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
       object-fit: cover;
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      border: 1.5px solid rgba(0, 240, 255, 0.5);
       background: #050918;
       flex-shrink: 0;
       display: block;
     }
     .cart-mini-thumb.item-thumb {
       object-fit: contain;
-      padding: 1px;
+      padding: 2px;
     }
     .cart-item h4 {
       font-size: 0.96rem;
@@ -2660,7 +2662,7 @@
       color: var(--emerald);
     }
 
-    /* Super Small Receipt Item Thumbnails */
+    /* Receipt Item Thumbnails on Right Side */
     .receipt-visual-box {
       background: #050814;
       border: 1px solid var(--border-strong);
@@ -2669,38 +2671,38 @@
       margin-bottom: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      max-height: 120px;
+      gap: 0.4rem;
+      max-height: 132px;
       overflow-y: auto;
     }
     .receipt-visual-row {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
+      gap: 0.65rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.2;
     }
     .receipt-mini-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
       object-fit: cover;
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      border: 1.5px solid rgba(0, 240, 255, 0.5);
       background: #0c142e;
       flex-shrink: 0;
+      margin-left: auto;
       display: block;
     }
     .receipt-mini-thumb.item-thumb {
       object-fit: contain;
-      padding: 1px;
+      padding: 1.5px;
     }
     .receipt-visual-meta {
       color: var(--emerald);
-      margin-left: auto;
       white-space: nowrap;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
     }
 
     .modal-actions {
@@ -2900,8 +2902,8 @@
       </div>
 
       <div class="vehicle-target-row">
-        <img class="vehicle-target-thumb" id="vehicle-target-thumb" src="" alt="">
         <span class="vehicle-target-label" id="vehicle-target-label">Item</span>
+        <img class="vehicle-target-thumb" id="vehicle-target-thumb" src="" alt="">
       </div>
 
       <div class="vehicle-carousel-wrap">
@@ -4796,11 +4798,11 @@
         return `
           <div class="cart-item">
             <div class="cart-item-info">
-              ${thumbHtml}
               <div>
                 <h4>${item.name} [${item.cut}]</h4>
                 <span class="cart-item-price">${formatPrice(item.price)} ea · Line: ${formatPrice(rowTotal)}</span>
               </div>
+              ${thumbHtml}
             </div>
             <div class="cart-item-actions">
               <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForEntry('${storeType}', '${item.cartKey}', false)">${truckBtnText}</button>
@@ -4893,9 +4895,9 @@
           : '';
         return `
           <div class="receipt-visual-row">
-            ${thumbHtml}
             <span>${qtyPrefix}${i.name} [${i.cut}]</span>
             <span class="receipt-visual-meta">${formatPrice(itemTotal)}</span>
+            ${thumbHtml}
           </div>
         `;
       }).join('');
@@ -5018,3 +5020,4 @@
   </script>
 </body>
 </html>
+
