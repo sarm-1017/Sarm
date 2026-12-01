@@ -2401,14 +2401,14 @@
     .cart-item {
       display: flex;
       justify-content: space-between;
-      align-items: stretch;
+      align-items: center;
       gap: 0.75rem;
       margin-bottom: 0.55rem;
       background: #0b132e;
       border: 1px solid var(--border-strong);
       border-radius: 11px;
-      padding: 0.45rem 0.55rem 0.45rem 0.78rem;
-      min-height: 64px;
+      padding: 0.65rem 0.75rem 0.65rem 0.85rem;
+      min-height: 216px;
       flex-wrap: wrap;
     }
     .cart-item:last-child {
@@ -2416,10 +2416,10 @@
     }
     .cart-item-info {
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
       gap: 0.9rem;
-      flex: 1 1 200px;
+      flex: 1 1 260px;
       min-width: 0;
     }
     .cart-item-text {
@@ -2429,20 +2429,21 @@
       min-width: 0;
     }
     .cart-mini-thumb {
-      width: 100px;
-      height: 100px; 
+      width: 200px;
+      height: 200px;
       aspect-ratio: 1 / 1;
-      border-radius: 9px;
+      border-radius: 12px;
       object-fit: cover;
       border: 1.5px solid rgba(0, 240, 255, 0.5);
       background: #050918;
       flex-shrink: 0;
+      margin-left: auto;
       align-self: center;
       display: block;
     }
     .cart-mini-thumb.item-thumb {
       object-fit: contain;
-      padding: 2px;
+      padding: 4px;
     }
     .cart-item h4 {
       font-size: 0.96rem;
@@ -4982,5 +4983,6 @@
   </script>
 </body>
 </html>
+
 
 
