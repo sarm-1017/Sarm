@@ -452,15 +452,15 @@
     .plank-stage {
       position: relative;
       width: 100%;
-      height: 98px;
+      height: 102px;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
-      background-color: #070d24;
+      background-color: #050918;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding: 0;
+      padding: 0.24rem;
       overflow: hidden;
       cursor: zoom-in;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -474,13 +474,11 @@
     }
 
     .plank-img {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transform: scale(2.5);
-      transform-origin: center;
+      object-fit: contain;
       display: block;
       pointer-events: none;
     }
@@ -488,21 +486,22 @@
     .plank-box-name {
       position: relative;
       z-index: 2;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.15;
+      line-height: 1.1;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: calc(100% - 0.6rem);
-      margin-bottom: 0.3rem;
-      padding: 0.14rem 0.48rem;
+      max-width: calc(100% - 0.3rem);
+      margin-top: 0.16rem;
+      padding: 0.12rem 0.44rem;
       border-radius: 8px;
-      background: rgba(4, 8, 20, 0.78);
+      background: rgba(4, 8, 20, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.22);
       pointer-events: none;
+      flex-shrink: 0;
     }
 
     /* Per-Woodbox Required Cut Selector */
@@ -617,6 +616,7 @@
       background: #050918;
       border: 1.5px solid var(--border-strong);
       border-radius: 14px;
+      padding: 0.45rem;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1292,14 +1292,14 @@
         gap: 0.24rem;
       }
       .plank-stage {
-        height: 76px;
-        padding: 0;
+        height: 82px;
+        padding: 0.18rem;
         border-radius: 9px;
       }
       .plank-box-name {
-        font-size: 0.78rem;
-        margin-bottom: 0.22rem;
-        padding: 0.12rem 0.36rem;
+        font-size: 0.72rem;
+        margin-top: 0.12rem;
+        padding: 0.1rem 0.34rem;
       }
       .box-cut-row {
         gap: 0.2rem;
@@ -1752,7 +1752,8 @@
       height: 38px;
       aspect-ratio: 1 / 1;
       border-radius: 7px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       border: 1.5px solid rgba(0, 240, 255, 0.75);
       background: #050918;
       flex-shrink: 0;
@@ -1807,6 +1808,7 @@
       overflow: hidden;
       border: 1.2px solid rgba(255, 255, 255, 0.16);
       background: #040818;
+      padding: 0.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1814,7 +1816,7 @@
     .vehicle-touch-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       pointer-events: none;
     }
@@ -2062,7 +2064,8 @@
       max-height: 56px;
       aspect-ratio: 1 / 1;
       border-radius: 6px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       background: #050918;
       display: block;
     }
@@ -2248,7 +2251,8 @@
       height: 44px;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       border: 1.5px solid rgba(0, 240, 255, 0.5);
       background: #0c142e;
       flex-shrink: 0;
@@ -2726,6 +2730,14 @@
       return plank;
     }
 
+    function getWoodCardImage(product, cut = "") {
+      if (!product) return "";
+      if (cut === "1x1Cut" || cut === "Uncut") {
+        return getWoodCutImage(product, cut);
+      }
+      return (product.plankImg || "").trim();
+    }
+
     function makeEmptyTruckSplit() {
       return { Random: 0, Black: 0, Pink: 0 };
     }
@@ -2887,13 +2899,13 @@
 
     function getEntryImageUrl(entry) {
       if (!entry) return '';
-      if (entry.image && String(entry.image).trim()) return String(entry.image).trim();
       if (entry.store === 'item' || entry.itemIndex !== undefined) {
+        if (entry.image && String(entry.image).trim()) return String(entry.image).trim();
         const match = ITEMS.find(it => it.name && it.name.trim().toLowerCase() === String(entry.name || '').toLowerCase());
         return match && match.image ? match.image.trim() : '';
       }
       const prod = products.find(p => p.key === entry.key);
-      return getWoodCutImage(prod, entry.cut || '');
+      return getWoodCardImage(prod, entry.cut || '');
     }
 
     function renderVehicleEditor() {
@@ -3099,7 +3111,8 @@
       document.getElementById('wood-zoom-cut').textContent = boxCut.toUpperCase();
       document.getElementById('wood-zoom-price').textContent = formatPrice(price);
 
-      selectZoomImageSlot(0);
+      const initialSlot = getWoodSelectedCut(key) === 'Uncut' ? 2 : (getWoodSelectedCut(key) === '1x1Cut' ? 1 : 0);
+      selectZoomImageSlot(initialSlot);
 
       const overlay = document.getElementById('wood-zoom-modal');
       overlay.classList.remove('open');
@@ -3497,7 +3510,7 @@
       if (existing) {
         existing.qty = targetQty;
         existing.price = getPrice(product, cut);
-        existing.image = (product.plankImg || '').trim();
+        existing.image = getWoodCardImage(product, cut);
         existing.maxStock = maxStock;
         syncWoodBoxTruckSplit(existing);
       } else {
@@ -3505,7 +3518,7 @@
           cartKey,
           key,
           name: product.name,
-          image: (product.plankImg || '').trim(),
+          image: getWoodCardImage(product, cut),
           cut,
           price: getPrice(product, cut),
           maxStock,
@@ -3937,7 +3950,7 @@
         const boxCut = getWoodSelectedCut(p.key);
         const woodNA = isWoodNA(p.key, boxCut);
         const activeCutForPrice = boxCut || '1x1Cut';
-        const plankSrc = (p.plankImg || '').trim();
+        const stageImgSrc = getWoodCardImage(p, boxCut);
         const price = getPrice(p, activeCutForPrice);
         const limited = boxCut ? hasLimitedStock(p.key, boxCut) : false;
         const maxStock = boxCut ? getStock(p.key, boxCut) : 0;
@@ -3974,7 +3987,7 @@
 
             <div class="woodbox-body">
               <div class="plank-stage ${isBig ? 'big-plank' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
-                <img class="plank-img" src="${plankSrc}" alt="${p.name} plank" onerror="this.style.display='none'">
+                <img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" onerror="this.style.display='none'">
                 <div class="plank-box-name">${p.name.toUpperCase()}</div>
               </div>
 
