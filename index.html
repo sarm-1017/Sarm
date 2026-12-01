@@ -1,3 +1,4 @@
+Got it—I've replaced the truck carousel slider with a 3-image row of touchable truck cards inside a larger popup so each truck is easy to tap, while keeping the rest of the storefront layout and features intact.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1971,88 +1972,87 @@
       color: #ff9ec7;
     }
 
-    /* Dedicated Vehicle Slider Popup Modal — Slide-Only & Big Wood/Item Name */
+    /* Big Touchable 3-Image Truck Row Popup Modal */
     .vehicle-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 14, 0.9);
-      backdrop-filter: blur(7px);
+      background: rgba(2, 5, 14, 0.92);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 530;
-      padding: 0.55rem;
+      padding: 0.75rem;
     }
     .vehicle-modal-overlay.open {
       display: flex;
     }
     .vehicle-modal-card {
       width: 100%;
-      max-width: 450px;
-      max-height: 96dvh;
-      overflow: hidden;
+      max-width: 780px;
+      max-height: 95dvh;
+      overflow-y: auto;
       background:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18), transparent 62%),
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.2), transparent 62%),
         linear-gradient(165deg, #0f193d 0%, #070d24 100%);
-      border: 2px solid var(--cyan);
-      border-radius: 16px;
-      padding: 0.78rem 0.88rem;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 36px rgba(0, 240, 255, 0.3);
+      border: 2.5px solid var(--cyan);
+      border-radius: 20px;
+      padding: 1.15rem 1.25rem 1.3rem;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.96), 0 0 42px rgba(0, 240, 255, 0.34);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.85rem;
     }
     .vehicle-modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.6rem;
     }
     .vehicle-modal-top h3 {
-      font-size: 1.04rem;
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
       font-weight: 900;
       color: #ffffff;
       line-height: 1.15;
     }
     .vehicle-modal-top .close-btn {
-      width: 30px;
-      height: 30px;
-      font-size: 1.25rem;
-      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+      border-radius: 10px;
     }
     .vehicle-alert-banner {
-      font-size: 0.72rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--amber);
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 8px;
-      padding: 0.28rem 0.5rem;
+      background: rgba(255, 209, 102, 0.13);
+      border: 1.5px solid rgba(255, 209, 102, 0.5);
+      border-radius: 11px;
+      padding: 0.52rem 0.75rem;
       text-align: center;
-      line-height: 1.22;
+      line-height: 1.3;
     }
     .vehicle-target-row {
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
       background: rgba(0, 240, 255, 0.13);
       border: 1.5px solid rgba(0, 240, 255, 0.55);
-      border-radius: 11px;
-      padding: 0.35rem 0.45rem 0.35rem 0.72rem;
-      min-height: 60px;
+      border-radius: 13px;
+      padding: 0.5rem 0.65rem 0.5rem 0.85rem;
+      min-height: 68px;
       min-width: 0;
     }
     .vehicle-target-thumb {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       aspect-ratio: 1 / 1;
-      border-radius: 9px;
+      border-radius: 10px;
       object-fit: cover;
-      border: 1.5px solid rgba(0, 240, 255, 0.7);
+      border: 1.5px solid rgba(0, 240, 255, 0.75);
       background: #050918;
       flex-shrink: 0;
-      align-self: center;
       display: none;
     }
     .vehicle-target-thumb.visible {
@@ -2063,202 +2063,165 @@
       padding: 2px;
     }
     .vehicle-target-label {
-      font-size: 1.04rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: var(--cyan);
       text-align: left;
       line-height: 1.2;
       white-space: normal;
       overflow-wrap: anywhere;
-      display: flex;
-      align-items: center;
       flex: 1 1 auto;
       min-width: 0;
     }
 
-    .vehicle-carousel-wrap {
+    /* 3-Image Touchable Truck Row */
+    .vehicle-three-row {
       display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 38px;
-      align-items: center;
-      gap: 0.4rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
     }
-    .vehicle-arrow-btn {
-      width: 38px;
-      height: 46px;
-      border-radius: 10px;
-      border: 1.5px solid var(--cyan);
-      background: var(--surface);
-      color: var(--cyan);
-      font-size: 1.25rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .vehicle-touch-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.55rem;
+      border-radius: 16px;
+      border: 2.5px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.14), transparent 70%),
+        linear-gradient(165deg, #101c45 0%, #070d24 100%);
+      color: #ffffff;
       cursor: pointer;
       touch-action: manipulation;
-      transition: all 0.15s ease;
+      user-select: none;
+      text-align: left;
+      min-height: 220px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .vehicle-arrow-btn:hover {
-      background: var(--cyan);
-      color: #030b1c;
-      transform: scale(1.04);
+    .vehicle-touch-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75), 0 0 18px rgba(0, 240, 255, 0.28);
     }
-    .vehicle-stage {
+    .vehicle-touch-card:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .vehicle-touch-card.selected {
+      border-color: var(--emerald);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 255, 136, 0.22), transparent 70%),
+        linear-gradient(165deg, #112947 0%, #07162b 100%);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.36);
+    }
+    .vehicle-touch-card.unavailable,
+    .vehicle-touch-card:disabled {
+      opacity: 0.48;
+      border-color: rgba(255, 42, 133, 0.55);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .vehicle-touch-img-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      height: 148px;
+      flex: 1 1 auto;
+      min-height: 132px;
       border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background:
-        radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.16), transparent 72%),
-        #040818;
       overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: #040818;
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: pan-y;
-      cursor: grab;
     }
-    .vehicle-stage:active {
-      cursor: grabbing;
+    .vehicle-touch-card.selected .vehicle-touch-img-wrap {
+      border-color: var(--emerald);
     }
-    .vehicle-slide-img {
+    .vehicle-touch-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 1;
-      transform: translateX(0);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-      will-change: transform, opacity;
       pointer-events: none;
-      user-select: none;
     }
-    .vehicle-slide-img.slide-out-left {
-      transform: translateX(-34px);
-      opacity: 0;
-    }
-    .vehicle-slide-img.slide-out-right {
-      transform: translateX(34px);
-      opacity: 0;
-    }
-    .vehicle-slide-img.slide-prep-right {
-      transform: translateX(34px);
-      opacity: 0;
-      transition: none;
-    }
-    .vehicle-slide-img.slide-prep-left {
-      transform: translateX(-34px);
-      opacity: 0;
-      transition: none;
-    }
-    .vehicle-slide-caption {
+    .vehicle-touch-badge {
       position: absolute;
-      left: 0.45rem;
-      right: 0.45rem;
-      bottom: 0.45rem;
-      background: rgba(4, 8, 20, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
-      padding: 0.26rem 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      pointer-events: none;
-    }
-    .vehicle-slide-name {
-      font-size: 0.86rem;
+      top: 0.4rem;
+      right: 0.4rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
       font-weight: 900;
-      color: #ffffff;
-    }
-    .vehicle-slide-price {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--emerald);
-    }
-
-    /* Truck Stock Indicator Bar */
-    .vehicle-stock-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      background: rgba(5, 9, 24, 0.92);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 0.36rem 0.65rem;
-    }
-    .vehicle-stock-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      background: rgba(4, 8, 20, 0.88);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      pointer-events: none;
     }
-    .vehicle-stock-badge {
-      font-size: 0.8rem;
+    .vehicle-touch-card.selected .vehicle-touch-badge {
+      background: var(--emerald);
+      color: #03180e;
+      border-color: #ffffff;
+    }
+    .vehicle-touch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    .vehicle-touch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .vehicle-touch-name {
+      font-size: 1rem;
       font-weight: 900;
-      padding: 0.14rem 0.52rem;
-      border-radius: 999px;
-      background: rgba(0, 255, 136, 0.14);
-      border: 1px solid rgba(0, 255, 136, 0.55);
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .vehicle-touch-price {
+      font-size: 0.94rem;
+      font-weight: 900;
       color: var(--emerald);
       white-space: nowrap;
     }
-    .vehicle-stock-badge.limited {
-      background: rgba(0, 240, 255, 0.14);
-      border-color: rgba(0, 240, 255, 0.55);
+    .vehicle-touch-stock {
+      font-size: 0.78rem;
+      font-weight: 800;
       color: var(--cyan);
+      line-height: 1.15;
     }
-    .vehicle-stock-badge.zero {
-      background: rgba(255, 42, 133, 0.18);
-      border-color: var(--pink);
+    .vehicle-touch-stock.limited {
+      color: var(--amber);
+    }
+    .vehicle-touch-stock.zero {
       color: #ff85b8;
-    }
-
-    .vehicle-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      line-height: 1;
-      padding: 0.1rem 0;
-    }
-    .vehicle-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--cyan);
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.15s ease;
-    }
-    .vehicle-dot.active {
-      width: 24px;
-      background: var(--cyan);
     }
 
     .vehicle-action-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.36rem;
+      gap: 0.5rem;
+      margin-top: 0.15rem;
     }
 
     .vehicle-all-btn {
       width: 100%;
-      min-height: 36px;
-      padding: 0.3rem 0.65rem;
-      border-radius: 10px;
+      min-height: 46px;
+      padding: 0.45rem 0.8rem;
+      border-radius: 12px;
       border: 1.5px solid var(--cyan);
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.22) 0%, rgba(0, 120, 255, 0.24) 100%);
       color: var(--cyan);
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       touch-action: manipulation;
       transition: all 0.15s ease;
@@ -2278,16 +2241,18 @@
 
     .vehicle-confirm-btn {
       width: 100%;
-      min-height: 38px;
-      padding: 0.34rem 0.65rem;
-      border-radius: 10px;
+      min-height: 50px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
       border: 2px solid #b8ffde;
       background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
       color: #03180e;
-      font-size: 0.86rem;
+      font-size: 1rem;
       font-weight: 900;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .vehicle-confirm-btn:hover:not(:disabled) {
       filter: brightness(1.07);
@@ -2305,78 +2270,80 @@
         padding: 0.45rem;
       }
       .vehicle-modal-card {
-        padding: 0.62rem 0.68rem;
-        gap: 0.4rem;
-        border-radius: 14px;
+        padding: 0.82rem 0.78rem 0.95rem;
+        gap: 0.58rem;
+        border-radius: 16px;
+        max-height: 96dvh;
       }
       .vehicle-modal-top h3 {
-        font-size: 0.94rem;
+        font-size: 1.12rem;
       }
       .vehicle-modal-top .close-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 1.15rem;
+        width: 34px;
+        height: 34px;
+        font-size: 1.3rem;
       }
       .vehicle-alert-banner {
-        font-size: 0.65rem;
-        padding: 0.22rem 0.4rem;
+        font-size: 0.76rem;
+        padding: 0.38rem 0.5rem;
       }
       .vehicle-target-row {
-        padding: 0.28rem 0.34rem 0.28rem 0.56rem;
+        padding: 0.38rem 0.46rem 0.38rem 0.65rem;
         gap: 0.6rem;
-        min-height: 52px;
+        min-height: 56px;
+        border-radius: 11px;
       }
       .vehicle-target-thumb {
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         aspect-ratio: 1 / 1;
         border-radius: 8px;
       }
       .vehicle-target-label {
-        font-size: 0.92rem;
+        font-size: 0.96rem;
       }
-      .vehicle-carousel-wrap {
-        grid-template-columns: 34px minmax(0, 1fr) 34px;
-        gap: 0.3rem;
+      .vehicle-three-row {
+        gap: 0.42rem;
       }
-      .vehicle-arrow-btn {
-        width: 34px;
-        height: 40px;
-        font-size: 1.15rem;
-        border-radius: 8px;
+      .vehicle-touch-card {
+        min-height: 176px;
+        padding: 0.36rem;
+        border-radius: 12px;
+        gap: 0.32rem;
       }
-      .vehicle-stage {
-        height: 124px;
-        border-radius: 10px;
+      .vehicle-touch-img-wrap {
+        min-height: 102px;
+        border-radius: 9px;
       }
-      .vehicle-slide-caption {
-        left: 0.35rem;
-        right: 0.35rem;
-        bottom: 0.35rem;
-        padding: 0.2rem 0.4rem;
+      .vehicle-touch-badge {
+        top: 0.25rem;
+        right: 0.25rem;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.54rem;
       }
-      .vehicle-slide-name,
-      .vehicle-slide-price {
-        font-size: 0.74rem;
+      .vehicle-touch-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.08rem;
       }
-      .vehicle-stock-row {
-        padding: 0.28rem 0.5rem;
+      .vehicle-touch-name {
+        font-size: 0.78rem;
       }
-      .vehicle-stock-label {
+      .vehicle-touch-price {
+        font-size: 0.76rem;
+      }
+      .vehicle-touch-stock {
         font-size: 0.64rem;
       }
-      .vehicle-stock-badge {
-        font-size: 0.72rem;
-      }
       .vehicle-all-btn {
-        min-height: 33px;
-        font-size: 0.74rem;
-        border-radius: 8px;
+        min-height: 42px;
+        font-size: 0.8rem;
+        border-radius: 10px;
       }
       .vehicle-confirm-btn {
-        min-height: 35px;
-        font-size: 0.78rem;
-        border-radius: 9px;
+        min-height: 46px;
+        font-size: 0.88rem;
+        border-radius: 11px;
       }
     }
 
@@ -2463,8 +2430,8 @@
       min-width: 0;
     }
     .cart-mini-thumb {
-      width: 54px;
-      height: 54px;
+      width: 72px;
+      height: 72px; 
       aspect-ratio: 1 / 1;
       border-radius: 9px;
       object-fit: cover;
@@ -2909,16 +2876,16 @@
     </div>
   </div>
 
-  <!-- Vehicle Slider Popup Modal -->
+  <!-- Big 3-Image Touchable Truck Row Popup Modal -->
   <div class="vehicle-modal-overlay" id="vehicle-modal" onclick="if(event.target === this) closeVehicleModal()">
     <div class="vehicle-modal-card" onclick="event.stopPropagation()">
       <div class="vehicle-modal-top">
-        <h3>Slide to Select Vehicle</h3>
+        <h3>Tap a Truck Image</h3>
         <button type="button" class="close-btn" onclick="closeVehicleModal()" aria-label="Close vehicle selector">&times;</button>
       </div>
 
       <div class="vehicle-alert-banner" id="vehicle-alert-banner">
-        Slide left or right to pick a truck before copying your order.
+        Tap any of the 3 truck images below to select your truck.
       </div>
 
       <div class="vehicle-target-row">
@@ -2926,27 +2893,48 @@
         <img class="vehicle-target-thumb" id="vehicle-target-thumb" src="" alt="">
       </div>
 
-      <div class="vehicle-carousel-wrap">
-        <button type="button" class="vehicle-arrow-btn" onclick="slideVehicle(-1)" aria-label="Previous vehicle">&larr;</button>
-        <div class="vehicle-stage" id="vehicle-stage">
-          <img class="vehicle-slide-img" id="vehicle-slide-img" src="" alt="">
-          <div class="vehicle-slide-caption">
-            <span class="vehicle-slide-name" id="vehicle-slide-name">RandomTruck</span>
-            <span class="vehicle-slide-price" id="vehicle-slide-price">Free</span>
+      <div class="vehicle-three-row" id="vehicle-three-row">
+        <button type="button" class="vehicle-touch-card" id="vehicle-card-0" onclick="pickVehicleCard(0)" aria-label="Select RandomTruck">
+          <div class="vehicle-touch-img-wrap">
+            <img class="vehicle-touch-img" id="vehicle-card-img-0" src="" alt="RandomTruck">
+            <span class="vehicle-touch-badge" id="vehicle-card-badge-0">Tap</span>
           </div>
-        </div>
-        <button type="button" class="vehicle-arrow-btn" onclick="slideVehicle(1)" aria-label="Next vehicle">&rarr;</button>
-      </div>
+          <div class="vehicle-touch-info">
+            <div class="vehicle-touch-top">
+              <span class="vehicle-touch-name" id="vehicle-card-name-0">RandomTruck</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-0">Free</span>
+            </div>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-0">Unlimited</span>
+          </div>
+        </button>
 
-      <div class="vehicle-stock-row">
-        <span class="vehicle-stock-label" id="vehicle-stock-label">Truck Stock</span>
-        <span class="vehicle-stock-badge" id="vehicle-stock-badge">Unlimited</span>
-      </div>
+        <button type="button" class="vehicle-touch-card" id="vehicle-card-1" onclick="pickVehicleCard(1)" aria-label="Select BlackTruck">
+          <div class="vehicle-touch-img-wrap">
+            <img class="vehicle-touch-img" id="vehicle-card-img-1" src="" alt="BlackTruck">
+            <span class="vehicle-touch-badge" id="vehicle-card-badge-1">Tap</span>
+          </div>
+          <div class="vehicle-touch-info">
+            <div class="vehicle-touch-top">
+              <span class="vehicle-touch-name" id="vehicle-card-name-1">BlackTruck</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-1">150k</span>
+            </div>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-1">Unlimited</span>
+          </div>
+        </button>
 
-      <div class="vehicle-dots" id="vehicle-dots">
-        <button type="button" class="vehicle-dot" id="vehicle-dot-0" onclick="jumpVehicleIndex(0, 1)" aria-label="Slide to RandomTruck"></button>
-        <button type="button" class="vehicle-dot" id="vehicle-dot-1" onclick="jumpVehicleIndex(1, 1)" aria-label="Slide to BlackTruck"></button>
-        <button type="button" class="vehicle-dot" id="vehicle-dot-2" onclick="jumpVehicleIndex(2, 1)" aria-label="Slide to PinkTruck"></button>
+        <button type="button" class="vehicle-touch-card" id="vehicle-card-2" onclick="pickVehicleCard(2)" aria-label="Select PinkTruck">
+          <div class="vehicle-touch-img-wrap">
+            <img class="vehicle-touch-img" id="vehicle-card-img-2" src="" alt="PinkTruck">
+            <span class="vehicle-touch-badge" id="vehicle-card-badge-2">Tap</span>
+          </div>
+          <div class="vehicle-touch-info">
+            <div class="vehicle-touch-top">
+              <span class="vehicle-touch-name" id="vehicle-card-name-2">PinkTruck</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-2">300k</span>
+            </div>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-2">Unlimited</span>
+          </div>
+        </button>
       </div>
 
       <div class="vehicle-action-stack">
@@ -3038,8 +3026,8 @@
         <li class="tutorial-item">
           <span class="tutorial-step-badge">4</span>
           <div class="tutorial-item-content">
-            <h4>Slide to Choose Truck When Ordering</h4>
-            <p>Tap <strong>Copy Order</strong> in <strong>CART</strong>. Slide between <strong>RandomTruck</strong>, <strong>BlackTruck</strong>, and <strong>PinkTruck</strong> to pick your truck before copying.</p>
+            <h4>Tap a Truck Image When Ordering</h4>
+            <p>Tap <strong>Copy Order</strong> in <strong>CART</strong>. Tap any of the 3 truck images—<strong>RandomTruck</strong>, <strong>BlackTruck</strong>, or <strong>PinkTruck</strong>—to pick your truck before copying.</p>
           </div>
         </li>
       </ul>
@@ -3059,7 +3047,7 @@
           <button class="close-btn" onclick="toggleCart()">&times;</button>
         </div>
       </div>
-      <p class="cart-desc">the two shops cart is combined together · slide to pick a truck per item or when ordering.</p>
+      <p class="cart-desc">the two shops cart is combined together · tap a truck image per item or when ordering.</p>
       <div class="cart-items" id="cart-items">
         <div class="cart-notice" id="cart-notice">please choose cut options</div>
 
@@ -3139,7 +3127,7 @@
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
 
-    // First selection = RandomTruck (0), Middle = BlackTruck (1), Last = PinkTruck (2)
+    // 3 Truck Images: RandomTruck (0), BlackTruck (1), PinkTruck (2)
     const VEHICLE_SLIDES = [
       { key: "Random", label: "RandomTruck", price: 0,      priceLabel: "Free", image: "Image/randomtruck.jpg" },
       { key: "Black",  label: "BlackTruck",  price: 150000, priceLabel: "150k", image: "Image/blacktruck.jpg" },
@@ -3199,9 +3187,7 @@
     let activeVehicleTarget = null; // { storeType, cartKey }
     let openedFromCheckout = false;
     let allTruckApplied = false;
-    let activeVehicleSlideIndex = 0; // 0 = RandomTruck (first selection)
-    let vehicleSlideTimer = null;
-    let vehicleSlideInRaf = null;
+    let activeVehicleSlideIndex = 0; // 0 = RandomTruck, 1 = BlackTruck, 2 = PinkTruck
     let cutSlideTimer = null;
     let selectedItemOptions = {};
     let itemDraftQty = {};
@@ -3214,7 +3200,6 @@
     let woodZoomCloseTimer = null;
     let woodZoomOpenRaf = null;
     let activeZoomedWoodKey = '';
-    let vehicleTouchStartX = null;
 
     try {
       if (sessionStorage.getItem(UNLI_POPUP_SESSION_KEY) === '1') {
@@ -3329,13 +3314,7 @@
       return prod && prod.plankImg ? prod.plankImg.trim() : '';
     }
 
-    function renderVehicleSlide(animateDirection = 0) {
-      const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
-      const imgEl = document.getElementById('vehicle-slide-img');
-      const nameEl = document.getElementById('vehicle-slide-name');
-      const priceEl = document.getElementById('vehicle-slide-price');
-      const stockLabelEl = document.getElementById('vehicle-stock-label');
-      const stockBadgeEl = document.getElementById('vehicle-stock-badge');
+    function renderVehicleRow() {
       const allBtn = document.getElementById('vehicle-all-btn');
       const confirmBtn = document.getElementById('vehicle-confirm-btn');
       const targetThumb = document.getElementById('vehicle-target-thumb');
@@ -3348,8 +3327,8 @@
 
       if (alertBanner) {
         alertBanner.textContent = openedFromCheckout
-          ? "You haven't picked a truck yet—slide to choose one below to continue your order."
-          : "Slide left or right to choose a truck for this item.";
+          ? "Tap any of the 3 truck images below to pick your truck and continue ordering."
+          : "Tap any of the 3 truck images below to assign a truck to this item.";
       }
 
       if (targetThumb) {
@@ -3376,99 +3355,82 @@
         }
       }
 
-      if (nameEl) nameEl.textContent = slide.label;
-      if (priceEl) priceEl.textContent = slide.priceLabel;
-
       const excludeKey = targetEntry ? targetEntry.cartKey : '';
       const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
-      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
-
-      if (stockLabelEl) stockLabelEl.textContent = `${slide.label} Stock`;
-      if (stockBadgeEl) {
-        stockBadgeEl.textContent = stockInfo.text;
-        stockBadgeEl.className = `vehicle-stock-badge ${stockInfo.cls}`.trim();
-      }
-
-      const showAllBtn = hasMoreThanOneCartEntry();
       const totalCartEntries = getAllCrateItems().length;
-      const canApplyToAll = hasTruckLimitedStock(slide.key)
-        ? (Math.max(0, Number(TRUCK_STOCK[slide.key]) || 0) >= totalCartEntries)
+
+      VEHICLE_SLIDES.forEach((slide, idx) => {
+        const cardEl = document.getElementById(`vehicle-card-${idx}`);
+        const imgEl = document.getElementById(`vehicle-card-img-${idx}`);
+        const badgeEl = document.getElementById(`vehicle-card-badge-${idx}`);
+        const nameEl = document.getElementById(`vehicle-card-name-${idx}`);
+        const priceEl = document.getElementById(`vehicle-card-price-${idx}`);
+        const stockEl = document.getElementById(`vehicle-card-stock-${idx}`);
+
+        const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
+        const isSelected = idx === activeVehicleSlideIndex;
+
+        if (imgEl && imgEl.getAttribute('src') !== slide.image) {
+          imgEl.src = slide.image;
+        }
+        if (imgEl) imgEl.alt = slide.label;
+        if (nameEl) nameEl.textContent = slide.label;
+        if (priceEl) priceEl.textContent = slide.priceLabel;
+        if (stockEl) {
+          stockEl.textContent = `Stock: ${stockInfo.text}`;
+          stockEl.className = `vehicle-touch-stock ${stockInfo.cls}`.trim();
+        }
+        if (badgeEl) {
+          badgeEl.textContent = !stockInfo.available ? 'Out' : (isSelected ? 'Picked' : 'Tap');
+        }
+        if (cardEl) {
+          cardEl.disabled = !stockInfo.available;
+          cardEl.classList.toggle('selected', isSelected && stockInfo.available);
+          cardEl.classList.toggle('unavailable', !stockInfo.available);
+          cardEl.setAttribute('aria-pressed', String(isSelected && stockInfo.available));
+        }
+      });
+
+      const activeSlide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
+      const activeStock = getTruckStockDisplay(activeSlide.key, excludeKey, excludeStore);
+      const showAllBtn = hasMoreThanOneCartEntry();
+      const canApplyToAll = hasTruckLimitedStock(activeSlide.key)
+        ? (Math.max(0, Number(TRUCK_STOCK[activeSlide.key]) || 0) >= totalCartEntries)
         : true;
 
       if (allBtn) {
         allBtn.classList.toggle('hidden', !showAllBtn);
-        allBtn.disabled = !stockInfo.available || !canApplyToAll;
+        allBtn.disabled = !activeStock.available || !canApplyToAll;
         allBtn.textContent = !canApplyToAll && showAllBtn
-          ? `All (${slide.label} · Need ${totalCartEntries})`
-          : `All (${slide.label})`;
+          ? `All (${activeSlide.label} · Need ${totalCartEntries})`
+          : `Apply ${activeSlide.label} to All`;
       }
 
       if (confirmBtn) {
-        confirmBtn.disabled = !stockInfo.available;
-        if (!stockInfo.available) {
-          confirmBtn.textContent = `${slide.label} Out of Stock`;
+        confirmBtn.disabled = !activeStock.available;
+        if (!activeStock.available) {
+          confirmBtn.textContent = `${activeSlide.label} Out of Stock`;
         } else {
           confirmBtn.textContent = openedFromCheckout
-            ? `Select ${slide.label} & Continue`
-            : `Select ${slide.label}`;
+            ? `Confirm ${activeSlide.label} & Continue`
+            : `Confirm ${activeSlide.label}`;
         }
-      }
-
-      VEHICLE_SLIDES.forEach((v, idx) => {
-        const dot = document.getElementById(`vehicle-dot-${idx}`);
-        if (dot) dot.classList.toggle('active', idx === activeVehicleSlideIndex);
-      });
-
-      if (!imgEl) return;
-
-      if (vehicleSlideTimer) {
-        clearTimeout(vehicleSlideTimer);
-        vehicleSlideTimer = null;
-      }
-      if (vehicleSlideInRaf) {
-        cancelAnimationFrame(vehicleSlideInRaf);
-        vehicleSlideInRaf = null;
-      }
-
-      const applySlideContent = (dir) => {
-        imgEl.src = slide.image;
-        imgEl.alt = slide.label;
-        imgEl.classList.remove('slide-out-left', 'slide-out-right', 'slide-prep-left', 'slide-prep-right');
-        if (dir !== 0) {
-          imgEl.classList.add(dir > 0 ? 'slide-prep-right' : 'slide-prep-left');
-          vehicleSlideInRaf = requestAnimationFrame(() => {
-            vehicleSlideInRaf = requestAnimationFrame(() => {
-              imgEl.classList.remove('slide-prep-right', 'slide-prep-left');
-              vehicleSlideInRaf = null;
-            });
-          });
-        }
-      };
-
-      if (animateDirection !== 0 && imgEl.getAttribute('src')) {
-        imgEl.classList.remove('slide-out-left', 'slide-out-right', 'slide-prep-left', 'slide-prep-right');
-        imgEl.classList.add(animateDirection > 0 ? 'slide-out-left' : 'slide-out-right');
-        vehicleSlideTimer = setTimeout(() => {
-          vehicleSlideTimer = null;
-          applySlideContent(animateDirection);
-        }, 200);
-      } else {
-        applySlideContent(0);
       }
     }
 
-    function slideVehicle(delta) {
-      const total = VEHICLE_SLIDES.length;
-      activeVehicleSlideIndex = (activeVehicleSlideIndex + delta + total) % total;
-      renderVehicleSlide(delta >= 0 ? 1 : -1);
-    }
+    function pickVehicleCard(idx) {
+      const slide = VEHICLE_SLIDES[idx];
+      if (!slide) return;
+      const targetEntry = activeVehicleTarget
+        ? findCartEntry(activeVehicleTarget.storeType, activeVehicleTarget.cartKey)
+        : null;
+      const excludeKey = targetEntry ? targetEntry.cartKey : '';
+      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
+      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
+      if (!stockInfo.available) return;
 
-    function jumpVehicleIndex(targetIndex, dir = 1) {
-      if (targetIndex < 0 || targetIndex >= VEHICLE_SLIDES.length) return;
-      if (targetIndex === activeVehicleSlideIndex) return;
-      const moveDir = targetIndex > activeVehicleSlideIndex ? 1 : -1;
-      activeVehicleSlideIndex = targetIndex;
-      renderVehicleSlide(dir ? moveDir : 0);
+      activeVehicleSlideIndex = idx;
+      renderVehicleRow();
     }
 
     function openVehicleModalForEntry(storeType, cartKey, fromCheckout = false) {
@@ -3479,7 +3441,7 @@
       const idx = entry.vehicle ? VEHICLE_SLIDES.findIndex(v => v.key === entry.vehicle) : 0;
       activeVehicleSlideIndex = idx >= 0 ? idx : 0;
       document.getElementById('vehicle-modal').classList.add('open');
-      renderVehicleSlide(0);
+      renderVehicleRow();
     }
 
     function closeVehicleModal() {
@@ -3549,7 +3511,7 @@
       if (wasCheckout && nextMissing) {
         activeVehicleTarget = nextMissing;
         activeVehicleSlideIndex = 0;
-        renderVehicleSlide(1);
+        renderVehicleRow();
         return;
       }
 
@@ -3559,25 +3521,6 @@
         generateOrder();
       }
     }
-
-    (function setupVehicleStageSwipe() {
-      const stage = document.getElementById('vehicle-stage');
-      if (!stage) return;
-      stage.addEventListener('pointerdown', (e) => {
-        vehicleTouchStartX = e.clientX;
-      });
-      stage.addEventListener('pointerup', (e) => {
-        if (vehicleTouchStartX === null) return;
-        const dx = e.clientX - vehicleTouchStartX;
-        vehicleTouchStartX = null;
-        if (Math.abs(dx) > 28) {
-          slideVehicle(dx < 0 ? 1 : -1);
-        }
-      });
-      stage.addEventListener('pointercancel', () => {
-        vehicleTouchStartX = null;
-      });
-    })();
 
     function openWoodZoomModal(key) {
       const product = products.find(p => p.key === key);
@@ -4802,7 +4745,7 @@
         const thumbSrc = getEntryImageUrl(item);
 
         let truckBtnClass = 'cart-item-truck-btn';
-        let truckBtnText = '🚚 Slide Truck';
+        let truckBtnText = '🚚 Pick Truck';
         if (vCfg) {
           truckBtnClass = 'cart-item-truck-btn assigned';
           truckBtnText = `🚚 ${vCfg.label}`;
@@ -5040,4 +4983,5 @@
   </script>
 </body>
 </html>
+
 
