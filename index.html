@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarm's Wood Store // Cyber Edition</title>
+  <title>SARM'S WOOD STORE // CYBER EDITION</title>
   <style>
     :root {
       --bg: #050814;
@@ -48,7 +48,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Cyber Header: Far-Left Cart | Center ItemShop | Right Controls & Far-Right Cut Switch */
+    /* Sticky Cyber Header */
     header {
       background: rgba(5, 8, 20, 0.96);
       backdrop-filter: blur(12px);
@@ -112,235 +112,10 @@
       letter-spacing: 0.08em;
     }
 
-    /* Whole Cut Switch (Top Far Right) */
-    .header-cut-dock {
-      order: 99;
-      background: #070d24;
-      border: 1.5px solid var(--cyan);
-      border-radius: 999px;
-      padding: 0.16rem 0.22rem 0.16rem 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.36rem;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
-      flex-shrink: 0;
-    }
-    .header-cut-dock:hover {
-      border-color: #ffffff;
-      box-shadow: 0 0 18px var(--cyan-glow);
-    }
-    .header-cut-dock:active {
-      transform: scale(0.97);
-    }
-    .header-cut-dock.hidden {
-      display: none;
-    }
-    .cut-dock-label {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-    .cut-dock-title {
-      font-size: 0.5rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cyan);
-    }
-    .cut-dock-status {
-      font-size: 0.56rem;
-      font-weight: 800;
-      color: var(--amber);
-      white-space: nowrap;
-    }
-    .cut-dock-status.ready {
-      color: var(--emerald);
-    }
-
-    .cut-switch-track {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      background: #040818;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 2px;
-      min-width: 96px;
-      height: 24px;
-    }
-    .cut-switch-thumb {
-      position: absolute;
-      top: 2px;
-      bottom: 2px;
-      left: 2px;
-      width: calc(50% - 2px);
-      border-radius: 999px;
-      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
-      box-shadow: 0 0 10px var(--cyan-glow);
-      opacity: 0;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
-      pointer-events: none;
-    }
-    .header-cut-dock[data-cut="1x1Cut"] .cut-switch-thumb {
-      opacity: 1;
-      transform: translateX(0%);
-    }
-    .header-cut-dock[data-cut="Uncut"] .cut-switch-thumb {
-      opacity: 1;
-      transform: translateX(100%);
-    }
-    .cut-switch-opt {
-      position: relative;
-      z-index: 1;
-      font-size: 0.62rem;
-      font-weight: 900;
-      text-align: center;
-      line-height: 20px;
-      padding: 0 0.32rem;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    .cut-switch-opt.active {
-      color: #030b1c;
-    }
-
-    /* Cut Selection Popup with Slow Slide-Up Connecting to Cut Selection Dock */
-    .cut-popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 14, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 460;
-      padding: 1rem;
-      transition: opacity 1.35s ease, background 1.35s ease, backdrop-filter 1.35s ease;
-    }
-    .cut-popup-overlay.open {
-      display: flex;
-    }
-    .cut-popup-overlay.sliding-out {
-      background: rgba(2, 5, 14, 0);
-      backdrop-filter: blur(0px);
-      pointer-events: none;
-    }
-    .cut-popup-card {
-      width: 100%;
-      max-width: 420px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18), transparent 62%),
-        linear-gradient(165deg, #0e183d 0%, #070d24 100%);
-      border: 2px solid var(--cyan);
-      border-radius: 18px;
-      padding: 1.35rem 1.25rem;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 240, 255, 0.28);
-      text-align: center;
-      --slide-x: 0px;
-      --slide-y: 0px;
-      transform: translate(0px, 0px) scale(1);
-      opacity: 1;
-      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.35s ease-in;
-      will-change: transform, opacity;
-    }
-    .cut-popup-card.sliding-to-top-right {
-      transform: translate(var(--slide-x), var(--slide-y)) scale(0.35);
-      opacity: 0.22;
-    }
-    .cut-popup-kicker {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: var(--cyan-dim);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
-    }
-    .cut-popup-card h3 {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 0.35rem;
-    }
-    .cut-popup-card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1.05rem;
-    }
-    .cut-popup-choices {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.7rem;
-    }
-    .cut-choice-btn {
-      min-height: 54px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: #ffffff;
-      font-size: 0.98rem;
-      font-weight: 900;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.14rem;
-      transition: all 0.15s ease;
-    }
-    .cut-choice-btn small {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .cut-choice-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: #13204a;
-      transform: translateY(-1px);
-    }
-    .cut-choice-btn.selected {
-      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
-      color: #030b1c;
-      border-color: #ffffff;
-      box-shadow: 0 0 18px var(--cyan-glow);
-    }
-    .cut-choice-btn.selected small {
-      color: #031526;
-    }
-    .cut-popup-dismiss {
-      width: 100%;
-      min-height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cut-popup-dismiss:hover {
-      color: #ffffff;
-      border-color: var(--cyan);
-    }
-
     .header-total-badge {
       background: var(--surface);
       border: 1.5px solid rgba(0, 255, 136, 0.45);
       padding: 0.42rem 0.72rem;
-      margin-right: 0.35rem;
       border-radius: 9px;
       font-size: 0.84rem;
       font-weight: 800;
@@ -371,26 +146,6 @@
     .header-total-badge.flash-green .total-amount {
       color: #03150c !important;
       text-shadow: none !important;
-    }
-
-    .nav-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--border-strong);
-      min-height: 36px;
-      padding: 0.4rem 0.72rem;
-      border-radius: 9px;
-      cursor: pointer;
-      touch-action: manipulation;
-      font-weight: 800;
-      font-size: 0.78rem;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .nav-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
     }
 
     /* Centered Standout ItemShop Button */
@@ -489,6 +244,7 @@
       font-size: clamp(1.25rem, 2.3vw, 1.65rem);
       font-weight: 900;
       letter-spacing: 0.02em;
+      text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 0.12rem;
     }
@@ -571,7 +327,7 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
       gap: 0.85rem;
       align-items: start;
     }
@@ -580,9 +336,9 @@
       grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
     }
 
-    /* Compact Stylish Woodbox */
+    /* Woodbox */
     .card {
-      aspect-ratio: 1 / 1;
+      min-height: 290px;
       width: 100%;
       background:
         radial-gradient(circle at 50% 34%, rgba(0, 240, 255, 0.08), transparent 60%),
@@ -642,31 +398,13 @@
     .card-price-top-center {
       grid-column: 2;
       justify-self: center;
-      font-size: 1.32rem;
+      font-size: 1.26rem;
       font-weight: 900;
       color: var(--emerald);
       line-height: 1.05;
       text-align: center;
       white-space: nowrap;
       text-shadow: 0 0 14px var(--emerald-glow);
-    }
-
-    .card-cut-chip {
-      font-size: 0.54rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 1.5px 5px;
-      border-radius: 999px;
-      background: rgba(14, 22, 51, 0.92);
-      border: 1px solid var(--border-strong);
-      color: var(--amber);
-      white-space: nowrap;
-    }
-    .card-cut-chip.active-cut {
-      color: var(--cyan);
-      border-color: rgba(0, 240, 255, 0.55);
-      background: rgba(0, 240, 255, 0.14);
     }
 
     .wiki-link {
@@ -703,19 +441,18 @@
 
     .woodbox-body {
       flex: 1 1 auto;
-      padding: 0.34rem 0.52rem 0.44rem;
+      padding: 0.34rem 0.5rem 0.45rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.26rem;
+      gap: 0.28rem;
       min-height: 0;
     }
 
     .plank-stage {
       position: relative;
       width: 100%;
-      flex: 1.25 1 auto;
-      min-height: 92px;
+      height: 98px;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
       background-color: #070d24;
@@ -751,7 +488,7 @@
     .plank-box-name {
       position: relative;
       z-index: 2;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1.15;
@@ -760,15 +497,54 @@
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: calc(100% - 0.6rem);
-      margin-bottom: 0.32rem;
-      padding: 0.16rem 0.5rem;
+      margin-bottom: 0.3rem;
+      padding: 0.14rem 0.48rem;
       border-radius: 8px;
       background: rgba(4, 8, 20, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.22);
       pointer-events: none;
     }
 
-    /* Full View Wood Image Modal with Smooth Open/Close Zoom */
+    /* Per-Woodbox Required Cut Selector */
+    .box-cut-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.28rem;
+      width: 100%;
+    }
+    .box-cut-btn {
+      min-height: 25px;
+      padding: 0 0.3rem;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .box-cut-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .box-cut-btn.selected {
+      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
+      color: #030b1c;
+      border-color: #ffffff;
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .box-cut-btn.blocked,
+    .box-cut-btn:disabled {
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff6b8b;
+      border-color: rgba(255, 42, 133, 0.45);
+      cursor: not-allowed;
+    }
+
+    /* Full View Wood Image Modal (Main + 2 Extra Images per Wood) */
     .wood-zoom-overlay {
       position: fixed;
       inset: 0;
@@ -805,7 +581,7 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 36px rgba(0, 240, 255, 0.3);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.65rem;
       transform: scale(0.56) translateY(18px);
       opacity: 0;
       transition:
@@ -837,7 +613,7 @@
     .wood-zoom-stage {
       width: 100%;
       aspect-ratio: 4 / 3;
-      max-height: 62vh;
+      max-height: 54vh;
       background: #050918;
       border: 1.5px solid var(--border-strong);
       border-radius: 14px;
@@ -862,6 +638,26 @@
       transform: scale(1);
       opacity: 1;
     }
+    .wood-zoom-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+    .wood-zoom-thumb-btn {
+      min-height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wood-zoom-thumb-btn.active {
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+      color: var(--cyan);
+    }
     .wood-zoom-meta {
       display: flex;
       align-items: center;
@@ -871,10 +667,10 @@
       background: rgba(5, 9, 24, 0.85);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 0.65rem 0.85rem;
+      padding: 0.6rem 0.85rem;
     }
     .wood-zoom-price {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--emerald);
       text-shadow: 0 0 12px var(--emerald-glow);
@@ -1027,7 +823,7 @@
       background: rgba(0, 240, 255, 0.09);
       border: 1px solid rgba(0, 240, 255, 0.45);
       border-radius: 6px;
-      padding: 0 0.42rem;
+      padding: 0 0.45rem;
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.02em;
@@ -1041,20 +837,13 @@
       touch-action: manipulation;
       transition: all 0.15s ease;
     }
-    .cutinfo-btn:hover:not(:disabled) {
+    .cutinfo-btn:hover {
       background: var(--cyan);
       color: #041024;
       border-color: #ffffff;
     }
-    .cutinfo-btn:disabled {
-      opacity: 0.4;
-      border-color: var(--border);
-      background: #080d20;
-      color: var(--muted);
-      cursor: not-allowed;
-    }
 
-    /* ItemBox: Clean Layout Across Portrait & Landscape Previews */
+    /* ItemBox */
     .item-entry {
       width: 100%;
       min-height: 196px;
@@ -1196,7 +985,6 @@
       cursor: not-allowed;
     }
 
-    /* Two Separate Big Boxes: Name Box on Top, Stock Box on Bottom */
     .item-separate-boxes {
       display: flex;
       flex-direction: column;
@@ -1372,11 +1160,8 @@
       }
       .header-left {
         grid-column: 1 / -1;
-        justify-content: flex-start;
+        justify-content: space-between;
         flex-wrap: nowrap;
-      }
-      .header-left .header-cut-dock {
-        margin-left: auto;
       }
       .header-center {
         justify-content: flex-start;
@@ -1412,43 +1197,17 @@
         font-size: 0.75rem;
         border-radius: 10px;
       }
-      .header-cut-dock {
-        padding: 0.14rem 0.18rem 0.14rem 0.34rem;
-        gap: 0.24rem;
-      }
-      .cut-dock-title {
-        font-size: 0.46rem;
-      }
-      .cut-dock-status {
-        font-size: 0.5rem;
-      }
-      .cut-switch-track {
-        min-width: 78px;
-        height: 20px;
-      }
-      .cut-switch-opt {
-        font-size: 0.52rem;
-        line-height: 16px;
-        padding: 0 0.22rem;
-      }
       .header-total-badge {
-        padding: 0.28rem 0.42rem;
-        margin-right: 0.28rem;
-        font-size: 0.68rem;
-        gap: 0.2rem;
+        padding: 0.28rem 0.46rem;
+        font-size: 0.7rem;
+        gap: 0.22rem;
         border-radius: 8px;
       }
       .header-total-badge .total-label {
         font-size: 0.58rem;
       }
       .header-total-badge .total-amount {
-        font-size: 0.74rem;
-      }
-      .nav-btn {
-        min-height: 32px;
-        padding: 0.28rem 0.44rem;
-        font-size: 0.66rem;
-        border-radius: 8px;
+        font-size: 0.76rem;
       }
 
       .command-deck {
@@ -1505,8 +1264,7 @@
         gap: 0.65rem;
       }
       .card {
-        aspect-ratio: auto;
-        min-height: 232px;
+        min-height: 248px;
         border-radius: 13px;
       }
       .woodbox-hud {
@@ -1518,8 +1276,7 @@
       .price-and-badges {
         gap: 0.16rem;
       }
-      .condition-badge,
-      .card-cut-chip {
+      .condition-badge {
         font-size: 0.46rem;
         padding: 1px 3.5px;
       }
@@ -1528,21 +1285,29 @@
         padding: 1px 4px;
       }
       .card-price-top-center {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
       }
       .woodbox-body {
-        padding: 0.3rem 0.42rem 0.4rem;
+        padding: 0.3rem 0.4rem 0.4rem;
         gap: 0.24rem;
       }
       .plank-stage {
-        min-height: 82px;
+        height: 76px;
         padding: 0;
         border-radius: 9px;
       }
       .plank-box-name {
-        font-size: 0.8rem;
-        margin-bottom: 0.24rem;
-        padding: 0.12rem 0.38rem;
+        font-size: 0.78rem;
+        margin-bottom: 0.22rem;
+        padding: 0.12rem 0.36rem;
+      }
+      .box-cut-row {
+        gap: 0.2rem;
+      }
+      .box-cut-btn {
+        min-height: 23px;
+        font-size: 0.6rem;
+        padding: 0 0.18rem;
       }
       .card-box-total {
         font-size: 0.6rem;
@@ -1562,11 +1327,11 @@
         font-size: 0.6rem;
       }
       .live-qty-row {
-        height: 36px;
+        height: 34px;
         gap: 0.26rem;
       }
       .live-step-btn {
-        font-size: 1.22rem;
+        font-size: 1.18rem;
         border-radius: 8px;
       }
       .live-qty-num {
@@ -1575,7 +1340,7 @@
       }
       .cutinfo-btn {
         height: 22px;
-        padding: 0 0.36rem;
+        padding: 0 0.38rem;
         font-size: 0.58rem;
         border-radius: 6px;
       }
@@ -1655,7 +1420,7 @@
       }
     }
 
-    /* Cut Info Popup */
+    /* Cut Info Popup (Description Only) */
     .cutinfo-overlay {
       position: fixed;
       inset: 0;
@@ -1670,166 +1435,47 @@
     .cutinfo-overlay.open { display: flex; }
     .cutinfo-popup {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
       background: #0c142e;
       border: 2px solid var(--cyan);
       border-radius: 18px;
-      padding: 1.4rem 1.25rem;
+      padding: 1.35rem 1.25rem;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 240, 255, 0.28);
       text-align: center;
     }
-    .cutinfo-popup-header {
-      font-size: clamp(1.15rem, 3.2vw, 1.5rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--cyan);
-      margin-bottom: 0.25rem;
-    }
     .cutinfo-popup h3 {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 900;
       color: #ffffff;
       margin-bottom: 0.85rem;
-    }
-    .cutinfo-popup-img-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 220px;
-      background: #050814;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cutinfo-popup-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
     .cutinfo-popup-spec {
       background: #050814;
       border: 1px solid var(--border-strong);
       border-left: 5px solid var(--emerald);
       border-radius: 12px;
-      padding: 0.85rem 1rem;
+      padding: 0.95rem 1rem;
       font-family: monospace;
-      font-size: clamp(0.84rem, 3.2vw, 1.15rem);
+      font-size: clamp(0.86rem, 3vw, 1.05rem);
       font-weight: 800;
       color: var(--emerald);
       white-space: normal;
       word-break: break-word;
-      margin-bottom: 0.7rem;
-    }
-    .cutinfo-popup-reminder {
-      background: rgba(255, 209, 102, 0.1);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-left: 5px solid var(--amber);
-      border-radius: 12px;
-      padding: 0.72rem 0.95rem;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--amber);
-      line-height: 1.38;
-      margin-bottom: 1.05rem;
+      margin-bottom: 1.1rem;
       text-align: left;
-    }
-    .cutinfo-popup-reminder-title {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #ffffff;
-      margin-bottom: 0.2rem;
     }
     .cutinfo-popup-close {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       border-radius: 11px;
       border: 1.5px solid var(--cyan);
       background: var(--cyan);
       color: #030b1c;
-      font-size: 0.98rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    /* Unlimited Stock Reminder Popup */
-    .unli-popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 14, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 520;
-      padding: 1rem;
-    }
-    .unli-popup-overlay.open { display: flex; }
-    .unli-popup-card {
-      width: 100%;
-      max-width: 420px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.16), transparent 62%),
-        linear-gradient(165deg, #0e183d 0%, #070d24 100%);
-      border: 2px solid var(--amber);
-      border-radius: 18px;
-      padding: 1.4rem 1.25rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 32px rgba(255, 209, 102, 0.25);
-      text-align: center;
-    }
-    .unli-popup-kicker {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-      background: rgba(255, 209, 102, 0.14);
-      border: 1px solid rgba(255, 209, 102, 0.5);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
-    }
-    .unli-popup-card h3 {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 0.65rem;
-    }
-    .unli-popup-body {
-      background: #050814;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--amber);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.45;
-      margin-bottom: 1.1rem;
-      text-align: left;
-    }
-    .unli-popup-close {
-      width: 100%;
-      min-height: 44px;
-      border-radius: 11px;
-      border: 1.5px solid var(--amber);
-      background: var(--amber);
-      color: #180e00;
       font-size: 0.96rem;
       font-weight: 900;
       cursor: pointer;
-    }
-    .unli-popup-close:hover {
-      filter: brightness(1.06);
     }
 
     /* Centered Cart Popup */
@@ -1848,12 +1494,12 @@
     .cart-popup {
       background: #0c142e;
       width: 100%;
-      max-width: 640px;
+      max-width: 620px;
       max-height: 88vh;
       border-radius: 20px;
       display: flex;
       flex-direction: column;
-      padding: 1.3rem;
+      padding: 1.25rem;
       border: 2px solid var(--cyan);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 36px rgba(0, 240, 255, 0.25);
     }
@@ -1862,35 +1508,29 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 0.72rem;
+      padding-bottom: 0.68rem;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
     .cart-header h2 {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       color: #ffffff;
     }
-    .cart-desc {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--cyan);
-      margin-top: 0.45rem;
-    }
     .cart-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
     .clear-all-btn {
       background: rgba(255, 42, 133, 0.16);
       color: #ff85b8;
       border: 1.5px solid var(--pink);
-      min-height: 38px;
-      padding: 0.4rem 0.78rem;
+      min-height: 36px;
+      padding: 0.35rem 0.72rem;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1901,7 +1541,7 @@
     .close-btn {
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       width: 36px;
       height: 36px;
       border-radius: 9px;
@@ -1917,19 +1557,19 @@
     .cart-items {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 0.8rem 0;
-      min-height: 180px;
+      padding: 0.75rem 0;
+      min-height: 150px;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
     .cart-notice {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--amber);
       background: rgba(255, 209, 102, 0.12);
       border: 1px solid var(--amber);
-      padding: 0.65rem 0.9rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 11px;
       display: none;
     }
@@ -1940,14 +1580,22 @@
       border-color: var(--pink);
     }
 
-    /* Per-Item Truck Selector Button Inside Cart Row */
+    .cart-item-summary {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .cart-item-summary.incomplete {
+      color: var(--amber);
+    }
+
     .cart-item-truck-btn {
       min-height: 30px;
-      padding: 0.24rem 0.58rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 8px;
-      border: 1.5px solid rgba(255, 209, 102, 0.7);
-      background: rgba(255, 209, 102, 0.12);
-      color: var(--amber);
+      border: 1.5px solid rgba(0, 240, 255, 0.65);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
       font-size: 0.76rem;
       font-weight: 900;
       cursor: pointer;
@@ -1956,9 +1604,9 @@
       transition: all 0.14s ease;
     }
     .cart-item-truck-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(0, 240, 255, 0.16);
-      color: var(--cyan);
+      border-color: #ffffff;
+      background: var(--cyan);
+      color: #030b1c;
     }
     .cart-item-truck-btn.assigned {
       border-color: rgba(0, 255, 136, 0.65);
@@ -1966,12 +1614,64 @@
       color: var(--emerald);
     }
     .cart-item-truck-btn.missing {
-      border-color: var(--pink);
-      background: rgba(255, 42, 133, 0.22);
-      color: #ff9ec7;
+      border-color: var(--amber);
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--amber);
     }
 
-    /* Compact No-Scroll 3-Image Truck Row Popup Modal */
+    /* Single Truck Bar for ItemShop (1 Truck for up to 100 Items) */
+    .itemshop-truck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #0b132e;
+      border: 1.5px solid rgba(0, 255, 136, 0.45);
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .itemshop-truck-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .itemshop-truck-label.missing {
+      color: var(--amber);
+    }
+    .itemshop-truck-pills {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+    .itemshop-truck-pill {
+      min-height: 28px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .itemshop-truck-pill:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .itemshop-truck-pill.selected {
+      background: var(--emerald);
+      color: #03180e;
+      border-color: #ffffff;
+    }
+    .itemshop-truck-pill:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Truck Editor Modal (Set Count per Truck for Merged Wood Box) */
     .vehicle-modal-overlay {
       position: fixed;
       inset: 0;
@@ -1981,7 +1681,7 @@
       align-items: center;
       justify-content: center;
       z-index: 530;
-      padding: 0.5rem;
+      padding: 0.6rem;
     }
     .vehicle-modal-overlay.open {
       display: flex;
@@ -1990,24 +1690,23 @@
       width: 100%;
       max-width: 620px;
       max-height: 92dvh;
-      overflow: hidden;
+      overflow-y: auto;
       background:
         radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.2), transparent 62%),
         linear-gradient(165deg, #0f193d 0%, #070d24 100%);
       border: 2px solid var(--cyan);
       border-radius: 16px;
-      padding: 0.65rem 0.75rem 0.72rem;
+      padding: 0.75rem 0.85rem;
       box-shadow: 0 22px 56px rgba(0, 0, 0, 0.96), 0 0 32px rgba(0, 240, 255, 0.3);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
     .vehicle-modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      flex: 0 0 auto;
     }
     .vehicle-modal-top h3 {
       font-size: clamp(1rem, 2.2vw, 1.22rem);
@@ -2022,16 +1721,20 @@
       border-radius: 8px;
     }
     .vehicle-alert-banner {
-      font-size: 0.74rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--emerald);
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      border-radius: 9px;
+      padding: 0.36rem 0.6rem;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .vehicle-alert-banner.warn {
       color: var(--amber);
       background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.48);
-      border-radius: 9px;
-      padding: 0.3rem 0.55rem;
-      text-align: center;
-      line-height: 1.2;
-      flex: 0 0 auto;
+      border-color: rgba(255, 209, 102, 0.5);
     }
     .vehicle-target-row {
       display: flex;
@@ -2041,10 +1744,8 @@
       background: rgba(0, 240, 255, 0.12);
       border: 1.5px solid rgba(0, 240, 255, 0.5);
       border-radius: 10px;
-      padding: 0.28rem 0.42rem 0.28rem 0.6rem;
+      padding: 0.32rem 0.45rem 0.32rem 0.65rem;
       min-height: 44px;
-      min-width: 0;
-      flex: 0 0 auto;
     }
     .vehicle-target-thumb {
       width: 38px;
@@ -2060,80 +1761,48 @@
     .vehicle-target-thumb.visible {
       display: block;
     }
-    .vehicle-target-thumb.item-thumb {
-      object-fit: contain;
-      padding: 2px;
-    }
     .vehicle-target-label {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: var(--cyan);
       text-align: left;
       line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       flex: 1 1 auto;
       min-width: 0;
     }
 
-    /* Compact 3-Image Touchable Truck Row */
     .vehicle-three-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.48rem;
+      gap: 0.5rem;
       width: 100%;
-      flex: 0 1 auto;
     }
     .vehicle-touch-card {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.28rem;
-      padding: 0.36rem;
+      gap: 0.35rem;
+      padding: 0.42rem;
       border-radius: 12px;
       border: 2px solid var(--border-strong);
       background:
         radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.14), transparent 70%),
         linear-gradient(165deg, #101c45 0%, #070d24 100%);
       color: #ffffff;
-      cursor: pointer;
-      touch-action: manipulation;
       user-select: none;
       text-align: left;
-      height: 148px;
-      min-height: 0;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
+      min-width: 0;
+      transition: border-color 0.14s ease, box-shadow 0.16s ease;
     }
-    .vehicle-touch-card:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75), 0 0 14px rgba(0, 240, 255, 0.25);
-    }
-    .vehicle-touch-card:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-    .vehicle-touch-card.selected {
+    .vehicle-touch-card.has-count {
       border-color: var(--emerald);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(0, 255, 136, 0.22), transparent 70%),
-        linear-gradient(165deg, #112947 0%, #07162b 100%);
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.34);
-    }
-    .vehicle-touch-card.unavailable,
-    .vehicle-touch-card:disabled {
-      opacity: 0.48;
-      border-color: rgba(255, 42, 133, 0.55);
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
     }
     .vehicle-touch-img-wrap {
       position: relative;
       width: 100%;
-      flex: 1 1 auto;
-      min-height: 76px;
+      height: 76px;
       border-radius: 8px;
       overflow: hidden;
       border: 1.2px solid rgba(255, 255, 255, 0.16);
@@ -2142,9 +1811,6 @@
       align-items: center;
       justify-content: center;
     }
-    .vehicle-touch-card.selected .vehicle-touch-img-wrap {
-      border-color: var(--emerald);
-    }
     .vehicle-touch-img {
       width: 100%;
       height: 100%;
@@ -2152,31 +1818,10 @@
       display: block;
       pointer-events: none;
     }
-    .vehicle-touch-badge {
-      position: absolute;
-      top: 0.25rem;
-      right: 0.25rem;
-      padding: 0.08rem 0.38rem;
-      border-radius: 999px;
-      font-size: 0.56rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: rgba(4, 8, 20, 0.88);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.55);
-      pointer-events: none;
-    }
-    .vehicle-touch-card.selected .vehicle-touch-badge {
-      background: var(--emerald);
-      color: #03180e;
-      border-color: #ffffff;
-    }
     .vehicle-touch-info {
       display: flex;
       flex-direction: column;
-      gap: 0.12rem;
-      flex: 0 0 auto;
+      gap: 0.14rem;
     }
     .vehicle-touch-top {
       display: flex;
@@ -2185,10 +1830,9 @@
       gap: 0.25rem;
     }
     .vehicle-touch-name {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2203,71 +1847,81 @@
       font-size: 0.66rem;
       font-weight: 800;
       color: var(--cyan);
-      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .vehicle-touch-stock.limited {
-      color: var(--amber);
-    }
-    .vehicle-touch-stock.zero {
-      color: #ff85b8;
-    }
+    .vehicle-touch-stock.limited { color: var(--amber); }
+    .vehicle-touch-stock.zero { color: #ff85b8; }
 
-    .vehicle-action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.36rem;
-      flex: 0 0 auto;
+    .truck-count-stepper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.24rem;
+      align-items: center;
     }
-
-    .vehicle-all-btn {
-      width: 100%;
-      min-height: 36px;
-      padding: 0.28rem 0.65rem;
-      border-radius: 9px;
-      border: 1.5px solid var(--cyan);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22) 0%, rgba(0, 120, 255, 0.24) 100%);
-      color: var(--cyan);
-      font-size: 0.8rem;
+    .truck-step-btn {
+      min-height: 28px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      background: #142048;
+      color: #ffffff;
+      font-size: 1rem;
       font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       cursor: pointer;
       touch-action: manipulation;
-      transition: all 0.15s ease;
     }
-    .vehicle-all-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
-      color: #030b1c;
-      border-color: #ffffff;
+    .truck-step-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
-    .vehicle-all-btn:disabled {
-      opacity: 0.35;
+    .truck-step-btn:disabled {
+      opacity: 0.3;
       cursor: not-allowed;
     }
-    .vehicle-all-btn.hidden {
-      display: none;
+    .truck-count-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+    .truck-fill-btn {
+      width: 100%;
+      min-height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .truck-fill-btn:hover:not(:disabled) {
+      background: var(--cyan);
+      color: #030b1c;
+    }
+    .truck-fill-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
     }
 
     .vehicle-confirm-btn {
       width: 100%;
-      min-height: 40px;
-      padding: 0.32rem 0.75rem;
+      min-height: 42px;
+      padding: 0.36rem 0.75rem;
       border-radius: 10px;
       border: 2px solid #b8ffde;
       background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
       color: #03180e;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       cursor: pointer;
       touch-action: manipulation;
-    }
-    .vehicle-confirm-btn:hover:not(:disabled) {
-      filter: brightness(1.07);
     }
     .vehicle-confirm-btn:disabled {
       opacity: 0.4;
@@ -2278,92 +1932,34 @@
     }
 
     @media (max-width: 640px) {
-      .vehicle-modal-overlay {
-        padding: 0.35rem;
-      }
-      .vehicle-modal-card {
-        padding: 0.52rem 0.55rem 0.6rem;
-        gap: 0.36rem;
-        border-radius: 13px;
-        max-height: 94dvh;
-      }
-      .vehicle-modal-top h3 {
-        font-size: 0.96rem;
-      }
-      .vehicle-modal-top .close-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 1.15rem;
-      }
-      .vehicle-alert-banner {
-        font-size: 0.66rem;
-        padding: 0.24rem 0.4rem;
-      }
-      .vehicle-target-row {
-        padding: 0.22rem 0.35rem 0.22rem 0.48rem;
-        gap: 0.42rem;
-        min-height: 38px;
-        border-radius: 8px;
-      }
-      .vehicle-target-thumb {
-        width: 32px;
-        height: 32px;
-        aspect-ratio: 1 / 1;
-        border-radius: 6px;
-      }
-      .vehicle-target-label {
-        font-size: 0.78rem;
-      }
       .vehicle-three-row {
-        gap: 0.32rem;
+        gap: 0.34rem;
       }
       .vehicle-touch-card {
-        height: 126px;
-        padding: 0.26rem;
-        border-radius: 10px;
-        gap: 0.2rem;
+        padding: 0.3rem;
+        gap: 0.24rem;
       }
       .vehicle-touch-img-wrap {
-        min-height: 68px;
-        border-radius: 7px;
-      }
-      .vehicle-touch-badge {
-        top: 0.18rem;
-        right: 0.18rem;
-        padding: 0.06rem 0.28rem;
-        font-size: 0.48rem;
+        height: 62px;
       }
       .vehicle-touch-top {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.04rem;
       }
-      .vehicle-touch-name {
-        font-size: 0.68rem;
-      }
-      .vehicle-touch-price {
-        font-size: 0.66rem;
-      }
-      .vehicle-touch-stock {
-        font-size: 0.56rem;
-      }
-      .vehicle-all-btn {
-        min-height: 34px;
-        font-size: 0.72rem;
-        border-radius: 8px;
-      }
-      .vehicle-confirm-btn {
-        min-height: 38px;
-        font-size: 0.78rem;
-        border-radius: 9px;
-      }
+      .vehicle-touch-name { font-size: 0.7rem; }
+      .vehicle-touch-price { font-size: 0.68rem; }
+      .vehicle-touch-stock { font-size: 0.56rem; }
+      .truck-step-btn { min-height: 26px; font-size: 0.9rem; }
+      .truck-count-val { font-size: 0.8rem; }
+      .truck-fill-btn { font-size: 0.58rem; }
     }
 
     .store-crate-section {
       background: #060b1c;
       border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 0.75rem 0.85rem;
+      border-radius: 13px;
+      padding: 0.65rem 0.75rem;
     }
     .store-crate-section.wood-section {
       border-color: rgba(0, 240, 255, 0.42);
@@ -2376,13 +1972,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-bottom: 0.5rem;
-      margin-bottom: 0.55rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       flex-wrap: wrap;
     }
     .store-crate-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -2394,8 +1990,8 @@
     .store-crate-meta {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.82rem;
+      gap: 0.5rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--muted);
     }
@@ -2403,30 +1999,22 @@
       color: var(--emerald);
       font-weight: 900;
     }
-    .store-crate-empty {
-      color: var(--muted);
-      text-align: center;
-      padding: 0.85rem 0.4rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
 
-    /* Compact Boxed Cart Item: Smaller 1:1 Image (No Name Below), Bigger X, Shorter Height */
+    /* Simple Compact Cart Item with Small Visible Image & No +/- */
     .cart-item {
       position: relative;
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.5rem;
+      gap: 0.55rem;
+      margin-bottom: 0.42rem;
       background: #0b132e;
       border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 2.55rem 0.7rem 0.65rem 0.7rem;
-      min-height: 120px;
+      border-radius: 11px;
+      padding: 0.5rem 0.6rem 0.5rem 2.45rem;
+      min-height: 64px;
       max-width: 100%;
-      overflow: hidden;
     }
     .cart-item:last-child {
       margin-bottom: 0;
@@ -2434,41 +2022,24 @@
     .cart-item-info {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.45rem;
+      gap: 0.24rem;
       flex: 1 1 auto;
       min-width: 0;
     }
-    .cart-item-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      background: #060b1d;
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      border-radius: 9px;
-      padding: 0.35rem 0.5rem;
-      min-width: 0;
-    }
     .cart-item h4 {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       color: #ffffff;
-      margin-bottom: 0.1rem;
     }
     .cart-item-price {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--emerald);
-    }
-    .cart-item-middle-truck {
-      display: flex;
-      align-items: center;
-      margin: 0.1rem 0;
     }
     .cart-item-actions {
       display: flex;
       align-items: center;
-      gap: 0.38rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
     .cart-item-media {
@@ -2476,150 +2047,102 @@
       align-items: center;
       justify-content: center;
       flex: 0 0 auto;
-      width: auto;
-      height: auto;
-      margin-left: auto;
       background: #060b1d;
       border: 1.5px solid rgba(0, 240, 255, 0.42);
-      border-radius: 11px;
-      padding: 0.25rem;
-    }
-    .cart-item-media .cart-media-name {
-      display: none;
+      border-radius: 8px;
+      padding: 2px;
     }
     .cart-item .cart-mini-thumb,
     .cart-mini-thumb {
-      width: 136px;
-      height: 136px;
-      min-width: 136px;
-      max-width: 136px;
-      min-height: 136px;
-      max-height: 136px;
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      max-width: 56px;
+      min-height: 56px;
+      max-height: 56px;
       aspect-ratio: 1 / 1;
-      border-radius: 9px;
+      border-radius: 6px;
       object-fit: cover;
-      border: 1.5px solid rgba(0, 240, 255, 0.5);
       background: #050918;
-      flex: 0 0 auto;
       display: block;
     }
     .cart-mini-thumb.item-thumb {
       object-fit: contain;
-      padding: 4px;
-    }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.32rem;
-    }
-    .qty-controls button {
-      min-width: 34px;
-      height: 34px;
-      cursor: pointer;
-      font-weight: 900;
-      font-size: 1.08rem;
-      border: 1.5px solid var(--border-strong);
-      background: #131e42;
-      border-radius: 8px;
-      color: #ffffff;
-    }
-    .qty-controls button:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-    .qty-controls span {
-      min-width: 22px;
-      text-align: center;
-      font-size: 0.96rem;
-      font-weight: 900;
+      padding: 2px;
     }
     .remove-item-btn {
       position: absolute;
-      top: 0.4rem;
+      top: 50%;
       left: 0.4rem;
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      min-height: 32px;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
       padding: 0 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem !important;
+      font-size: 1.05rem !important;
       font-weight: 900 !important;
       line-height: 1 !important;
-      border-radius: 8px !important;
+      border-radius: 7px !important;
       background: rgba(255, 42, 133, 0.18) !important;
       color: #ff85b8 !important;
       border: 1.5px solid var(--pink) !important;
-      margin-left: 0 !important;
-      z-index: 2;
+      cursor: pointer;
     }
     .remove-item-btn:hover {
       background: var(--pink) !important;
       color: #ffffff !important;
     }
 
-    /* Pad / Tablet */
     @media (max-width: 1024px) {
-      .cart-item {
-        min-height: 124px;
-        padding: 2.45rem 0.65rem 0.6rem 0.65rem;
-      }
       .cart-item .cart-mini-thumb,
       .cart-mini-thumb {
-        width: 112px;
-        height: 112px;
-        min-width: 112px;
-        max-width: 112px;
-        min-height: 112px;
-        max-height: 112px;
-        border-radius: 8px;
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        max-width: 50px;
+        min-height: 50px;
+        max-height: 50px;
       }
     }
 
-    /* Mobile & Landscape Phones (84px Image) */
-    @media (max-width: 920px) and (max-height: 540px),
-           (max-width: 640px) {
+    @media (max-width: 640px) {
       .cart-item {
-        gap: 0.45rem;
-        padding: 2.35rem 0.55rem 0.55rem 0.55rem;
-        min-height: 104px;
-      }
-      .cart-item-media {
-        padding: 0.22rem;
-        border-radius: 9px;
+        padding: 0.45rem 0.5rem 0.45rem 2.2rem;
+        min-height: 56px;
       }
       .cart-item .cart-mini-thumb,
       .cart-mini-thumb {
-        width: 84px;
-        height: 84px;
-        min-width: 84px;
-        max-width: 84px;
-        min-height: 84px;
-        max-height: 84px;
-        border-radius: 7px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        max-width: 44px;
+        min-height: 44px;
+        max-height: 44px;
       }
       .remove-item-btn {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-        min-height: 30px;
-        font-size: 1.08rem !important;
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        min-height: 26px;
+        left: 0.35rem;
       }
     }
 
     .cart-footer {
       border-top: 1px solid var(--border-strong);
-      padding-top: 0.9rem;
+      padding-top: 0.85rem;
     }
     .total-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
     .total-row span:last-child {
       color: var(--emerald);
@@ -2627,13 +2150,13 @@
     }
     .checkout-btn {
       width: 100%;
-      min-height: 52px;
-      padding: 0.85rem 1.2rem;
+      min-height: 50px;
+      padding: 0.82rem 1.2rem;
       background: linear-gradient(135deg, #00ff88 0%, #00c86b 100%);
       color: #03180e;
       border: 2px solid #b8ffde;
       border-radius: 13px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -2644,7 +2167,7 @@
       filter: brightness(1.07);
     }
 
-    /* Modals (Tutorial, Receipt) */
+    /* Modals (Receipt) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -2666,18 +2189,6 @@
       border: 1.5px solid var(--cyan);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
     }
-    .modal-box.tutorial-modal-box {
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    .modal-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.45rem;
-    }
     .modal-box h3 {
       font-size: 1.22rem;
       font-weight: 900;
@@ -2690,53 +2201,6 @@
       margin-bottom: 0.85rem;
     }
 
-    .tutorial-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1.05rem;
-    }
-    .tutorial-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      background: #070c1f;
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 0.7rem 0.8rem;
-    }
-    .tutorial-step-badge {
-      flex: 0 0 auto;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--cyan-dim);
-      border: 1.5px solid var(--cyan);
-      color: var(--cyan);
-      font-size: 0.82rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-    .tutorial-item-content h4 {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 0.16rem;
-    }
-    .tutorial-item-content p {
-      font-size: 0.83rem;
-      color: #cbd5e1;
-      line-height: 1.38;
-      margin-bottom: 0;
-    }
-    .tutorial-item-content strong {
-      color: var(--emerald);
-    }
-
     .autoclose-note {
       font-size: 0.82rem;
       font-weight: 800;
@@ -2745,7 +2209,7 @@
     }
     .receipt-preview {
       width: 100%;
-      height: 165px;
+      height: 175px;
       background: #050814;
       border: 1.5px solid var(--border-strong);
       border-radius: 10px;
@@ -2757,7 +2221,6 @@
       color: var(--emerald);
     }
 
-    /* Receipt Item Thumbnails on Right Side */
     .receipt-visual-box {
       background: #050814;
       border: 1px solid var(--border-strong);
@@ -2864,11 +2327,11 @@
 <body>
 
   <script>
-    // TRUCK STOCK CONFIG: leave blank ("") for unlimited stock, or put a number (e.g. "3", "0")
+    // TRUCKLOAD STOCK CONFIG: leave blank ("") for unlimited stock, or put a number (e.g. "3", "0")
     const TRUCK_STOCK = {
       "Random": "",
       "Black":  "",
-      "Pink":   "3"
+      "Pink":   "30"
     };
 
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
@@ -2901,156 +2364,152 @@
       "Elm":         ["", ""],
       "Oak":         ["", ""]
     };
+
+    // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") to use default plankImg
+    const CUT_IMAGES = {
+      "Phantom":     ["", ""],
+      "Sinister":    ["", ""],
+      "Spooky":      ["", ""],
+      "Blue Spruce": ["", ""],
+      "Maple":       ["", ""],
+      "Frost":       ["", ""],
+      "Cavecrawler": ["", ""],
+      "Gold":        ["Image/gold1x1cut.jpg", "Image/golduncut.jpg"],
+      "Zombie":      ["", ""],
+      "Volcano":     ["", ""],
+      "Palm":        ["", ""],
+      "Snowglow":    ["", ""],
+      "Koa":         ["", ""],
+      "Walnut":      ["", ""],
+      "Fir":         ["", ""],
+      "Pine":        ["", ""],
+      "Birch":       ["", ""],
+      "Cherry":      ["", ""],
+      "Elm":         ["", ""],
+      "Oak":         ["", ""]
+    };
   </script>
 
   <header>
     <div class="header-left">
       <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CART (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
-      <div class="logo">🪵 Sarm's <span class="logo-badge">LT2</span></div>
-
-      <div class="header-cut-dock" id="side-cut-panel" data-cut="" role="switch" aria-checked="false" aria-label="Switch Cut Type" tabindex="0" onclick="toggleGlobalCut()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGlobalCut();}">
-        <div class="cut-dock-label">
-          <span class="cut-dock-title">Cut</span>
-          <span class="cut-dock-status" id="cut-status">Tap to switch</span>
-        </div>
-        <div class="cut-switch-track">
-          <div class="cut-switch-thumb" id="cut-switch-thumb"></div>
-          <span class="cut-switch-opt" id="cut-opt-1x1Cut">1x1Cut</span>
-          <span class="cut-switch-opt" id="cut-opt-Uncut">Uncut</span>
-        </div>
-      </div>
+      <div class="logo">🪵 SARM'S <span class="logo-badge">LT2</span></div>
     </div>
 
     <div class="header-center">
-      <button type="button" class="itemshop-center-btn" id="store-mode-btn" onclick="toggleStoreMode()">ItemShop</button>
+      <button type="button" class="itemshop-center-btn" id="store-mode-btn" onclick="toggleStoreMode()">ITEMSHOP</button>
     </div>
 
     <div class="header-right">
       <div class="header-total-badge" id="header-total-badge">
-        <span class="total-label">Total</span>
+        <span class="total-label">TOTAL</span>
         <span class="total-amount" id="header-total">$0</span>
       </div>
-      <button type="button" class="nav-btn" onclick="openTutorialModal()">Tutorial</button>
     </div>
   </header>
 
-  <!-- Cut Selection Popup (Slides Directly Into Cut Switch) -->
-  <div class="cut-popup-overlay" id="cut-popup-overlay" onclick="if(event.target === this) closeCutPopup()">
-    <div class="cut-popup-card" id="cut-popup-card" onclick="event.stopPropagation()">
-      <span class="cut-popup-kicker">Cut Selection</span>
-      <h3>Choose Your Cut</h3>
-      <p>Pick a cut below.</p>
-      <div class="cut-popup-choices">
-        <button type="button" class="cut-choice-btn" id="popup-cut-1x1Cut" onclick="chooseCutFromPopup('1x1Cut')">
-          <span>1x1Cut</span>
-          <small>Base price</small>
-        </button>
-        <button type="button" class="cut-choice-btn" id="popup-cut-Uncut" onclick="chooseCutFromPopup('Uncut')">
-          <span>Uncut</span>
-          <small>3x base price</small>
-        </button>
-      </div>
-      <button type="button" class="cut-popup-dismiss" onclick="closeCutPopup()">Browse Without Selecting</button>
-    </div>
-  </div>
-
-  <!-- Unlimited Stock Reminder Popup (Shown Once Per Session) -->
-  <div class="unli-popup-overlay" id="unli-popup-overlay" onclick="if(event.target === this) closeUnliPopup()">
-    <div class="unli-popup-card" onclick="event.stopPropagation()">
-      <span class="unli-popup-kicker" id="unli-popup-cut-tag">REMINDER</span>
-      <h3>Reminder</h3>
-      <div class="unli-popup-body">
-        Unlimited Stock means i don't currently have the wood you choose.
-      </div>
-      <button type="button" class="unli-popup-close" onclick="closeUnliPopup()">Got It</button>
-    </div>
-  </div>
-
-  <!-- Full View Wood Image Modal -->
+  <!-- Full View Wood Image Modal (Main + 2 Extra Images per Wood) -->
   <div class="wood-zoom-overlay" id="wood-zoom-modal" onclick="if(event.target === this) closeWoodZoomModal()">
     <div class="wood-zoom-card" onclick="event.stopPropagation()">
       <div class="wood-zoom-top">
         <div class="wood-zoom-title-group">
-          <h3 id="wood-zoom-title">Wood Name</h3>
-          <span class="condition-badge" id="wood-zoom-tag">Common</span>
+          <h3 id="wood-zoom-title">WOOD NAME</h3>
+          <span class="condition-badge" id="wood-zoom-tag">COMMON</span>
         </div>
         <button type="button" class="close-btn" onclick="closeWoodZoomModal()" aria-label="Close full view">&times;</button>
       </div>
       <div class="wood-zoom-stage">
         <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="">
       </div>
+      <div class="wood-zoom-thumbs">
+        <button type="button" class="wood-zoom-thumb-btn active" id="zoom-slot-btn-0" onclick="selectZoomImageSlot(0)">MAIN IMAGE</button>
+        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-1" onclick="selectZoomImageSlot(1)">EXTRA IMAGE 1</button>
+        <button type="button" class="wood-zoom-thumb-btn" id="zoom-slot-btn-2" onclick="selectZoomImageSlot(2)">EXTRA IMAGE 2</button>
+      </div>
       <div class="wood-zoom-meta">
-        <span class="wood-zoom-cut" id="wood-zoom-cut">1x1Cut</span>
+        <span class="wood-zoom-cut" id="wood-zoom-cut">1X1CUT</span>
         <span class="wood-zoom-price" id="wood-zoom-price">$0</span>
       </div>
     </div>
   </div>
 
-  <!-- Compact No-Scroll 3-Image Truck Row Popup Modal -->
+  <!-- Truck Editor Modal (Set Count per Truck for Merged Wood Box) -->
   <div class="vehicle-modal-overlay" id="vehicle-modal" onclick="if(event.target === this) closeVehicleModal()">
     <div class="vehicle-modal-card" onclick="event.stopPropagation()">
       <div class="vehicle-modal-top">
-        <h3>Tap a Truck Image</h3>
-        <button type="button" class="close-btn" onclick="closeVehicleModal()" aria-label="Close vehicle selector">&times;</button>
+        <h3>TRUCK EDITOR (1 WOOD = 1 TRUCK)</h3>
+        <button type="button" class="close-btn" onclick="closeVehicleModal()" aria-label="Close truck editor">&times;</button>
       </div>
 
       <div class="vehicle-alert-banner" id="vehicle-alert-banner">
-        Tap any of the 3 truck images below to select your truck.
+        ASSIGNED: 0 / 0 · REMAINING: 0
       </div>
 
       <div class="vehicle-target-row">
-        <span class="vehicle-target-label" id="vehicle-target-label">Item</span>
+        <span class="vehicle-target-label" id="vehicle-target-label">WOOD BOX</span>
         <img class="vehicle-target-thumb" id="vehicle-target-thumb" src="" alt="">
       </div>
 
       <div class="vehicle-three-row" id="vehicle-three-row">
-        <button type="button" class="vehicle-touch-card" id="vehicle-card-0" onclick="pickVehicleCard(0)" aria-label="Select RandomTruck">
+        <div class="vehicle-touch-card" id="vehicle-card-0">
           <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-0" src="" alt="RandomTruck">
-            <span class="vehicle-touch-badge" id="vehicle-card-badge-0">Tap</span>
+            <img class="vehicle-touch-img" id="vehicle-card-img-0" src="" alt="Random Truck">
           </div>
           <div class="vehicle-touch-info">
             <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-0">RandomTruck</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-0">Free</span>
+              <span class="vehicle-touch-name" id="vehicle-card-name-0">RANDOM</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-0">FREE</span>
             </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-0">Unlimited</span>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-0">UNLIMITED</span>
           </div>
-        </button>
+          <div class="truck-count-stepper">
+            <button type="button" class="truck-step-btn" id="truck-minus-0" onclick="stepTruckSplitCount('Random', -1)">−</button>
+            <span class="truck-count-val" id="truck-count-0">0</span>
+            <button type="button" class="truck-step-btn" id="truck-plus-0" onclick="stepTruckSplitCount('Random', 1)">+</button>
+          </div>
+          <button type="button" class="truck-fill-btn" id="truck-fill-0" onclick="fillTruckSplit('Random')">ALL HERE</button>
+        </div>
 
-        <button type="button" class="vehicle-touch-card" id="vehicle-card-1" onclick="pickVehicleCard(1)" aria-label="Select BlackTruck">
+        <div class="vehicle-touch-card" id="vehicle-card-1">
           <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-1" src="" alt="BlackTruck">
-            <span class="vehicle-touch-badge" id="vehicle-card-badge-1">Tap</span>
+            <img class="vehicle-touch-img" id="vehicle-card-img-1" src="" alt="Black Truck">
           </div>
           <div class="vehicle-touch-info">
             <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-1">BlackTruck</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-1">150k</span>
+              <span class="vehicle-touch-name" id="vehicle-card-name-1">BLACK</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-1">150K</span>
             </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-1">Unlimited</span>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-1">UNLIMITED</span>
           </div>
-        </button>
+          <div class="truck-count-stepper">
+            <button type="button" class="truck-step-btn" id="truck-minus-1" onclick="stepTruckSplitCount('Black', -1)">−</button>
+            <span class="truck-count-val" id="truck-count-1">0</span>
+            <button type="button" class="truck-step-btn" id="truck-plus-1" onclick="stepTruckSplitCount('Black', 1)">+</button>
+          </div>
+          <button type="button" class="truck-fill-btn" id="truck-fill-1" onclick="fillTruckSplit('Black')">ALL HERE</button>
+        </div>
 
-        <button type="button" class="vehicle-touch-card" id="vehicle-card-2" onclick="pickVehicleCard(2)" aria-label="Select PinkTruck">
+        <div class="vehicle-touch-card" id="vehicle-card-2">
           <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-2" src="" alt="PinkTruck">
-            <span class="vehicle-touch-badge" id="vehicle-card-badge-2">Tap</span>
+            <img class="vehicle-touch-img" id="vehicle-card-img-2" src="" alt="Pink Truck">
           </div>
           <div class="vehicle-touch-info">
             <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-2">PinkTruck</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-2">300k</span>
+              <span class="vehicle-touch-name" id="vehicle-card-name-2">PINK</span>
+              <span class="vehicle-touch-price" id="vehicle-card-price-2">300K</span>
             </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-2">Unlimited</span>
+            <span class="vehicle-touch-stock" id="vehicle-card-stock-2">UNLIMITED</span>
           </div>
-        </button>
+          <div class="truck-count-stepper">
+            <button type="button" class="truck-step-btn" id="truck-minus-2" onclick="stepTruckSplitCount('Pink', -1)">−</button>
+            <span class="truck-count-val" id="truck-count-2">0</span>
+            <button type="button" class="truck-step-btn" id="truck-plus-2" onclick="stepTruckSplitCount('Pink', 1)">+</button>
+          </div>
+          <button type="button" class="truck-fill-btn" id="truck-fill-2" onclick="fillTruckSplit('Pink')">ALL HERE</button>
+        </div>
       </div>
 
-      <div class="vehicle-action-stack">
-        <button type="button" class="vehicle-all-btn hidden" id="vehicle-all-btn" onclick="applyTruckToAllItems()">All</button>
-        <button type="button" class="vehicle-confirm-btn" id="vehicle-confirm-btn" onclick="confirmVehicleSelection()">Select Truck</button>
-      </div>
+      <button type="button" class="vehicle-confirm-btn" id="vehicle-confirm-btn" onclick="confirmVehicleSelection()">SAVE TRUCKS</button>
     </div>
   </div>
 
@@ -3058,25 +2517,25 @@
     <section class="command-deck">
       <div class="banner-bar">
         <div class="banner-text">
-          <h1 id="banner-title">Sarm's <span>Wood Store</span></h1>
-          <p id="banner-subtitle">you can always switch cut at the top right anytime,Browse the store and Add to Cart,get your reciept on<strong>Cart</strong>,paste your order on <strong>My Post</strong>.</p>
+          <h1 id="banner-title">SARM'S <span>WOOD STORE</span></h1>
+          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX · 1 WOOD = 1 TRUCKLOAD (MAX 10 WOOD).</p>
         </div>
       </div>
 
       <div class="filter-strip">
         <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
         <div class="filters" id="wood-filters">
-          <button class="filter-btn active" onclick="setFilter('All', this)">All (20)</button>
-          <button class="filter-btn" onclick="setFilter('Common', this)">Common</button>
-          <button class="filter-btn" onclick="setFilter('Rare', this)">Rare</button>
-          <button class="filter-btn" onclick="setFilter('Unique', this)">Unique</button>
-          <button class="filter-btn" onclick="setFilter('Seasonal', this)">Seasonal</button>
+          <button class="filter-btn active" onclick="setFilter('All', this)">ALL (20)</button>
+          <button class="filter-btn" onclick="setFilter('Common', this)">COMMON</button>
+          <button class="filter-btn" onclick="setFilter('Rare', this)">RARE</button>
+          <button class="filter-btn" onclick="setFilter('Unique', this)">UNIQUE</button>
+          <button class="filter-btn" onclick="setFilter('Seasonal', this)">SEASONAL</button>
         </div>
         <div class="filters hidden" id="item-filters">
-          <button class="filter-btn active" data-item-cat="All" onclick="setItemCategory('All', this)">All</button>
-          <button class="filter-btn" data-item-cat="Gift" onclick="setItemCategory('Gift', this)">Gift</button>
-          <button class="filter-btn" data-item-cat="Box" onclick="setItemCategory('Box', this)">Box</button>
-          <button class="filter-btn" data-item-cat="Loose" onclick="setItemCategory('Loose', this)">Loose</button>
+          <button class="filter-btn active" data-item-cat="All" onclick="setItemCategory('All', this)">ALL</button>
+          <button class="filter-btn" data-item-cat="Gift" onclick="setItemCategory('Gift', this)">GIFT</button>
+          <button class="filter-btn" data-item-cat="Box" onclick="setItemCategory('Box', this)">BOX</button>
+          <button class="filter-btn" data-item-cat="Loose" onclick="setItemCategory('Loose', this)">LOOSE</button>
         </div>
       </div>
     </section>
@@ -3086,64 +2545,12 @@
     </main>
   </div>
 
-  <!-- Cut Info Modal -->
+  <!-- Cut Info Modal (Description Only) -->
   <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
     <div class="cutinfo-popup" onclick="event.stopPropagation()">
-      <div class="cutinfo-popup-header" id="cutinfo-popup-header">1x1Cut Information</div>
-      <h3 id="cutinfo-popup-title">Wood Name</h3>
-      <div class="cutinfo-popup-img-wrap">
-        <img class="cutinfo-popup-img" id="cutinfo-popup-img" src="" alt="" style="display:none;">
-      </div>
+      <h3 id="cutinfo-popup-title">WOOD NAME</h3>
       <div class="cutinfo-popup-spec" id="cutinfo-popup-spec"></div>
-      <div class="cutinfo-popup-reminder">
-        <span class="cutinfo-popup-reminder-title">Reminder</span>
-        This image is for Reference ONLY, and please read the wood cutinfo above this.
-      </div>
-      <button type="button" class="cutinfo-popup-close" onclick="closeCutInfoModal()">Close</button>
-    </div>
-  </div>
-
-  <!-- Tutorial Modal -->
-  <div class="modal-overlay" id="tutorial-modal" onclick="if(event.target === this) closeTutorialModal()">
-    <div class="modal-box tutorial-modal-box">
-      <div class="modal-header-row">
-        <h3>How to Order</h3>
-        <button type="button" class="close-btn" onclick="closeTutorialModal()">&times;</button>
-      </div>
-      <p>Quick steps to pick your items and send your order.</p>
-      <ul class="tutorial-list">
-        <li class="tutorial-item">
-          <span class="tutorial-step-badge">1</span>
-          <div class="tutorial-item-content">
-            <h4>Pick 1x1Cut or Uncut (Wood Store)</h4>
-            <p>Use the <strong>Cut</strong> switch at the top right anytime. <strong>Uncut</strong> is 3x the base price.</p>
-          </div>
-        </li>
-        <li class="tutorial-item">
-          <span class="tutorial-step-badge">2</span>
-          <div class="tutorial-item-content">
-            <h4>Switch Shops &amp; Find What You Want</h4>
-            <p>Tap <strong>ItemShop</strong> in the middle to switch between wood and items. Search by name or tap a category tab.</p>
-          </div>
-        </li>
-        <li class="tutorial-item">
-          <span class="tutorial-step-badge">3</span>
-          <div class="tutorial-item-content">
-            <h4>Add to Your Cart</h4>
-            <p>Edit the number or tap <strong>+</strong> / <strong>−</strong> on wood cards, or pick <strong>Gift</strong>, <strong>Box</strong>, or <strong>Loose</strong>, edit the number or tap <strong>+</strong> / <strong>−</strong> on items. Limits: <strong>10</strong> wood, <strong>100</strong> items.</p>
-          </div>
-        </li>
-        <li class="tutorial-item">
-          <span class="tutorial-step-badge">4</span>
-          <div class="tutorial-item-content">
-            <h4>Tap a Truck Image &amp; Copy Manually</h4>
-            <p>Pick a truck for your cart items, edit your cart freely, then tap <strong>Copy Order</strong> inside <strong>CART</strong> to get your receipt.</p>
-          </div>
-        </li>
-      </ul>
-      <div class="modal-actions">
-        <button type="button" class="btn-close-modal" onclick="closeTutorialModal()">Got It</button>
-      </div>
+      <button type="button" class="cutinfo-popup-close" onclick="closeCutInfoModal()">CLOSE</button>
     </div>
   </div>
 
@@ -3153,42 +2560,45 @@
       <div class="cart-header">
         <h2>CART</h2>
         <div class="cart-header-actions">
-          <button class="clear-all-btn" onclick="clearAllCart()">Clear All</button>
+          <button class="clear-all-btn" onclick="clearAllCart()">CLEAR ALL</button>
           <button class="close-btn" onclick="toggleCart()">&times;</button>
         </div>
       </div>
-      <p class="cart-desc">the two shops cart is combined together · tap a truck image per item or when ordering.</p>
       <div class="cart-items" id="cart-items">
-        <div class="cart-notice" id="cart-notice">please choose cut options</div>
+        <div class="cart-notice" id="cart-notice">SELECT 1X1CUT OR UNCUT FIRST</div>
 
-        <div class="store-crate-section wood-section">
+        <div class="store-crate-section wood-section" id="wood-crate-section">
           <div class="store-crate-head">
-            <span class="store-crate-title">🪵 Wood Cart (<span id="wood-crate-count">0</span>/<span id="wood-crate-max">10</span>)</span>
+            <span class="store-crate-title">🪵 WOOD (<span id="wood-crate-count">0</span>/<span id="wood-crate-max">10</span>)</span>
             <div class="store-crate-meta">
               <span class="store-crate-sub" id="wood-crate-subtotal">$0</span>
-              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('wood')">Clear Wood</button>
+              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('wood')">CLEAR WOOD</button>
             </div>
           </div>
           <div id="wood-crate-list"></div>
         </div>
 
-        <div class="store-crate-section item-section">
+        <div class="store-crate-section item-section" id="item-crate-section">
           <div class="store-crate-head">
-            <span class="store-crate-title">🎁 ItemShop Cart (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
+            <span class="store-crate-title">🎁 ITEMSHOP (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
             <div class="store-crate-meta">
               <span class="store-crate-sub" id="item-crate-subtotal">$0</span>
-              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">Clear Items</button>
+              <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">CLEAR ITEMS</button>
             </div>
+          </div>
+          <div class="itemshop-truck-bar" id="itemshop-truck-bar">
+            <span class="itemshop-truck-label" id="itemshop-truck-label">1 TRUCK FOR ITEMS: PICK ONE</span>
+            <div class="itemshop-truck-pills" id="itemshop-truck-pills"></div>
           </div>
           <div id="item-crate-list"></div>
         </div>
       </div>
       <div class="cart-footer">
         <div class="total-row">
-          <span>Total:</span>
+          <span>TOTAL:</span>
           <span id="cart-total">$0</span>
         </div>
-        <button class="checkout-btn" onclick="generateOrder()">Copy Order</button>
+        <button class="checkout-btn" onclick="generateOrder()">COPY ORDER</button>
       </div>
     </div>
   </div>
@@ -3196,14 +2606,14 @@
   <!-- Receipt Modal (Manual Copy Only) -->
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
-      <h3>Order Receipt</h3>
-      <p>Tap <strong>Copy Order</strong> below, then paste on <strong>My Post</strong>:</p>
-      <div class="autoclose-note" id="autoclose-countdown">Manual copy enabled · ready to copy</div>
+      <h3>ORDER RECEIPT</h3>
+      <p>TAP <strong>COPY ORDER</strong> BELOW, THEN PASTE ON <strong>MY POST</strong>:</p>
+      <div class="autoclose-note" id="autoclose-countdown">READY TO COPY</div>
       <div class="receipt-visual-box" id="receipt-visual-box"></div>
       <textarea id="receipt-text" class="receipt-preview" readonly onclick="this.select()"></textarea>
       <div class="modal-actions">
-        <button id="copy-btn" class="btn-copy-primary" onclick="copyReceiptManually()">Copy Order</button>
-        <button class="btn-close-modal" onclick="closeStoreNow()">Close Now</button>
+        <button id="copy-btn" class="btn-copy-primary" onclick="copyReceiptManually()">COPY ORDER</button>
+        <button class="btn-close-modal" onclick="closeStoreNow()">CLOSE NOW</button>
       </div>
     </div>
   </div>
@@ -3237,49 +2647,44 @@
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
 
-    // 3 Truck Images: RandomTruck (0), BlackTruck (1), PinkTruck (2)
+    // 3 Truckload Options: Random (0), Black (1), Pink (2)
     const VEHICLE_SLIDES = [
-      { key: "Random", label: "RandomTruck", price: 0,      priceLabel: "Free", image: "Image/randomtruck.jpg" },
-      { key: "Black",  label: "BlackTruck",  price: 150000, priceLabel: "150k", image: "Image/blacktruck.jpg" },
-      { key: "Pink",   label: "PinkTruck",   price: 300000, priceLabel: "300k", image: "Image/pinktruck.jpg" }
+      { key: "Random", label: "RANDOM", receiptTag: "__RT.__", price: 0,      priceLabel: "FREE", image: "Image/randomtruck.jpg" },
+      { key: "Black",  label: "BLACK",  receiptTag: "__BT.__", price: 150000, priceLabel: "150K", image: "Image/blacktruck.jpg" },
+      { key: "Pink",   label: "PINK",   receiptTag: "__PT.__", price: 300000, priceLabel: "300K", image: "Image/pinktruck.jpg" }
     ];
 
-    const NA_WOODS = ["Cavecrawler", "Snowglow","Maple"];
+    const NA_WOODS = ["Cavecrawler", "Snowglow", "Maple"];
     const NA_WOOD_CUTS = [];
 
     const MAX_WOOD_PER_PERSON = 10;
     const MAX_ITEM_PER_PERSON = 100;
     const UNCUT_MULTIPLIER = 3;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
-    const UNLI_POPUP_SESSION_KEY = "sarms_wood_store_unli_popup_shown";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    const CUT_REF_IMAGES = {
-      "1x1Cut": "",
-      "Uncut": ""
-    };
-
+    // Each wood has plankImg (main image) + extraImg1 + extraImg2
     const products = [
-      { key: "Phantom", name: "Phantom Wood", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced manually by 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Sinister", name: "Sinister Wood", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Spooky", name: "Spooky Wood", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Blue Spruce", name: "Blue Spruce Wood", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Maple", name: "Maple Wood", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
-      { key: "Frost", name: "Frost Wood", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" },
-      { key: "Cavecrawler", name: "Cavecrawler Wood", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Gold", name: "Gold Wood", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", img1x1: "Image/gold1x1cut.jpg", imgUncut: "Image/golduncut.jpg", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
-      { key: "Zombie", name: "Zombie Wood", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 6stud" },
-      { key: "Volcano", name: "Volcano Wood", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 10stud" },
-      { key: "Palm", name: "Palm Wood", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 6stud,a maximum of 14stud" },
-      { key: "Snowglow", name: "Snowglow Wood", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 4stud,a maximum of 8stud" },
-      { key: "Koa", name: "Koa Wood", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 14stud" },
-      { key: "Walnut", name: "Walnut Wood", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 5stud,a maximum of 12stud" },
-      { key: "Fir", name: "Fir Wood", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 10stud" },
-      { key: "Pine", name: "Pine Wood", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 10stud,a maximum of 15stud" },
-      { key: "Birch", name: "Birch Wood", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 8stud" },
-      { key: "Cherry", name: "Cherry Wood", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 5stud" },
-      { key: "Elm", name: "Elm Wood", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 8stud,a maximum of 15stud" },
-      { key: "Oak", name: "Oak Wood", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", img1x1: "", imgUncut: "", desc1x1: "Sliced Using a ChopSaw and Sawmilled at 1.8x2", descUncut: "Its Max Sawmilled(2.6x3) and a Minimum height you can get is by 3.2stud,a maximum of 4stud" }
+      { key: "Phantom", name: "Phantom", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED MANUALLY BY 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Spooky", name: "Spooky", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Blue Spruce", name: "Blue Spruce", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Maple", name: "Maple", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
+      { key: "Frost", name: "Frost", tag: "Rare", price: 150000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" },
+      { key: "Cavecrawler", name: "Cavecrawler", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Gold", name: "Gold", tag: "Rare", price: 150000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", extraImg1: "Image/gold1x1cut.jpg", extraImg2: "Image/golduncut.jpg", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
+      { key: "Zombie", name: "Zombie", tag: "Rare", price: 150000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 6 STUD" },
+      { key: "Volcano", name: "Volcano", tag: "Common", price: 100000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
+      { key: "Palm", name: "Palm", tag: "Rare", price: 150000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 6 STUD, MAX 14 STUD" },
+      { key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 4 STUD, MAX 8 STUD" },
+      { key: "Koa", name: "Koa", tag: "Rare", price: 200000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 14 STUD" },
+      { key: "Walnut", name: "Walnut", tag: "Rare", price: 150000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 12 STUD" },
+      { key: "Fir", name: "Fir", tag: "Common", price: 200000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
+      { key: "Pine", name: "Pine", tag: "Common", price: 100000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 10 STUD, MAX 15 STUD" },
+      { key: "Birch", name: "Birch", tag: "Common", price: 150000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 8 STUD" },
+      { key: "Cherry", name: "Cherry", tag: "Common", price: 100000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 5 STUD" },
+      { key: "Elm", name: "Elm", tag: "Common", price: 100000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 8 STUD, MAX 15 STUD" },
+      { key: "Oak", name: "Oak", tag: "Common", price: 150000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", extraImg1: "", extraImg2: "", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 4 STUD" }
     ];
 
     const TAG_CLASSES = {
@@ -3292,50 +2697,94 @@
     let activeStore = 'wood'; // 'wood' or 'item'
     let currentFilter = 'All';
     let currentItemCategory = 'All'; // 'All' | 'Gift' | 'Box' | 'Loose'
-    let selectedCut = '';
-    let activeVehicleTarget = null; // { storeType, cartKey }
-    let openedFromCheckout = false;
-    let allTruckApplied = false;
-    let activeVehicleSlideIndex = 0; // 0 = RandomTruck, 1 = BlackTruck, 2 = PinkTruck
-    let cutSlideTimer = null;
+    let selectedWoodCuts = {}; // Required per-woodbox cut selection: { [woodKey]: '1x1Cut' | 'Uncut' }
+    let activeEditorCartKey = '';
+    let draftTruckSplit = { Random: 0, Black: 0, Pink: 0 };
+    let itemShopTruckKey = ''; // Single truck for the entire ItemShop batch (up to 100 items)
+    let itemShopTruckAlert = false;
     let selectedItemOptions = {};
     let itemDraftQty = {};
     let itemEntryErrors = {};
     let woodDraftQty = {};
+    // Merged wood boxes: { cartKey, key, name, image, cut, price, maxStock, qty, trucks: { Random, Black, Pink }, needsTruckAlert: boolean }
     let woodCrate = [];
+    // ItemShop crate stays separate on MAX_ITEM_PER_PERSON = 100 with 1 truck for the batch
     let itemCrate = [];
-    let unliPopupShownThisSession = false;
     let woodZoomCloseTimer = null;
     let woodZoomOpenRaf = null;
     let activeZoomedWoodKey = '';
+    let activeZoomSlotIndex = 0;
 
-    try {
-      if (sessionStorage.getItem(UNLI_POPUP_SESSION_KEY) === '1') {
-        unliPopupShownThisSession = true;
+    function getWoodCutImage(product, cut = "") {
+      if (!product) return "";
+      const pair = CUT_IMAGES[product.key];
+      if (Array.isArray(pair)) {
+        if (cut === "1x1Cut" && pair[0] && String(pair[0]).trim()) return String(pair[0]).trim();
+        if (cut === "Uncut" && pair[1] && String(pair[1]).trim()) return String(pair[1]).trim();
       }
-    } catch (e) {}
-
-    function markUnliPopupShown() {
-      unliPopupShownThisSession = true;
-      try {
-        sessionStorage.setItem(UNLI_POPUP_SESSION_KEY, '1');
-      } catch (e) {}
+      return (product.plankImg || "").trim();
     }
 
-    function maybeShowUnliStockPopup(key, cut) {
-      if (unliPopupShownThisSession) return;
-      if (cut !== '1x1Cut' && cut !== 'Uncut') return;
+    function makeEmptyTruckSplit() {
+      return { Random: 0, Black: 0, Pink: 0 };
+    }
+
+    function normalizeTruckSplit(trucks) {
+      return {
+        Random: Math.max(0, Number(trucks?.Random) || 0),
+        Black: Math.max(0, Number(trucks?.Black) || 0),
+        Pink: Math.max(0, Number(trucks?.Pink) || 0)
+      };
+    }
+
+    function getSplitAssignedCount(split) {
+      const s = normalizeTruckSplit(split);
+      return s.Random + s.Black + s.Pink;
+    }
+
+    // Automatically trims excess trucks starting from Pink -> Black -> Random when wood quantity decreases
+    function syncWoodBoxTruckSplit(box) {
+      if (!box) return;
+      box.trucks = normalizeTruckSplit(box.trucks);
+      let overflow = getSplitAssignedCount(box.trucks) - box.qty;
+      if (overflow > 0) {
+        const trimOrder = ['Pink', 'Black', 'Random'];
+        for (const tKey of trimOrder) {
+          if (overflow <= 0) break;
+          const take = Math.min(box.trucks[tKey], overflow);
+          box.trucks[tKey] -= take;
+          overflow -= take;
+        }
+      }
+    }
+
+    function formatTruckSummaryText(box) {
+      if (!box) return '';
+      const s = normalizeTruckSplit(box.trucks);
+      const assigned = getSplitAssignedCount(s);
+      const parts = [];
+      if (s.Pink > 0) parts.push(`${s.Pink} Pink`);
+      if (s.Black > 0) parts.push(`${s.Black} Black`);
+      if (s.Random > 0) parts.push(`${s.Random} Random`);
+
+      if (assigned === box.qty && parts.length > 0) {
+        return `Trucks: ${parts.join(' · ')}`;
+      }
+      if (assigned > 0) {
+        return `Trucks: ${parts.join(' · ')} (${assigned}/${box.qty} assigned)`;
+      }
+      return `No trucks picked (0/${box.qty})`;
+    }
+
+    function getWoodSelectedCut(key) {
+      return selectedWoodCuts[key] || '';
+    }
+
+    function selectWoodBoxCut(key, cut) {
       if (isWoodNA(key, cut)) return;
-      if (hasLimitedStock(key, cut)) return;
-
-      markUnliPopupShown();
-      const tagEl = document.getElementById('unli-popup-cut-tag');
-      if (tagEl) tagEl.textContent = `${cut} · Unlimited Stock`;
-      document.getElementById('unli-popup-overlay').classList.add('open');
-    }
-
-    function closeUnliPopup() {
-      document.getElementById('unli-popup-overlay').classList.remove('open');
+      selectedWoodCuts[key] = cut;
+      hideNoticeMessage();
+      renderProducts();
     }
 
     function isSlotBlank(val) {
@@ -3347,68 +2796,92 @@
       return !isSlotBlank(TRUCK_STOCK[key]);
     }
 
-    function getTruckUsedCount(key, excludeCartKey = '', excludeStoreType = '') {
+    function getTruckUsedCountInOtherBoxes(truckKey, excludeCartKey = '') {
       let count = 0;
-      woodCrate.forEach(item => {
-        if (item.vehicle === key && !(excludeStoreType === 'wood' && item.cartKey === excludeCartKey)) {
-          count += 1;
-        }
+      woodCrate.forEach(box => {
+        if (box.cartKey === excludeCartKey) return;
+        count += normalizeTruckSplit(box.trucks)[truckKey] || 0;
       });
-      itemCrate.forEach(item => {
-        if (item.vehicle === key && !(excludeStoreType === 'item' && item.cartKey === excludeCartKey)) {
-          count += 1;
-        }
-      });
+      if (itemCrate.length > 0 && itemShopTruckKey === truckKey) {
+        count += 1;
+      }
       return count;
     }
 
-    function getTruckRemainingStock(key, excludeCartKey = '', excludeStoreType = '') {
-      if (!hasTruckLimitedStock(key)) return Infinity;
-      const base = Math.max(0, Number(TRUCK_STOCK[key]) || 0);
-      return Math.max(0, base - getTruckUsedCount(key, excludeCartKey, excludeStoreType));
+    function getTruckRemainingStock(truckKey, excludeCartKey = '') {
+      if (!hasTruckLimitedStock(truckKey)) return Infinity;
+      const base = Math.max(0, Number(TRUCK_STOCK[truckKey]) || 0);
+      return Math.max(0, base - getTruckUsedCountInOtherBoxes(truckKey, excludeCartKey));
     }
 
-    function getTruckStockDisplay(key, excludeCartKey = '', excludeStoreType = '') {
-      if (!hasTruckLimitedStock(key)) {
-        return { text: 'Unlimited', cls: '', available: true };
+    function getTruckStockDisplay(truckKey, excludeCartKey = '') {
+      if (!hasTruckLimitedStock(truckKey)) {
+        return { text: 'UNLIMITED', cls: '', maxForBox: Infinity };
       }
-      const rem = getTruckRemainingStock(key, excludeCartKey, excludeStoreType);
+      const rem = getTruckRemainingStock(truckKey, excludeCartKey);
       if (rem <= 0) {
-        return { text: '0 (Out of Stock)', cls: 'zero', available: false };
+        return { text: '0 (OUT OF STOCK)', cls: 'zero', maxForBox: 0 };
       }
-      return { text: `${rem} left`, cls: 'limited', available: true };
+      return { text: `${rem} LEFT`, cls: 'limited', maxForBox: rem };
     }
 
     function getVehicleConfig(key) {
-      if (!key) return null;
       return VEHICLE_SLIDES.find(v => v.key === key) || null;
     }
 
-    function getEntryVehicleFee(entry) {
-      const cfg = getVehicleConfig(entry?.vehicle);
-      return cfg ? cfg.price : 0;
+    function selectItemShopTruck(truckKey) {
+      const stockInfo = getTruckStockDisplay(truckKey);
+      if (hasTruckLimitedStock(truckKey) && stockInfo.maxForBox <= 0 && itemShopTruckKey !== truckKey) {
+        return;
+      }
+      itemShopTruckKey = truckKey;
+      itemShopTruckAlert = false;
+      hideNoticeMessage();
+      updateCartUI();
+    }
+
+    function renderItemShopTruckBar() {
+      const labelEl = document.getElementById('itemshop-truck-label');
+      const pillsEl = document.getElementById('itemshop-truck-pills');
+      if (!labelEl || !pillsEl) return;
+
+      const vCfg = getVehicleConfig(itemShopTruckKey);
+      if (vCfg) {
+        labelEl.textContent = `1 TRUCK FOR ITEMS: ${vCfg.label} (${vCfg.priceLabel})`;
+        labelEl.classList.remove('missing');
+      } else {
+        labelEl.textContent = `1 TRUCK FOR ITEMS: PICK ONE`;
+        labelEl.classList.toggle('missing', itemShopTruckAlert);
+      }
+
+      pillsEl.innerHTML = VEHICLE_SLIDES.map(slide => {
+        const stockInfo = getTruckStockDisplay(slide.key);
+        const disabled = hasTruckLimitedStock(slide.key) && stockInfo.maxForBox <= 0 && itemShopTruckKey !== slide.key;
+        const selected = itemShopTruckKey === slide.key;
+        return `<button type="button" class="itemshop-truck-pill ${selected ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="selectItemShopTruck('${slide.key}')">${slide.label} (${slide.priceLabel})</button>`;
+      }).join('');
     }
 
     function getCrateVehicleFees(storeType) {
-      return getCrateByStore(storeType).reduce((sum, entry) => sum + getEntryVehicleFee(entry), 0);
-    }
-
-    function findCartEntry(storeType, cartKey) {
-      return getCrateByStore(storeType).find(i => i.cartKey === cartKey) || null;
-    }
-
-    function findFirstMissingTruckItem() {
-      for (const item of woodCrate) {
-        if (!item.vehicle) return { storeType: 'wood', cartKey: item.cartKey };
+      if (storeType === 'wood') {
+        return woodCrate.reduce((sum, box) => {
+          const s = normalizeTruckSplit(box.trucks);
+          return sum + (s.Random * 0) + (s.Black * 150000) + (s.Pink * 300000);
+        }, 0);
       }
-      for (const item of itemCrate) {
-        if (!item.vehicle) return { storeType: 'item', cartKey: item.cartKey };
+      if (storeType === 'item' && itemCrate.length > 0) {
+        const cfg = getVehicleConfig(itemShopTruckKey);
+        return cfg ? cfg.price : 0;
       }
-      return null;
+      return 0;
     }
 
-    function hasMoreThanOneCartEntry() {
-      return getAllCrateItems().length > 1;
+    function findWoodBoxByKey(cartKey) {
+      return woodCrate.find(b => b.cartKey === cartKey) || null;
+    }
+
+    function findFirstIncompleteWoodBox() {
+      return woodCrate.find(b => getSplitAssignedCount(b.trucks) !== b.qty) || null;
     }
 
     function getEntryImageUrl(entry) {
@@ -3419,214 +2892,183 @@
         return match && match.image ? match.image.trim() : '';
       }
       const prod = products.find(p => p.key === entry.key);
-      return prod && prod.plankImg ? prod.plankImg.trim() : '';
+      return getWoodCutImage(prod, entry.cut || '');
     }
 
-    function renderVehicleRow() {
-      const allBtn = document.getElementById('vehicle-all-btn');
-      const confirmBtn = document.getElementById('vehicle-confirm-btn');
+    function renderVehicleEditor() {
+      const box = findWoodBoxByKey(activeEditorCartKey);
+      if (!box) return;
+
       const targetThumb = document.getElementById('vehicle-target-thumb');
       const targetLabel = document.getElementById('vehicle-target-label');
       const alertBanner = document.getElementById('vehicle-alert-banner');
+      const confirmBtn = document.getElementById('vehicle-confirm-btn');
 
-      const targetEntry = activeVehicleTarget
-        ? findCartEntry(activeVehicleTarget.storeType, activeVehicleTarget.cartKey)
-        : null;
-
-      if (alertBanner) {
-        alertBanner.textContent = openedFromCheckout
-          ? "Tap a truck below to assign it, then return to your Cart."
-          : "Tap any of the 3 truck images below to assign a truck to this item.";
-      }
+      const needed = box.qty;
+      const assigned = getSplitAssignedCount(draftTruckSplit);
+      const remaining = Math.max(0, needed - assigned);
 
       if (targetThumb) {
-        const thumbSrc = targetEntry ? getEntryImageUrl(targetEntry) : '';
-        const isItem = activeVehicleTarget?.storeType === 'item' || targetEntry?.itemIndex !== undefined;
-        targetThumb.classList.toggle('item-thumb', Boolean(isItem));
+        const thumbSrc = getEntryImageUrl(box);
         if (thumbSrc) {
           targetThumb.src = thumbSrc;
-          targetThumb.alt = targetEntry?.name || 'Item';
+          targetThumb.alt = box.name;
           targetThumb.classList.add('visible');
         } else {
           targetThumb.removeAttribute('src');
-          targetThumb.alt = '';
           targetThumb.classList.remove('visible');
         }
       }
 
       if (targetLabel) {
-        if (targetEntry) {
-          const currentTruckText = targetEntry.vehicle ? ` (${getVehicleConfig(targetEntry.vehicle)?.label || targetEntry.vehicle})` : '';
-          targetLabel.textContent = `${targetEntry.name} [${targetEntry.cut}]${currentTruckText}`;
-        } else {
-          targetLabel.textContent = 'Select a Truck';
-        }
+        targetLabel.textContent = `${needed}x ${box.name.toUpperCase()} [${box.cut.toUpperCase()}]`;
       }
 
-      const excludeKey = targetEntry ? targetEntry.cartKey : '';
-      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
-      const totalCartEntries = getAllCrateItems().length;
+      if (alertBanner) {
+        alertBanner.textContent = `ASSIGNED: ${assigned} / ${needed} · REMAINING: ${remaining}`;
+        alertBanner.classList.toggle('warn', remaining > 0);
+      }
 
       VEHICLE_SLIDES.forEach((slide, idx) => {
         const cardEl = document.getElementById(`vehicle-card-${idx}`);
         const imgEl = document.getElementById(`vehicle-card-img-${idx}`);
-        const badgeEl = document.getElementById(`vehicle-card-badge-${idx}`);
         const nameEl = document.getElementById(`vehicle-card-name-${idx}`);
         const priceEl = document.getElementById(`vehicle-card-price-${idx}`);
         const stockEl = document.getElementById(`vehicle-card-stock-${idx}`);
+        const countEl = document.getElementById(`truck-count-${idx}`);
+        const minusBtn = document.getElementById(`truck-minus-${idx}`);
+        const plusBtn = document.getElementById(`truck-plus-${idx}`);
+        const fillBtn = document.getElementById(`truck-fill-${idx}`);
 
-        const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
-        const isSelected = idx === activeVehicleSlideIndex;
+        const currentVal = draftTruckSplit[slide.key] || 0;
+        const stockInfo = getTruckStockDisplay(slide.key, box.cartKey);
+        const maxAllowedOnThisTruck = Math.min(needed, stockInfo.maxForBox);
+        const canInc = remaining > 0 && currentVal < maxAllowedOnThisTruck;
+        const canDec = currentVal > 0;
 
         if (imgEl && imgEl.getAttribute('src') !== slide.image) {
           imgEl.src = slide.image;
         }
-        if (imgEl) imgEl.alt = slide.label;
         if (nameEl) nameEl.textContent = slide.label;
         if (priceEl) priceEl.textContent = slide.priceLabel;
         if (stockEl) {
-          stockEl.textContent = `Stock: ${stockInfo.text}`;
+          stockEl.textContent = stockInfo.text;
           stockEl.className = `vehicle-touch-stock ${stockInfo.cls}`.trim();
         }
-        if (badgeEl) {
-          badgeEl.textContent = !stockInfo.available ? 'Out' : (isSelected ? 'Picked' : 'Tap');
+        if (countEl) countEl.textContent = String(currentVal);
+        if (minusBtn) minusBtn.disabled = !canDec;
+        if (plusBtn) plusBtn.disabled = !canInc;
+
+        const maxFillable = Math.min(needed, stockInfo.maxForBox);
+        if (fillBtn) {
+          fillBtn.disabled = maxFillable <= 0;
+          fillBtn.textContent = maxFillable >= needed ? `ALL (${needed})` : `MAX (${maxFillable})`;
         }
+
         if (cardEl) {
-          cardEl.disabled = !stockInfo.available;
-          cardEl.classList.toggle('selected', isSelected && stockInfo.available);
-          cardEl.classList.toggle('unavailable', !stockInfo.available);
-          cardEl.setAttribute('aria-pressed', String(isSelected && stockInfo.available));
+          cardEl.classList.toggle('has-count', currentVal > 0);
         }
       });
 
-      const activeSlide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
-      const activeStock = getTruckStockDisplay(activeSlide.key, excludeKey, excludeStore);
-      const showAllBtn = hasMoreThanOneCartEntry();
-      const canApplyToAll = hasTruckLimitedStock(activeSlide.key)
-        ? (Math.max(0, Number(TRUCK_STOCK[activeSlide.key]) || 0) >= totalCartEntries)
-        : true;
-
-      if (allBtn) {
-        allBtn.classList.toggle('hidden', !showAllBtn);
-        allBtn.disabled = !activeStock.available || !canApplyToAll;
-        allBtn.textContent = !canApplyToAll && showAllBtn
-          ? `All (${activeSlide.label} · Need ${totalCartEntries})`
-          : `Apply ${activeSlide.label} to All`;
-      }
-
       if (confirmBtn) {
-        confirmBtn.disabled = !activeStock.available;
-        if (!activeStock.available) {
-          confirmBtn.textContent = `${activeSlide.label} Out of Stock`;
-        } else {
-          confirmBtn.textContent = openedFromCheckout
-            ? `Confirm ${activeSlide.label} & Return to Cart`
-            : `Confirm ${activeSlide.label}`;
-        }
+        confirmBtn.disabled = assigned !== needed;
+        confirmBtn.textContent = assigned === needed
+          ? `SAVE TRUCKS (${assigned}/${needed})`
+          : `ASSIGN ${remaining} MORE TRUCK${remaining === 1 ? '' : 'S'}`;
       }
     }
 
-    function pickVehicleCard(idx) {
-      const slide = VEHICLE_SLIDES[idx];
-      if (!slide) return;
-      const targetEntry = activeVehicleTarget
-        ? findCartEntry(activeVehicleTarget.storeType, activeVehicleTarget.cartKey)
-        : null;
-      const excludeKey = targetEntry ? targetEntry.cartKey : '';
-      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
-      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
-      if (!stockInfo.available) return;
+    function stepTruckSplitCount(truckKey, delta) {
+      const box = findWoodBoxByKey(activeEditorCartKey);
+      if (!box) return;
+      const needed = box.qty;
+      const assigned = getSplitAssignedCount(draftTruckSplit);
+      const currentVal = draftTruckSplit[truckKey] || 0;
+      const stockInfo = getTruckStockDisplay(truckKey, box.cartKey);
+      const maxAllowed = Math.min(needed, stockInfo.maxForBox);
 
-      activeVehicleSlideIndex = idx;
-      renderVehicleRow();
+      if (delta > 0) {
+        if (assigned >= needed || currentVal >= maxAllowed) return;
+        draftTruckSplit[truckKey] = currentVal + 1;
+      } else if (delta < 0) {
+        if (currentVal <= 0) return;
+        draftTruckSplit[truckKey] = currentVal - 1;
+      }
+      renderVehicleEditor();
     }
 
-    function openVehicleModalForEntry(storeType, cartKey, fromCheckout = false) {
-      const entry = findCartEntry(storeType, cartKey);
-      if (!entry) return;
-      activeVehicleTarget = { storeType, cartKey };
-      openedFromCheckout = Boolean(fromCheckout);
-      const idx = entry.vehicle ? VEHICLE_SLIDES.findIndex(v => v.key === entry.vehicle) : 0;
-      activeVehicleSlideIndex = idx >= 0 ? idx : 0;
+    function fillTruckSplit(truckKey) {
+      const box = findWoodBoxByKey(activeEditorCartKey);
+      if (!box) return;
+      const needed = box.qty;
+      const stockInfo = getTruckStockDisplay(truckKey, box.cartKey);
+      const maxFillable = Math.min(needed, stockInfo.maxForBox);
+      if (maxFillable <= 0) return;
+
+      draftTruckSplit = makeEmptyTruckSplit();
+      draftTruckSplit[truckKey] = maxFillable;
+      renderVehicleEditor();
+    }
+
+    function openVehicleModalForBox(cartKey) {
+      const box = findWoodBoxByKey(cartKey);
+      if (!box) return;
+      syncWoodBoxTruckSplit(box);
+      activeEditorCartKey = cartKey;
+      draftTruckSplit = normalizeTruckSplit(box.trucks);
       document.getElementById('vehicle-modal').classList.add('open');
-      renderVehicleRow();
+      renderVehicleEditor();
     }
 
     function closeVehicleModal() {
-      activeVehicleTarget = null;
-      openedFromCheckout = false;
+      activeEditorCartKey = '';
       document.getElementById('vehicle-modal').classList.remove('open');
     }
 
-    function returnToUnlockedCartView() {
+    function confirmVehicleSelection() {
+      const box = findWoodBoxByKey(activeEditorCartKey);
+      if (!box) return;
+      if (getSplitAssignedCount(draftTruckSplit) !== box.qty) return;
+
+      box.trucks = normalizeTruckSplit(draftTruckSplit);
+      box.needsTruckAlert = false;
+      hideNoticeMessage();
+      updateCartUI();
+      shakeCartHeartbeat();
       closeVehicleModal();
+
       const cartOverlay = document.getElementById('cart-overlay');
       if (cartOverlay && !cartOverlay.classList.contains('open')) {
         cartOverlay.classList.add('open');
       }
     }
 
-    function applyTruckToAllItems() {
-      const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
-      if (!slide) return;
-
-      const totalEntries = getAllCrateItems().length;
-      if (hasTruckLimitedStock(slide.key)) {
-        const cap = Math.max(0, Number(TRUCK_STOCK[slide.key]) || 0);
-        if (cap < totalEntries) return;
-      }
-
-      woodCrate.forEach(item => {
-        item.vehicle = slide.key;
-        item.vehicleMissing = false;
-      });
-      itemCrate.forEach(item => {
-        item.vehicle = slide.key;
-        item.vehicleMissing = false;
-      });
-      allTruckApplied = true;
-
-      hideNoticeMessage();
-      updateCartUI();
-      shakeCartHeartbeat();
-      returnToUnlockedCartView();
+    function getWoodImageList(product, cut = "") {
+      const activeCutImg = getWoodCutImage(product, cut);
+      return [
+        activeCutImg,
+        (product.extraImg1 || "").trim(),
+        (product.extraImg2 || "").trim()
+      ];
     }
 
-    function confirmVehicleSelection() {
-      const slide = VEHICLE_SLIDES[activeVehicleSlideIndex] || VEHICLE_SLIDES[0];
-      if (!slide) {
-        returnToUnlockedCartView();
-        return;
+    function selectZoomImageSlot(slotIdx) {
+      const product = products.find(p => p.key === activeZoomedWoodKey);
+      if (!product) return;
+      const boxCut = getWoodSelectedCut(product.key) || '1x1Cut';
+      const imgs = getWoodImageList(product, boxCut);
+      const chosen = imgs[slotIdx] || imgs[0] || '';
+      activeZoomSlotIndex = slotIdx;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`zoom-slot-btn-${i}`);
+        if (btn) btn.classList.toggle('active', i === slotIdx);
       }
 
-      const excludeKey = activeVehicleTarget ? activeVehicleTarget.cartKey : '';
-      const excludeStore = activeVehicleTarget ? activeVehicleTarget.storeType : '';
-      const stockInfo = getTruckStockDisplay(slide.key, excludeKey, excludeStore);
-      if (!stockInfo.available) return;
-
-      if (activeVehicleTarget) {
-        const entry = findCartEntry(activeVehicleTarget.storeType, activeVehicleTarget.cartKey);
-        if (entry) {
-          entry.vehicle = slide.key;
-          entry.vehicleMissing = false;
-        }
+      const imgEl = document.getElementById('wood-zoom-img');
+      if (imgEl && chosen) {
+        imgEl.src = chosen;
       }
-
-      hideNoticeMessage();
-      updateCartUI();
-      shakeCartHeartbeat();
-
-      const wasCheckout = openedFromCheckout;
-      const nextMissing = wasCheckout ? findFirstMissingTruckItem() : null;
-
-      if (wasCheckout && nextMissing) {
-        activeVehicleTarget = nextMissing;
-        activeVehicleSlideIndex = 0;
-        renderVehicleRow();
-        return;
-      }
-
-      returnToUnlockedCartView();
     }
 
     function openWoodZoomModal(key) {
@@ -3643,21 +3085,19 @@
       }
 
       activeZoomedWoodKey = key;
-      const activeCut = selectedCut || '1x1Cut';
-      const price = getPrice(product, activeCut);
+      const boxCut = getWoodSelectedCut(key) || '1x1Cut';
+      const price = getPrice(product, boxCut);
       const badgeClass = TAG_CLASSES[product.tag] || 'cond-common';
 
-      document.getElementById('wood-zoom-title').textContent = product.name;
+      document.getElementById('wood-zoom-title').textContent = product.name.toUpperCase();
       const tagEl = document.getElementById('wood-zoom-tag');
-      tagEl.textContent = product.tag;
+      tagEl.textContent = product.tag.toUpperCase();
       tagEl.className = `condition-badge ${badgeClass}`;
 
-      const imgEl = document.getElementById('wood-zoom-img');
-      imgEl.src = product.plankImg;
-      imgEl.alt = `${product.name} full view`;
-
-      document.getElementById('wood-zoom-cut').textContent = selectedCut || '1x1Cut (Default)';
+      document.getElementById('wood-zoom-cut').textContent = boxCut.toUpperCase();
       document.getElementById('wood-zoom-price').textContent = formatPrice(price);
+
+      selectZoomImageSlot(0);
 
       const overlay = document.getElementById('wood-zoom-modal');
       overlay.classList.remove('open');
@@ -3688,88 +3128,6 @@
         overlay.classList.remove('mounted');
         woodZoomCloseTimer = null;
       }, 420);
-    }
-
-    function syncCutButtons() {
-      const dock = document.getElementById('side-cut-panel');
-      const opt1x1 = document.getElementById('cut-opt-1x1Cut');
-      const optUncut = document.getElementById('cut-opt-Uncut');
-      if (dock) {
-        dock.dataset.cut = selectedCut || '';
-        dock.setAttribute('aria-checked', String(Boolean(selectedCut)));
-      }
-      if (opt1x1) opt1x1.classList.toggle('active', selectedCut === '1x1Cut');
-      if (optUncut) optUncut.classList.toggle('active', selectedCut === 'Uncut');
-
-      ['1x1Cut', 'Uncut'].forEach(opt => {
-        const popupBtn = document.getElementById(`popup-cut-${opt}`);
-        if (popupBtn) popupBtn.classList.toggle('selected', selectedCut === opt);
-      });
-    }
-
-    function toggleGlobalCut() {
-      const nextCut = selectedCut === '1x1Cut' ? 'Uncut' : '1x1Cut';
-      selectGlobalCut(nextCut, false);
-      flashGreen(document.getElementById('side-cut-panel'));
-    }
-
-    function openCutPopup() {
-      if (activeStore !== 'wood') return;
-      if (cutSlideTimer) {
-        clearTimeout(cutSlideTimer);
-        cutSlideTimer = null;
-      }
-      syncCutButtons();
-      const overlay = document.getElementById('cut-popup-overlay');
-      const card = document.getElementById('cut-popup-card');
-      overlay.classList.remove('sliding-out');
-      card.style.setProperty('--slide-x', '0px');
-      card.style.setProperty('--slide-y', '0px');
-      card.classList.remove('sliding-to-top-right');
-      overlay.classList.add('open');
-    }
-
-    function closeCutPopup() {
-      if (cutSlideTimer) {
-        clearTimeout(cutSlideTimer);
-        cutSlideTimer = null;
-      }
-      const overlay = document.getElementById('cut-popup-overlay');
-      const card = document.getElementById('cut-popup-card');
-      overlay.classList.remove('open', 'sliding-out');
-      card.style.setProperty('--slide-x', '0px');
-      card.style.setProperty('--slide-y', '0px');
-      card.classList.remove('sliding-to-top-right');
-    }
-
-    function chooseCutFromPopup(cut) {
-      selectGlobalCut(cut, false);
-      const overlay = document.getElementById('cut-popup-overlay');
-      const card = document.getElementById('cut-popup-card');
-      const dock = document.getElementById('side-cut-panel');
-      if (!overlay || !card) return;
-
-      overlay.classList.add('open', 'sliding-out');
-
-      if (dock) {
-        const cardRect = card.getBoundingClientRect();
-        const dockRect = dock.getBoundingClientRect();
-        const cardCenterX = cardRect.left + cardRect.width / 2;
-        const cardCenterY = cardRect.top + cardRect.height / 2;
-        const dockCenterX = dockRect.left + dockRect.width / 2;
-        const dockCenterY = dockRect.top + dockRect.height / 2;
-        card.style.setProperty('--slide-x', `${Math.round(dockCenterX - cardCenterX)}px`);
-        card.style.setProperty('--slide-y', `${Math.round(dockCenterY - cardCenterY)}px`);
-      }
-
-      void card.offsetWidth;
-      card.classList.add('sliding-to-top-right');
-
-      if (cutSlideTimer) clearTimeout(cutSlideTimer);
-      cutSlideTimer = setTimeout(() => {
-        closeCutPopup();
-        flashGreen(dock);
-      }, 1400);
     }
 
     function getCrateByStore(storeType) {
@@ -3912,8 +3270,8 @@
       } else {
         itemDraftQty[itemIndex] = '';
       }
+      if (itemCrate.length === 0) itemShopTruckKey = '';
       delete itemEntryErrors[itemIndex];
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
     }
@@ -3946,9 +3304,9 @@
       const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
 
       if (hasItemOptionLimitedStock(item, option) && num > remStock) {
-        itemEntryErrors[itemIndex] = { text: `Max stock is ${remStock}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `MAX STOCK IS ${remStock}!`, isInfo: false };
       } else if (num > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
       } else {
         delete itemEntryErrors[itemIndex];
       }
@@ -3975,7 +3333,7 @@
       const subTotal = unitPrice * displayQty;
 
       if (subEl) {
-        subEl.textContent = `Sub: ${formatPrice(subTotal)}`;
+        subEl.textContent = `SUB: ${formatPrice(subTotal)}`;
         subEl.classList.toggle('active', displayQty > 0);
       }
 
@@ -3993,10 +3351,10 @@
           errEl.textContent = errObj.text;
           errEl.className = `item-error-msg ${errObj.isInfo ? 'info' : ''}`;
         } else if (overStock) {
-          errEl.textContent = `Max stock is ${remStock}!`;
+          errEl.textContent = `MAX STOCK IS ${remStock}!`;
           errEl.className = 'item-error-msg';
         } else if (overCrate) {
-          errEl.textContent = `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`;
+          errEl.textContent = `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`;
           errEl.className = 'item-error-msg';
         } else {
           errEl.textContent = '';
@@ -4050,13 +3408,13 @@
         : Infinity;
 
       if (targetQty > maxAllowedByStock) {
-        itemEntryErrors[itemIndex] = { text: `Stock limit reached (${maxAllowedByStock})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `STOCK LIMIT REACHED (${maxAllowedByStock})!`, isInfo: false };
         renderProducts();
         return;
       }
 
       if (targetQty > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `ItemShop Cart limit reached (Max ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `ITEMSHOP LIMIT REACHED (MAX ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
         renderProducts();
         return;
       }
@@ -4080,13 +3438,11 @@
           cut: option,
           price,
           maxStock: Infinity,
-          qty: targetQty,
-          vehicle: '',
-          vehicleMissing: false
+          qty: targetQty
         });
       }
 
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
+      if (itemCrate.length === 0) itemShopTruckKey = '';
       itemDraftQty[itemIndex] = targetQty > 0 ? String(targetQty) : '';
       updateCartUI();
       renderProducts();
@@ -4102,13 +3458,13 @@
 
     function focusWoodQtyInput(key, inputEl) {
       if (!inputEl) return;
-      if (!selectedCut) {
+      const cut = getWoodSelectedCut(key);
+      if (!cut) {
         inputEl.blur();
-        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
-        openCutPopup();
+        showNoticeMessage("SELECT 1X1CUT OR UNCUT ON THIS WOODBOX FIRST", true);
         return;
       }
-      const draftKey = getWoodDraftKey(key, selectedCut);
+      const draftKey = getWoodDraftKey(key, cut);
       const trimmed = String(inputEl.value || '').trim();
       if (trimmed === '0') {
         inputEl.value = '';
@@ -4121,31 +3477,59 @@
     }
 
     function handleWoodQtyInput(key, rawValue) {
-      const cut = selectedCut || '1x1Cut';
+      const cut = getWoodSelectedCut(key) || '1x1Cut';
       const draftKey = getWoodDraftKey(key, cut);
       const sanitized = String(rawValue).replace(/[^\d]/g, '');
       woodDraftQty[draftKey] = sanitized;
     }
 
-    function commitWoodEditableQty(key) {
-      if (!selectedCut) {
-        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
-        openCutPopup();
+    function setWoodBoxQuantity(key, cut, targetQty, product, maxStock) {
+      const cartKey = `${key}-${cut}`;
+      const existing = woodCrate.find(b => b.cartKey === cartKey);
+
+      if (targetQty <= 0) {
+        woodCrate = woodCrate.filter(b => b.cartKey !== cartKey);
         return;
       }
-      if (isWoodNA(key, selectedCut)) {
-        showNoticeMessage("N/A - Unavailable", true);
+
+      if (existing) {
+        existing.qty = targetQty;
+        existing.price = getPrice(product, cut);
+        existing.image = getWoodCutImage(product, cut);
+        existing.maxStock = maxStock;
+        syncWoodBoxTruckSplit(existing);
+      } else {
+        woodCrate.push({
+          cartKey,
+          key,
+          name: product.name,
+          image: getWoodCutImage(product, cut),
+          cut,
+          price: getPrice(product, cut),
+          maxStock,
+          qty: targetQty,
+          trucks: makeEmptyTruckSplit(),
+          needsTruckAlert: false
+        });
+      }
+    }
+
+    function commitWoodEditableQty(key) {
+      const cut = getWoodSelectedCut(key);
+      if (!cut) {
+        showNoticeMessage("SELECT 1X1CUT OR UNCUT ON THIS WOODBOX FIRST", true);
+        return;
+      }
+      if (isWoodNA(key, cut)) {
+        showNoticeMessage("N/A - UNAVAILABLE", true);
         return;
       }
 
       const product = products.find(p => p.key === key);
       if (!product) return;
 
-      const cut = selectedCut;
       const draftKey = getWoodDraftKey(key, cut);
-      const cartKey = `${key}-${cut}`;
-      const existing = woodCrate.find(i => i.cartKey === cartKey);
-      const currentQty = existing ? existing.qty : 0;
+      const currentQty = getWoodTotalInCart(key, cut);
 
       const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
       const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
@@ -4172,31 +3556,9 @@
       }
 
       hideNoticeMessage();
-
-      if (targetQty <= 0) {
-        woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
-      } else if (existing) {
-        existing.qty = targetQty;
-        existing.price = getPrice(product, cut);
-        existing.maxStock = maxStock;
-        existing.image = product.plankImg;
-      } else {
-        woodCrate.push({
-          cartKey,
-          key,
-          name: product.name,
-          image: product.plankImg,
-          cut,
-          price: getPrice(product, cut),
-          maxStock,
-          qty: targetQty,
-          vehicle: '',
-          vehicleMissing: false
-        });
-      }
+      setWoodBoxQuantity(key, cut, targetQty, product, maxStock);
 
       woodDraftQty[draftKey] = targetQty > 0 ? String(targetQty) : '';
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
 
@@ -4204,14 +3566,12 @@
         shakeCartHeartbeat();
         const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
         flashGreen(refreshedPlus);
-        maybeShowUnliStockPopup(key, cut);
       }
     }
 
     function toggleStoreMode() {
       activeStore = activeStore === 'wood' ? 'item' : 'wood';
       const switchBtn = document.getElementById('store-mode-btn');
-      const cutDock = document.getElementById('side-cut-panel');
       const woodFilters = document.getElementById('wood-filters');
       const itemFilters = document.getElementById('item-filters');
       const searchInput = document.getElementById('search-input');
@@ -4219,26 +3579,22 @@
       const bannerSubtitle = document.getElementById('banner-subtitle');
 
       if (activeStore === 'item') {
-        closeCutPopup();
         switchBtn.classList.add('active-mode');
-        switchBtn.textContent = 'Wood Store';
-        cutDock.classList.add('hidden');
+        switchBtn.textContent = 'WOOD STORE';
         woodFilters.classList.add('hidden');
         itemFilters.classList.remove('hidden');
         searchInput.placeholder = 'Search item...';
-        bannerTitle.innerHTML = `Sarm's <span>ItemShop</span>`;
-        bannerSubtitle.innerHTML = `Pick,Add,Cart,Copy Reciept and Paste on MY POST.`;
+        bannerTitle.innerHTML = `SARM'S <span>ITEMSHOP</span>`;
+        bannerSubtitle.innerHTML = `PICK GIFT, BOX, OR LOOSE · 1 TRUCK FOR UP TO 100 ITEMS.`;
         hideNoticeMessage();
       } else {
         switchBtn.classList.remove('active-mode');
-        switchBtn.textContent = 'ItemShop';
-        cutDock.classList.remove('hidden');
+        switchBtn.textContent = 'ITEMSHOP';
         woodFilters.classList.remove('hidden');
         itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
-        bannerTitle.innerHTML = `Sarm's <span>Wood Store</span>`;
-        bannerSubtitle.innerHTML = `Flip the <strong>Cut</strong> switch at the top right anytime, and paste your order on <strong>My Post</strong>.`;
-        if (!selectedCut) openCutPopup();
+        bannerTitle.innerHTML = `SARM'S <span>WOOD STORE</span>`;
+        bannerSubtitle.innerHTML = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX · 1 WOOD = 1 TRUCKLOAD (MAX 10 WOOD).`;
       }
 
       updateCartUI();
@@ -4270,13 +3626,6 @@
       }, 600);
     }
 
-    function openTutorialModal() {
-      document.getElementById('tutorial-modal').classList.add('open');
-    }
-    function closeTutorialModal() {
-      document.getElementById('tutorial-modal').classList.remove('open');
-    }
-
     function isWoodNA(key, cut = '') {
       if (NA_WOODS.includes(key)) return true;
       if (cut && NA_WOOD_CUTS.includes(`${key}-${cut}`)) return true;
@@ -4298,11 +3647,16 @@
       return cut === 'Uncut' ? Math.max(0, Number(pair[1]) || 0) : Math.max(0, Number(pair[0]) || 0);
     }
 
+    function getWoodTotalInCart(key, cut) {
+      return woodCrate
+        .filter(i => i.key === key && i.cut === cut)
+        .reduce((sum, i) => sum + i.qty, 0);
+    }
+
     function getRemainingCutStock(key, cut) {
       if (!hasLimitedStock(key, cut)) return Infinity;
       const base = getStock(key, cut);
-      const inCart = woodCrate.find(i => i.cartKey === `${key}-${cut}`);
-      return Math.max(0, base - (inCart ? inCart.qty : 0));
+      return Math.max(0, base - getWoodTotalInCart(key, cut));
     }
 
     function hasAnyStock(key) {
@@ -4319,7 +3673,8 @@
           savedAt: new Date().toISOString(),
           receipt: receiptText,
           woodCrate,
-          itemCrate
+          itemCrate,
+          itemShopTruckKey
         }));
       } catch (e) {}
     }
@@ -4336,18 +3691,13 @@
       document.body.className = 'shop-locked';
       document.body.innerHTML = `
         <div class="locked-box">
-          <h2>Order Copied</h2>
-          <p>Paste your order on <strong>My Post</strong>. This shop session is now closed.</p>
+          <h2>ORDER COPIED</h2>
+          <p>PASTE YOUR ORDER ON <strong>MY POST</strong>. THIS SESSION IS NOW CLOSED.</p>
         </div>
       `;
     }
 
     function showNoticeMessage(msg, isError = true) {
-      const statusEl = document.getElementById('cut-status');
-      if (statusEl && activeStore === 'wood') {
-        statusEl.textContent = msg;
-        statusEl.classList.toggle('ready', !isError);
-      }
       const noticeEl = document.getElementById('cart-notice');
       if (noticeEl) {
         noticeEl.textContent = msg;
@@ -4363,49 +3713,13 @@
       }
     }
 
-    function selectGlobalCut(cut, shouldSlidePopup = false) {
-      selectedCut = cut;
-      syncCutButtons();
-
-      const statusEl = document.getElementById('cut-status');
-      statusEl.textContent = selectedCut;
-      statusEl.classList.add('ready');
-      hideNoticeMessage();
-      renderProducts();
-
-      if (shouldSlidePopup && document.getElementById('cut-popup-overlay')?.classList.contains('open')) {
-        chooseCutFromPopup(cut);
-      }
-    }
-
     function openCutInfoModal(key) {
-      if (!selectedCut) {
-        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
-        openCutPopup();
-        return;
-      }
       const product = products.find(p => p.key === key);
       if (!product) return;
+      const boxCut = getWoodSelectedCut(key) || '1x1Cut';
+      const spec = (boxCut === 'Uncut' ? product.descUncut : product.desc1x1).trim();
 
-      const isUncut = selectedCut === 'Uncut';
-      const spec = (isUncut ? product.descUncut : product.desc1x1).trim();
-      const rawImg = (isUncut ? product.imgUncut : product.img1x1) || CUT_REF_IMAGES[selectedCut] || "";
-      const refImgSrc = rawImg.trim();
-
-      document.getElementById('cutinfo-popup-header').textContent = `${selectedCut} Information`;
-      document.getElementById('cutinfo-popup-title').textContent = product.name;
-
-      const imgEl = document.getElementById('cutinfo-popup-img');
-      if (refImgSrc) {
-        imgEl.src = refImgSrc;
-        imgEl.alt = `${product.name} ${selectedCut} reference`;
-        imgEl.style.display = 'block';
-      } else {
-        imgEl.removeAttribute('src');
-        imgEl.alt = "";
-        imgEl.style.display = 'none';
-      }
-
+      document.getElementById('cutinfo-popup-title').textContent = `${product.name.toUpperCase()} [${boxCut.toUpperCase()}]`;
       document.getElementById('cutinfo-popup-spec').textContent = spec;
       document.getElementById('cutinfo-modal').classList.add('open');
     }
@@ -4425,10 +3739,11 @@
     }
 
     function formatPrice(amount) {
-      return `$${compactNum(amount)}`;
+      return `$${compactNum(amount).toUpperCase()}`;
     }
 
     function formatReceiptAmount(amount) {
+      if (Number(amount) === 0) return 'Free';
       return compactNum(amount);
     }
 
@@ -4441,7 +3756,7 @@
 
     function formatCutStockText(key, cut) {
       if (isWoodNA(key, cut)) return { text: 'N/A', cls: 'zero' };
-      if (!hasLimitedStock(key, cut)) return { text: 'Unlim', cls: 'unlimited' };
+      if (!hasLimitedStock(key, cut)) return { text: 'UNLIM', cls: 'unlimited' };
       const rem = getRemainingCutStock(key, cut);
       if (rem <= 0) return { text: '0', cls: 'zero' };
       return { text: `${rem}`, cls: '' };
@@ -4463,7 +3778,7 @@
         });
 
       if (entries.length === 0) {
-        grid.innerHTML = `<p class="empty-store-note">No items in ${currentItemCategory === 'All' ? 'ItemShop' : currentItemCategory}.</p>`;
+        grid.innerHTML = `<p class="empty-store-note">NO ITEMS IN ${currentItemCategory === 'All' ? 'ITEMSHOP' : currentItemCategory.toUpperCase()}.</p>`;
         return;
       }
 
@@ -4475,15 +3790,15 @@
         const isChosenBlocked = hasOption && isItemOptionBlocked(item, chosenOption);
         const unitPrice = getItemDisplayPrice(item, chosenOption);
 
-        let stockLabel = 'Stock: N/A';
+        let stockLabel = 'STOCK: N/A';
         let stockZero = true;
         if (hasOption && !isChosenBlocked) {
           if (!hasItemOptionLimitedStock(item, chosenOption)) {
-            stockLabel = `Stock: Unlim`;
+            stockLabel = `STOCK: UNLIM`;
             stockZero = false;
           } else {
             const rem = getItemRemainingStockForOption(item, idx, chosenOption);
-            stockLabel = `Stock: ${rem}`;
+            stockLabel = `STOCK: ${rem}`;
             stockZero = rem <= 0;
           }
         }
@@ -4518,20 +3833,20 @@
           errText = errObj.text;
           errIsInfo = Boolean(errObj.isInfo);
         } else if (overStock) {
-          errText = `Max stock is ${remStock}!`;
+          errText = `MAX STOCK IS ${remStock}!`;
         } else if (overCrate) {
-          errText = `ItemShop Cart max is ${MAX_ITEM_PER_PERSON}!`;
+          errText = `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`;
         } else if (crateFull) {
-          errText = `ItemShop Cart limit reached (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+          errText = `ITEMSHOP LIMIT REACHED (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
         }
 
         const optionButtonsHtml = ITEM_OPTIONS.map(opt => {
           const isBlocked = isItemOptionBlocked(item, opt);
           if (isBlocked) {
-            return `<button type="button" class="item-type-btn na-btn" disabled aria-label="${opt} unavailable" title="${opt} unavailable">${opt}</button>`;
+            return `<button type="button" class="item-type-btn na-btn" disabled>${opt.toUpperCase()}</button>`;
           }
           const isSelected = chosenOption === opt;
-          return `<button type="button" class="item-type-btn ${isSelected ? 'selected' : ''}" onclick="selectItemOption(${idx}, '${opt}')">${opt}</button>`;
+          return `<button type="button" class="item-type-btn ${isSelected ? 'selected' : ''}" onclick="selectItemOption(${idx}, '${opt}')">${opt.toUpperCase()}</button>`;
         }).join('');
 
         return `
@@ -4540,19 +3855,19 @@
               <img class="item-entry-img" src="${cleanImage}" alt="${cleanName}" onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="item-fallback-badge">
                 <span>🎁</span>
-                <span>${cleanName}</span>
+                <span>${cleanName.toUpperCase()}</span>
               </div>
             </div>
             <div class="item-entry-right">
               <div class="item-entry-top-row">
                 <div class="item-entry-price">${formatPrice(unitPrice)}</div>
-                <div class="item-entry-sub ${displayQty > 0 ? 'active' : ''}" id="item-sub-${idx}">Sub: ${formatPrice(subTotal)}</div>
+                <div class="item-entry-sub ${displayQty > 0 ? 'active' : ''}" id="item-sub-${idx}">SUB: ${formatPrice(subTotal)}</div>
               </div>
 
               <div class="item-type-row">${optionButtonsHtml}</div>
 
               <div class="item-separate-boxes">
-                <div class="item-name-box">${cleanName}</div>
+                <div class="item-name-box">${cleanName.toUpperCase()}</div>
                 <div class="item-stock-box ${stockZero ? 'zero' : ''}">${stockLabel}</div>
               </div>
 
@@ -4610,7 +3925,6 @@
 
       const totalWoodInCrate = getStoreTotalQty('wood');
       const crateFull = totalWoodInCrate >= MAX_WOOD_PER_PERSON;
-      const activeCut = selectedCut || '1x1Cut';
 
       const filtered = products.filter(p => {
         const matchesFilter = currentFilter === 'All' || p.tag === currentFilter;
@@ -4618,66 +3932,73 @@
       });
 
       grid.innerHTML = filtered.map(p => {
-        const woodNA = isWoodNA(p.key, selectedCut ? activeCut : '');
-        const price = getPrice(p, activeCut);
-        const limited = hasLimitedStock(p.key, activeCut);
-        const maxStock = getStock(p.key, activeCut);
+        const boxCut = getWoodSelectedCut(p.key);
+        const woodNA = isWoodNA(p.key, boxCut);
+        const activeCutForPrice = boxCut || '1x1Cut';
+        const activeCutImg = getWoodCutImage(p, boxCut);
+        const price = getPrice(p, activeCutForPrice);
+        const limited = boxCut ? hasLimitedStock(p.key, boxCut) : false;
+        const maxStock = boxCut ? getStock(p.key, boxCut) : 0;
+        const inBoxQty = boxCut ? getWoodTotalInCart(p.key, boxCut) : 0;
         const anyStock = hasAnyStock(p.key);
-        const cartKey = `${p.key}-${activeCut}`;
-        const cartItem = selectedCut ? woodCrate.find(i => i.cartKey === cartKey) : null;
-        const inBoxQty = cartItem ? cartItem.qty : 0;
-        const draftKey = getWoodDraftKey(p.key, activeCut);
+        const draftKey = getWoodDraftKey(p.key, activeCutForPrice);
         const woodInputVal = woodDraftQty[draftKey] !== undefined ? woodDraftQty[draftKey] : String(inBoxQty);
         const boxTotal = price * inBoxQty;
         const left = limited ? Math.max(0, maxStock - inBoxQty) : Infinity;
-        const canPlus = !woodNA && (!limited || left > 0) && !crateFull;
-        const canMinus = Boolean(selectedCut) && inBoxQty > 0;
-        const canEditNum = !woodNA && anyStock;
-        const isBig = activeCut === 'Uncut';
+        const canPlus = Boolean(boxCut) && !woodNA && (!limited || left > 0) && !crateFull;
+        const canMinus = Boolean(boxCut) && inBoxQty > 0;
+        const canEditNum = Boolean(boxCut) && !woodNA && anyStock;
+        const isBig = boxCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
         const safeKeyId = p.key.replace(/[^a-zA-Z0-9_-]/g, '_');
 
         const cut1x1Stock = formatCutStockText(p.key, '1x1Cut');
         const cutUncutStock = formatCutStockText(p.key, 'Uncut');
-        const cutInfoLabel = `Info · ${selectedCut || 'Cut'}`;
+
+        const c1Blocked = isWoodNA(p.key, '1x1Cut');
+        const c2Blocked = isWoodNA(p.key, 'Uncut');
 
         return `
           <div class="card ${inBoxQty > 0 ? 'has-items' : ''} ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="woodbox-hud">
               <div class="woodbox-top-price-bar">
                 <div class="price-and-badges">
-                  <span class="condition-badge ${badgeClass}">${p.tag}</span>
-                  <span class="card-cut-chip ${selectedCut ? 'active-cut' : ''}">${selectedCut || 'No Cut'}</span>
+                  <span class="condition-badge ${badgeClass}">${p.tag.toUpperCase()}</span>
                 </div>
                 <span class="card-price-top-center">${formatPrice(price)}</span>
-                <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">Wiki ↗</a>
+                <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">WIKI ↗</a>
               </div>
             </div>
 
             <div class="woodbox-body">
-              <div class="plank-stage ${isBig ? 'big-plank' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="Click to view ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
-                <img class="plank-img" src="${p.plankImg}" alt="${p.name} plank" onerror="this.style.display='none'">
-                <div class="plank-box-name">${p.name}</div>
+              <div class="plank-stage ${isBig ? 'big-plank' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
+                <img class="plank-img" src="${activeCutImg}" alt="${p.name} ${boxCut || 'plank'}" onerror="this.style.display='none'">
+                <div class="plank-box-name">${p.name.toUpperCase()}</div>
+              </div>
+
+              <div class="box-cut-row">
+                <button type="button" class="box-cut-btn ${boxCut === '1x1Cut' ? 'selected' : ''} ${c1Blocked ? 'blocked' : ''}" ${c1Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', '1x1Cut')">1X1CUT</button>
+                <button type="button" class="box-cut-btn ${boxCut === 'Uncut' ? 'selected' : ''} ${c2Blocked ? 'blocked' : ''}" ${c2Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', 'Uncut')">UNCUT</button>
               </div>
 
               <div class="woodbox-sub-row">
-                <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">Sub: ${formatPrice(boxTotal)}</div>
+                <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">SUB: ${formatPrice(boxTotal)}</div>
               </div>
 
               <div class="stock-breakdown">
                 <div class="stock-pill">
-                  <span class="stock-pill-label">1x1cut.Stock:</span>
+                  <span class="stock-pill-label">1X1CUT:</span>
                   <span class="stock-pill-val ${cut1x1Stock.cls}">${cut1x1Stock.text}</span>
                 </div>
                 <div class="stock-pill">
-                  <span class="stock-pill-label">Uncut.Stock:</span>
+                  <span class="stock-pill-label">UNCUT:</span>
                   <span class="stock-pill-val ${cutUncutStock.cls}">${cutUncutStock.text}</span>
                 </div>
               </div>
 
               <div class="woodbox-controls">
                 <div class="live-qty-row">
-                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add to wood cart">+</button>
+                  <button type="button" class="live-step-btn plus-btn" data-plus-key="${p.key}" ${canPlus ? '' : 'disabled'} onclick="addToCart('${p.key}', this)" title="Add 1 wood unit">+</button>
                   <input
                     type="text"
                     inputmode="numeric"
@@ -4691,10 +4012,10 @@
                     onchange="commitWoodEditableQty('${p.key}')"
                     aria-label="${p.name} quantity"
                   >
-                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="changeQty('wood', '${cartKey}', -1)" title="Remove from wood cart">−</button>
+                  <button type="button" class="live-step-btn minus-btn" ${canMinus ? '' : 'disabled'} onclick="decrementWoodByKey('${p.key}', '${boxCut}')" title="Remove 1 wood unit">−</button>
                 </div>
 
-                <button type="button" class="cutinfo-btn" ${selectedCut ? '' : 'disabled'} onclick="openCutInfoModal('${p.key}')">${cutInfoLabel}</button>
+                <button type="button" class="cutinfo-btn" onclick="openCutInfoModal('${p.key}')">CUT INFO</button>
               </div>
             </div>
           </div>
@@ -4703,89 +4024,45 @@
     }
 
     function addToCart(key, btnEl) {
-      if (!selectedCut) {
-        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
-        openCutPopup();
+      const cut = getWoodSelectedCut(key);
+      if (!cut) {
+        showNoticeMessage("SELECT 1X1CUT OR UNCUT ON THIS WOODBOX FIRST", true);
         return;
       }
-      if (isWoodNA(key, selectedCut)) {
-        showNoticeMessage("N/A - Unavailable", true);
+      if (isWoodNA(key, cut)) {
+        showNoticeMessage("N/A - UNAVAILABLE", true);
         return;
       }
       if (getStoreTotalQty('wood') >= MAX_WOOD_PER_PERSON) return;
 
       const product = products.find(p => p.key === key);
-      const cut = selectedCut;
       const maxStock = getStock(key, cut);
-      const cartKey = `${key}-${cut}`;
-      const existing = woodCrate.find(i => i.cartKey === cartKey);
-      const currentQty = existing ? existing.qty : 0;
-
-      if (currentQty >= maxStock) return;
+      const nextQty = getWoodTotalInCart(key, cut) + 1;
+      if (nextQty > maxStock) return;
 
       hideNoticeMessage();
-      if (existing) {
-        existing.qty++;
-      } else {
-        woodCrate.push({
-          cartKey,
-          key,
-          name: product.name,
-          image: product.plankImg,
-          cut,
-          price: getPrice(product, cut),
-          maxStock,
-          qty: 1,
-          vehicle: '',
-          vehicleMissing: false
-        });
-      }
-      const nextQty = existing ? existing.qty : 1;
+      setWoodBoxQuantity(key, cut, nextQty, product, maxStock);
+
       woodDraftQty[getWoodDraftKey(key, cut)] = String(nextQty);
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
       shakeCartHeartbeat();
       const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
       flashGreen(refreshedPlus || btnEl);
-      maybeShowUnliStockPopup(key, cut);
     }
 
-    function changeQty(storeType, cartKey, delta) {
-      const targetCrate = getCrateByStore(storeType);
-      const item = targetCrate.find(i => i.cartKey === cartKey);
-      if (!item) return;
+    function decrementWoodByKey(key, cut) {
+      if (!cut) return;
+      const product = products.find(p => p.key === key);
+      if (!product) return;
+      const currentQty = getWoodTotalInCart(key, cut);
+      if (currentQty <= 0) return;
 
-      const storeLimit = storeType === 'item' ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
-      if (delta > 0 && getStoreTotalQty(storeType) >= storeLimit) return;
-
-      if (delta > 0 && storeType === 'item' && item.itemIndex !== undefined) {
-        const storeItem = ITEMS[item.itemIndex];
-        if (storeItem && getItemRemainingStockForOption(storeItem, item.itemIndex, item.cut) <= 0) {
-          return;
-        }
-      }
-
-      const nextQty = item.qty + delta;
-      if (nextQty > item.maxStock) return;
-      item.qty = nextQty;
-      if (item.qty <= 0) {
-        if (storeType === 'item') {
-          itemCrate = itemCrate.filter(i => i.cartKey !== cartKey);
-        } else {
-          woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
-        }
-      }
-      if (storeType === 'item' && item.itemIndex !== undefined) {
-        itemDraftQty[item.itemIndex] = nextQty > 0 ? String(nextQty) : '';
-        delete itemEntryErrors[item.itemIndex];
-      } else if (storeType === 'wood') {
-        woodDraftQty[getWoodDraftKey(item.key, item.cut)] = nextQty > 0 ? String(nextQty) : '0';
-      }
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
+      const nextQty = currentQty - 1;
+      setWoodBoxQuantity(key, cut, nextQty, product, getStock(key, cut));
+      woodDraftQty[getWoodDraftKey(key, cut)] = String(nextQty);
       updateCartUI();
       renderProducts();
-      if (delta > 0) shakeCartHeartbeat();
     }
 
     function removeItem(storeType, cartKey) {
@@ -4796,14 +4073,17 @@
           itemDraftQty[removed.itemIndex] = '';
           delete itemEntryErrors[removed.itemIndex];
         }
+        if (itemCrate.length === 0) {
+          itemShopTruckKey = '';
+          itemShopTruckAlert = false;
+        }
       } else {
         const removed = woodCrate.find(i => i.cartKey === cartKey);
         woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
         if (removed) {
-          woodDraftQty[getWoodDraftKey(removed.key, removed.cut)] = '0';
+          woodDraftQty[getWoodDraftKey(removed.key, removed.cut)] = String(getWoodTotalInCart(removed.key, removed.cut));
         }
       }
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
     }
@@ -4814,12 +4094,13 @@
         itemCrate = [];
         itemDraftQty = {};
         itemEntryErrors = {};
+        itemShopTruckKey = '';
+        itemShopTruckAlert = false;
       } else {
         if (woodCrate.length === 0) return;
         woodCrate = [];
         woodDraftQty = {};
       }
-      if (!hasMoreThanOneCartEntry()) allTruckApplied = false;
       updateCartUI();
       renderProducts();
     }
@@ -4831,60 +4112,74 @@
       itemDraftQty = {};
       itemEntryErrors = {};
       woodDraftQty = {};
-      allTruckApplied = false;
+      itemShopTruckKey = '';
+      itemShopTruckAlert = false;
       hideNoticeMessage();
       updateCartUI();
       renderProducts();
     }
 
-    function renderCrateSectionList(storeType, listEl, emptyText) {
+    function renderCrateSectionList(storeType, listEl) {
       const items = getCrateByStore(storeType);
       if (items.length === 0) {
-        listEl.innerHTML = `<p class="store-crate-empty">${emptyText}</p>`;
+        listEl.innerHTML = '';
+        return;
+      }
+
+      if (storeType === 'wood') {
+        listEl.innerHTML = items.map(box => {
+          syncWoodBoxTruckSplit(box);
+          const assigned = getSplitAssignedCount(box.trucks);
+          const isComplete = assigned === box.qty;
+          const thumbSrc = getEntryImageUrl(box);
+          const boxSub = box.price * box.qty;
+
+          let truckBtnClass = 'cart-item-truck-btn';
+          if (isComplete) {
+            truckBtnClass = 'cart-item-truck-btn assigned';
+          } else if (box.needsTruckAlert || assigned > 0) {
+            truckBtnClass = 'cart-item-truck-btn missing';
+          }
+
+          const mediaHtml = thumbSrc
+            ? `<div class="cart-item-media">
+                 <img class="cart-mini-thumb" src="${thumbSrc}" alt="${box.name}" onerror="this.style.display='none'">
+               </div>`
+            : '';
+
+          return `
+            <div class="cart-item">
+              <button class="remove-item-btn" onclick="removeItem('wood', '${box.cartKey}')" title="Remove">&times;</button>
+              <div class="cart-item-info">
+                <h4>${box.qty}x ${box.name.toUpperCase()} [${box.cut.toUpperCase()}]</h4>
+                <span class="cart-item-price">${formatPrice(boxSub)}</span>
+                <span class="cart-item-summary ${isComplete ? '' : 'incomplete'}">${formatTruckSummaryText(box)}</span>
+                <div class="cart-item-actions">
+                  <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForBox('${box.cartKey}')">EDIT TRUCKS</button>
+                </div>
+              </div>
+              ${mediaHtml}
+            </div>
+          `;
+        }).join('');
         return;
       }
 
       listEl.innerHTML = items.map(item => {
-        const vCfg = getVehicleConfig(item.vehicle);
         const itemSub = item.price * item.qty;
-        const vFee = vCfg ? vCfg.price : 0;
-        const rowTotal = itemSub + vFee;
         const thumbSrc = getEntryImageUrl(item);
-
-        let truckBtnClass = 'cart-item-truck-btn';
-        let truckBtnText = '🚚 Pick Truck';
-        if (vCfg) {
-          truckBtnClass = 'cart-item-truck-btn assigned';
-          truckBtnText = `🚚 ${vCfg.label}`;
-        } else if (item.vehicleMissing) {
-          truckBtnClass = 'cart-item-truck-btn missing';
-          truckBtnText = '🚚 Select Truck!';
-        }
-
         const mediaHtml = thumbSrc
           ? `<div class="cart-item-media">
-               <img class="cart-mini-thumb ${storeType === 'item' ? 'item-thumb' : ''}" src="${thumbSrc}" alt="${item.name}" onerror="this.style.display='none'">
+               <img class="cart-mini-thumb item-thumb" src="${thumbSrc}" alt="${item.name}" onerror="this.style.display='none'">
              </div>`
           : '';
 
         return `
           <div class="cart-item">
-            <button class="remove-item-btn" onclick="removeItem('${storeType}', '${item.cartKey}')" title="Remove item">&times;</button>
+            <button class="remove-item-btn" onclick="removeItem('item', '${item.cartKey}')" title="Remove">&times;</button>
             <div class="cart-item-info">
-              <div class="cart-item-text">
-                <h4>${item.name} [${item.cut}]</h4>
-                <span class="cart-item-price">${formatPrice(item.price)} ea · Line: ${formatPrice(rowTotal)}</span>
-              </div>
-              <div class="cart-item-middle-truck">
-                <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForEntry('${storeType}', '${item.cartKey}', false)">${truckBtnText}</button>
-              </div>
-              <div class="cart-item-actions">
-                <div class="qty-controls">
-                  <button onclick="changeQty('${storeType}', '${item.cartKey}', -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button onclick="changeQty('${storeType}', '${item.cartKey}', 1)">+</button>
-                </div>
-              </div>
+              <h4>${item.qty} ${item.name.toUpperCase()} [${item.cut.toUpperCase()}]</h4>
+              <span class="cart-item-price">${formatPrice(itemSub)}</span>
             </div>
             ${mediaHtml}
           </div>
@@ -4907,6 +4202,11 @@
       document.getElementById('header-total').innerText = formattedTotal;
       document.getElementById('cart-total').innerText = formattedTotal;
 
+      const woodSec = document.getElementById('wood-crate-section');
+      const itemSec = document.getElementById('item-crate-section');
+      if (woodSec) woodSec.style.display = woodCount > 0 ? 'block' : 'none';
+      if (itemSec) itemSec.style.display = itemCount > 0 ? 'block' : 'none';
+
       document.getElementById('wood-crate-count').innerText = woodCount;
       document.getElementById('wood-crate-max').innerText = MAX_WOOD_PER_PERSON;
       document.getElementById('wood-crate-subtotal').innerText = formatPrice(woodSub);
@@ -4915,8 +4215,9 @@
       document.getElementById('item-crate-max').innerText = MAX_ITEM_PER_PERSON;
       document.getElementById('item-crate-subtotal').innerText = formatPrice(itemSub);
 
-      renderCrateSectionList('wood', document.getElementById('wood-crate-list'), `Wood cart is empty (0/${MAX_WOOD_PER_PERSON})`);
-      renderCrateSectionList('item', document.getElementById('item-crate-list'), `ItemShop cart is empty (0/${MAX_ITEM_PER_PERSON})`);
+      renderItemShopTruckBar();
+      renderCrateSectionList('wood', document.getElementById('wood-crate-list'));
+      renderCrateSectionList('item', document.getElementById('item-crate-list'));
     }
 
     function toggleCart() {
@@ -4942,19 +4243,18 @@
       try { return Promise.resolve(Boolean(document.execCommand('copy'))); } catch (_) { return Promise.resolve(false); }
     }
 
-    function renderReceiptVisuals(items) {
+    function renderReceiptVisuals(allItems) {
       const box = document.getElementById('receipt-visual-box');
       if (!box) return;
-      box.innerHTML = items.map(i => {
+      box.innerHTML = allItems.map(i => {
         const imgSrc = getEntryImageUrl(i);
-        const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
         const itemTotal = i.price * i.qty;
         const thumbHtml = imgSrc
           ? `<img class="receipt-mini-thumb ${i.store === 'item' ? 'item-thumb' : ''}" src="${imgSrc}" alt="${i.name}" onerror="this.style.display='none'">`
           : '';
         return `
           <div class="receipt-visual-row">
-            <span>${qtyPrefix}${i.name} [${i.cut}]</span>
+            <span>${i.qty} ${i.name.toUpperCase()} [${i.cut.toUpperCase()}]</span>
             <span class="receipt-visual-meta">${formatPrice(itemTotal)}</span>
             ${thumbHtml}
           </div>
@@ -4970,79 +4270,85 @@
       const allItems = getAllCrateItems();
       if (allItems.length === 0) return;
 
-      const hasCutSelected = Boolean(selectedCut);
-      if (woodCrate.length > 0 && !hasCutSelected) {
-        showNoticeMessage("Choose 1x1Cut or Uncut first", true);
-        return;
-      }
-
-      const missingTruck = findFirstMissingTruckItem();
-      if (missingTruck) {
-        woodCrate.forEach(item => { item.vehicleMissing = !item.vehicle; });
-        itemCrate.forEach(item => { item.vehicleMissing = !item.vehicle; });
-        updateCartUI();
-        showNoticeMessage("Please choose a truck for your items before ordering.", true);
-        openVehicleModalForEntry(missingTruck.storeType, missingTruck.cartKey, true);
-        return;
-      }
-
-      const groups = [];
-      const groupMap = new Map();
-      const allTruckKey = allTruckApplied
-        ? (allItems.find(i => i.vehicle)?.vehicle || '')
-        : '';
-
-      allItems.forEach(item => {
-        const vKey = item.vehicle || 'none';
-        if (!groupMap.has(vKey)) {
-          const g = {
-            vehicleKey: vKey,
-            isAllGroup: Boolean(allTruckApplied && vKey === allTruckKey),
-            items: []
-          };
-          groupMap.set(vKey, g);
-          groups.push(g);
-        }
-        groupMap.get(vKey).items.push(item);
+      woodCrate.forEach(box => {
+        syncWoodBoxTruckSplit(box);
+        box.needsTruckAlert = getSplitAssignedCount(box.trucks) !== box.qty;
       });
 
-      if (allTruckApplied && groups.length > 1) {
-        groups.sort((a, b) => (a.isAllGroup === b.isAllGroup ? 0 : (a.isAllGroup ? -1 : 1)));
+      const incompleteBox = findFirstIncompleteWoodBox();
+      if (incompleteBox) {
+        updateCartUI();
+        showNoticeMessage(`ASSIGN TRUCKS FOR ${incompleteBox.qty}x ${incompleteBox.name.toUpperCase()} FIRST.`, true);
+        openVehicleModalForBox(incompleteBox.cartKey);
+        return;
       }
 
+      if (itemCrate.length > 0 && !getVehicleConfig(itemShopTruckKey)) {
+        itemShopTruckAlert = true;
+        updateCartUI();
+        showNoticeMessage("PICK 1 TRUCK FOR YOUR ITEMSHOP ITEMS FIRST.", true);
+        return;
+      }
+
+      const lines = ['ORDER!'];
       let grandTotal = 0;
-      const lines = [];
 
-      groups.forEach(g => {
-        const vCfg = getVehicleConfig(g.vehicleKey);
-        const truckLabel = vCfg ? vCfg.label : 'NoTruck';
-        const truckFee = vCfg ? vCfg.price : 0;
-        let groupItemsTotal = 0;
+      VEHICLE_SLIDES.forEach(slide => {
+        const groupEntries = [];
+        let truckCount = 0;
+        let woodGroupPrice = 0;
 
-        g.items.forEach(i => {
-          const isItemStoreEntry = i.store === 'item';
-          const rawLabel = isItemStoreEntry ? i.name : i.key;
-          const label = String(rawLabel || '').toLowerCase();
-          const qtyPrefix = i.qty > 1 ? `${i.qty}x ` : '';
-          const itemTotal = i.price * i.qty;
-          groupItemsTotal += itemTotal;
-          lines.push(`> ${qtyPrefix}${label} [${i.cut}]  =${formatReceiptAmount(itemTotal)}.`);
+        woodCrate.forEach(box => {
+          const countOnTruck = normalizeTruckSplit(box.trucks)[slide.key] || 0;
+          if (countOnTruck > 0) {
+            truckCount += countOnTruck;
+            const sub = countOnTruck * box.price;
+            woodGroupPrice += sub;
+            groupEntries.push({
+              name: box.name,
+              cut: box.cut,
+              qty: countOnTruck,
+              subtotal: sub
+            });
+          }
         });
 
-        const groupTotalWithTruck = groupItemsTotal + truckFee;
-        grandTotal += groupTotalWithTruck;
-        lines.push(`__${truckLabel}.__= ${formatReceiptAmount(groupTotalWithTruck)}.`);
+        if (truckCount === 0) return;
+
+        groupEntries.forEach(entry => {
+          lines.push(`> ${entry.qty} ${entry.name} [${entry.cut}] =${compactNum(entry.subtotal)}.`);
+        });
+
+        const truckTotalFee = truckCount * slide.price;
+        grandTotal += woodGroupPrice + truckTotalFee;
+        lines.push(`${slide.receiptTag}= ${formatReceiptAmount(truckTotalFee)}.`);
       });
 
-      const receipt = `ORDER!\n${lines.join("\n")}\n-# Total :  ${formatPrice(grandTotal)}.\n||@franzsarm1017||`;
+      if (itemCrate.length > 0) {
+        itemCrate.forEach(item => {
+          const itemSub = item.price * item.qty;
+          grandTotal += itemSub;
+          lines.push(`> ${item.qty} ${item.name} [${item.cut}] =${compactNum(itemSub)}.`);
+        });
+        const itemTruckCfg = getVehicleConfig(itemShopTruckKey);
+        if (itemTruckCfg) {
+          grandTotal += itemTruckCfg.price;
+          lines.push(`${itemTruckCfg.receiptTag}= ${formatReceiptAmount(itemTruckCfg.price)}.`);
+        }
+      }
+
+      lines.push(`Total: ${grandTotal === 0 ? '0' : compactNum(grandTotal)}.`);
+      lines.push('||@sarm1017||');
+
+      const receipt = lines.join('\n');
 
       saveOrderToSession(receipt);
       renderReceiptVisuals(allItems);
       const textarea = document.getElementById('receipt-text');
       textarea.value = receipt;
       const copyBtn = document.getElementById('copy-btn');
-      copyBtn.innerText = "Copy Order";
-      document.getElementById('autoclose-countdown').innerText = "Order locked for this session · tap Copy Order below";
+      copyBtn.innerText = "COPY ORDER";
+      document.getElementById('autoclose-countdown').innerText = "ORDER LOCKED FOR SESSION · TAP COPY ORDER";
 
       const cartOverlay = document.getElementById('cart-overlay');
       if (cartOverlay && cartOverlay.classList.contains('open')) {
@@ -5057,8 +4363,8 @@
       textarea.select();
       await copyTextToClipboard(textarea.value);
       saveOrderToSession(textarea.value);
-      btn.innerText = "Copied!";
-      document.getElementById('autoclose-countdown').innerText = "Copied to clipboard · paste on My Post";
+      btn.innerText = "COPIED!";
+      document.getElementById('autoclose-countdown').innerText = "COPIED TO CLIPBOARD · PASTE ON MY POST";
     }
 
     function closeStoreNow() {
@@ -5070,9 +4376,6 @@
     } else {
       renderProducts();
       updateCartUI();
-      if (activeStore === 'wood' && !selectedCut) {
-        openCutPopup();
-      }
     }
   </script>
 </body>
