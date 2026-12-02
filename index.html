@@ -520,43 +520,73 @@
       flex-shrink: 0;
     }
 
-    /* Per-Woodbox Required Cut Selector */
+    /* Per-Woodbox Required Cut Selector (Obvious Tappable Buttons) */
     .box-cut-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.28rem;
+      gap: 0.3rem;
       width: 100%;
     }
     .box-cut-btn {
-      min-height: 25px;
-      padding: 0 0.3rem;
-      border-radius: 7px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+      position: relative;
+      min-height: 28px;
+      padding: 0 0.34rem;
+      border-radius: 8px;
+      border: 1.5px solid #3c5ca8;
+      background: linear-gradient(180deg, #1b2c63 0%, #101b3f 100%);
+      color: #eef6ff;
       font-size: 0.68rem;
       font-weight: 900;
+      letter-spacing: 0.03em;
+      box-shadow: 0 3px 0 #070c1d, 0 0 10px rgba(0, 240, 255, 0.14);
       cursor: pointer;
       touch-action: manipulation;
-      transition: all 0.14s ease;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
       white-space: nowrap;
+    }
+    .box-cut-btn::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      margin-right: 4px;
+      vertical-align: middle;
+      opacity: 0.85;
     }
     .box-cut-btn:hover:not(:disabled) {
       border-color: var(--cyan);
       color: var(--cyan);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #070c1d, 0 0 14px rgba(0, 240, 255, 0.28);
+    }
+    .box-cut-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #070c1d;
     }
     .box-cut-btn.selected {
-      background: linear-gradient(135deg, #00f0ff 0%, #00a8ff 100%);
+      background: linear-gradient(180deg, #42f5ff 0%, #00b8e6 100%);
       color: #030b1c;
       border-color: #ffffff;
-      box-shadow: 0 0 10px var(--cyan-glow);
+      box-shadow: 0 3px 0 #005b7a, 0 0 14px var(--cyan-glow);
+    }
+    .box-cut-btn.selected::before {
+      background: #030b1c;
+      opacity: 1;
     }
     .box-cut-btn.blocked,
     .box-cut-btn:disabled {
       background: rgba(255, 42, 133, 0.14);
       color: #ff6b8b;
       border-color: rgba(255, 42, 133, 0.45);
+      box-shadow: none;
+      transform: none;
       cursor: not-allowed;
+    }
+    .box-cut-btn.blocked::before,
+    .box-cut-btn:disabled::before {
+      display: none;
     }
 
     /* Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) */
@@ -1319,12 +1349,17 @@
         padding: 0.1rem 0.36rem;
       }
       .box-cut-row {
-        gap: 0.2rem;
+        gap: 0.22rem;
       }
       .box-cut-btn {
-        min-height: 23px;
+        min-height: 25px;
         font-size: 0.6rem;
-        padding: 0 0.18rem;
+        padding: 0 0.2rem;
+      }
+      .box-cut-btn::before {
+        width: 4px;
+        height: 4px;
+        margin-right: 3px;
       }
       .card-box-total {
         font-size: 0.6rem;
@@ -2466,7 +2501,7 @@
 
     // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") to use default plankImg
     const CUT_IMAGES = {
-      "Phantom":     ["Image/SampleWood.jpg", ""],
+      "Phantom":     ["", ""],
       "Sinister":    ["", ""],
       "Spooky":      ["", ""],
       "Blue Spruce": ["", ""],
