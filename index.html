@@ -2109,26 +2109,26 @@
       "Sinister":    [5, 0],
       "Spooky":      [5, 0],
       "Blue Spruce": [5, 0],
-      "Maple":       [50, 0],
+      "Maple":       [20, 0],
 
       // Rare (blank = unlimited)
-      "Frost":       ["", "0"],
-      "Cavecrawler": ["", "0"],
-      "Gold":        ["", "0"],
-      "Zombie":      ["", "0"],
+      "Frost":       ["", ""],
+      "Cavecrawler": ["", ""],
+      "Gold":        ["1", "1"],
+      "Zombie":      ["", ""],
       "Palm":        ["", "5"],
-      "Snowglow":    ["", "0"],
-      "Koa":         ["", "0"],
-      "Walnut":      ["", "0"],
+      "Snowglow":    ["", ""],
+      "Koa":         ["", ""],
+      "Walnut":      ["", "1"],
 
       // Common (blank = unlimited)
-      "Volcano":     ["", "0"],
-      "Fir":         ["", "0"],
-      "Pine":        ["", "0"],
-      "Birch":       ["", "0"],
-      "Cherry":      ["", "0"],
-      "Elm":         ["", "0"],
-      "Oak":         ["", "0"]
+      "Volcano":     ["", ""],
+      "Fir":         ["", ""],
+      "Pine":        ["", ""],
+      "Birch":       ["2", ""],
+      "Cherry":      ["", ""],
+      "Elm":         ["", ""],
+      "Oak":         ["", ""]
     };
 
     // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") to use default plankImg
@@ -2140,7 +2140,7 @@
       "Maple":       ["", ""],
       "Frost":       ["", ""],
       "Cavecrawler": ["", ""],
-      "Gold":        ["", ""],
+      "Gold":        ["Image/gold1x1cut.jpg", "Image/golduncut.jpg"],
       "Zombie":      ["", ""],
       "Volcano":     ["", ""],
       "Palm":        ["", ""],
@@ -2312,7 +2312,7 @@
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
       <h3>ORDER RECEIPT</h3>
-      <p>AUTO-COPIED FROM CART · PASTE ON <strong>MY POST</strong>:</p>
+      <p>AUTO-COPIED FROM CART</p>
       <div class="autoclose-note" id="autoclose-countdown">
         <span id="receipt-status-text">AUTO-COPIED TO CLIPBOARD</span>
         <span class="lock-timer-pill" id="lock-countdown-pill">LOCKS IN 30S</span>
@@ -2412,12 +2412,22 @@
     let receiptLockTimer = null;
     let receiptLockInterval = null;
 
-    function maybeShowUnlimitedReminderOnce(key, cut) {
-      if (!key || !cut) return;
-      if (hasLimitedStock(key, cut)) return;
-      if (shownUnlimitedReminderForWood[key]) return;
+    function triggerUnlimitedReminderAndResetZero(key, cut) {
       shownUnlimitedReminderForWood[key] = true;
+      woodDraftQty[getWoodDraftKey(key, cut)] = '0';
+      const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
+      if (inputEl) inputEl.value = '0';
+      renderProducts();
       openUnlimitedReminderModal();
+      return true;
+    }
+
+    function shouldInterceptUnlimitedWoodAdd(key, cut) {
+      if (!key || !cut) return false;
+      if (hasLimitedStock(key, cut)) return false;
+      if (shownUnlimitedReminderForWood[key]) return false;
+      return triggerUnlimitedReminderAndResetZero(key, cut);
     }
 
     function openUnlimitedReminderModal() {
@@ -2982,6 +2992,10 @@
         targetQty = 1;
       }
 
+      if (targetQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) {
+        return;
+      }
+
       const maxStock = getStock(key, cut);
       if (targetQty > maxStock) {
         targetQty = maxStock;
@@ -3004,7 +3018,6 @@
         shakeCartHeartbeat();
         const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
         flashGreen(refreshedPlus);
-        maybeShowUnlimitedReminderOnce(key, cut);
       }
     }
 
@@ -3502,6 +3515,10 @@
       }
       if (getStoreTotalQty('wood') >= MAX_WOOD_PER_PERSON) return;
 
+      if (shouldInterceptUnlimitedWoodAdd(key, cut)) {
+        return;
+      }
+
       const product = products.find(p => p.key === key);
       const maxStock = getStock(key, cut);
       const nextQty = getWoodTotalInCart(key, cut) + 1;
@@ -3516,8 +3533,6 @@
       shakeCartHeartbeat();
       const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
       flashGreen(refreshedPlus || btnEl);
-
-      maybeShowUnlimitedReminderOnce(key, cut);
     }
 
     function decrementWoodByKey(key, cut) {
