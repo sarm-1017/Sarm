@@ -1431,7 +1431,7 @@
       }
     }
 
-    /* Cut Info Popup (Description Only) */
+    /* Cut Info Popup (Both Cuts Always Visible) */
     .cutinfo-overlay {
       position: fixed;
       inset: 0;
@@ -1446,7 +1446,7 @@
     .cutinfo-overlay.open { display: flex; }
     .cutinfo-popup {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       background:
@@ -1454,7 +1454,7 @@
         linear-gradient(165deg, #0f193d 0%, #070d24 100%);
       border: 2px solid var(--cyan);
       border-radius: 18px;
-      padding: 1.45rem 1.35rem;
+      padding: 1.35rem 1.3rem;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 36px rgba(0, 240, 255, 0.34);
       text-align: center;
     }
@@ -1466,21 +1466,43 @@
       text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
       margin-bottom: 0.95rem;
     }
-    .cutinfo-popup-spec {
+    .cutinfo-specs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+    .cutinfo-spec-block {
       background: #050814;
       border: 1.5px solid rgba(0, 255, 136, 0.45);
       border-left: 6px solid var(--emerald);
       border-radius: 12px;
-      padding: 1.05rem 1.1rem;
-      font-family: monospace;
-      font-size: clamp(0.98rem, 3.2vw, 1.16rem);
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+    .cutinfo-spec-block.uncut-block {
+      border-color: rgba(0, 240, 255, 0.45);
+      border-left-color: var(--cyan);
+    }
+    .cutinfo-spec-label {
+      font-size: 0.78rem;
       font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--emerald);
-      line-height: 1.45;
+      margin-bottom: 0.32rem;
+    }
+    .cutinfo-spec-block.uncut-block .cutinfo-spec-label {
+      color: var(--cyan);
+    }
+    .cutinfo-popup-spec {
+      font-family: monospace;
+      font-size: clamp(0.95rem, 3vw, 1.12rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.42;
       white-space: normal;
       word-break: break-word;
-      margin-bottom: 1.15rem;
-      text-align: left;
     }
     .cutinfo-popup-close {
       width: 100%;
@@ -2642,11 +2664,20 @@
     </main>
   </div>
 
-  <!-- Cut Info Modal (Description Only) -->
+  <!-- Cut Info Modal (Both Cuts Always Visible) -->
   <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
     <div class="cutinfo-popup" onclick="event.stopPropagation()">
       <h3 id="cutinfo-popup-title">WOOD NAME</h3>
-      <div class="cutinfo-popup-spec" id="cutinfo-popup-spec"></div>
+      <div class="cutinfo-specs-stack">
+        <div class="cutinfo-spec-block">
+          <div class="cutinfo-spec-label">1X1CUT INFO</div>
+          <div class="cutinfo-popup-spec" id="cutinfo-popup-spec-1x1"></div>
+        </div>
+        <div class="cutinfo-spec-block uncut-block">
+          <div class="cutinfo-spec-label">UNCUT INFO</div>
+          <div class="cutinfo-popup-spec" id="cutinfo-popup-spec-uncut"></div>
+        </div>
+      </div>
       <button type="button" class="cutinfo-popup-close" onclick="closeCutInfoModal()">CLOSE</button>
     </div>
   </div>
@@ -3848,11 +3879,10 @@
     function openCutInfoModal(key) {
       const product = products.find(p => p.key === key);
       if (!product) return;
-      const boxCut = getWoodSelectedCut(key) || '1x1Cut';
-      const spec = (boxCut === 'Uncut' ? product.descUncut : product.desc1x1).trim();
 
-      document.getElementById('cutinfo-popup-title').textContent = `${product.name.toUpperCase()} [${boxCut.toUpperCase()}]`;
-      document.getElementById('cutinfo-popup-spec').textContent = spec;
+      document.getElementById('cutinfo-popup-title').textContent = product.name.toUpperCase();
+      document.getElementById('cutinfo-popup-spec-1x1').textContent = (product.desc1x1 || '').trim();
+      document.getElementById('cutinfo-popup-spec-uncut').textContent = (product.descUncut || '').trim();
       document.getElementById('cutinfo-modal').classList.add('open');
     }
 
@@ -4517,6 +4547,3 @@
   </script>
 </body>
 </html>
-
-
-
