@@ -490,7 +490,7 @@
     /* 1x1Cut & Uncut images zoom to fit nicely inside the box */
     .plank-stage.is-cut-photo .plank-img {
       object-fit: cover;
-      transform: scale(1);
+      transform: scale(1.25);
       transform-origin: center;
     }
 
@@ -1488,6 +1488,68 @@
       cursor: pointer;
     }
 
+    /* Required-X Unlimited Stock Reminder Popup (Blocks Surrounding) */
+    .unlim-reminder-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.95);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 650;
+      padding: 1rem;
+    }
+    .unlim-reminder-overlay.open {
+      display: flex;
+    }
+    .unlim-reminder-card {
+      width: 100%;
+      max-width: 440px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.16), transparent 62%),
+        linear-gradient(165deg, #0f193d 0%, #070d24 100%);
+      border: 2px solid var(--amber);
+      border-radius: 18px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.96), 0 0 34px rgba(255, 209, 102, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .unlim-reminder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.28);
+      padding-bottom: 0.6rem;
+    }
+    .unlim-reminder-top h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .unlim-reminder-body {
+      background: #050814;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .unlim-reminder-sub {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* Centered Cart Popup */
     .cart-overlay {
       position: fixed;
@@ -2421,6 +2483,20 @@
     </div>
   </header>
 
+  <!-- Required-X Unlimited Stock Reminder Popup (Blocks Surrounding) -->
+  <div class="unlim-reminder-overlay" id="unlim-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="unlim-reminder-title">
+    <div class="unlim-reminder-card">
+      <div class="unlim-reminder-top">
+        <h3 id="unlim-reminder-title">Reminder</h3>
+        <button type="button" class="close-btn" onclick="closeUnlimitedReminderModal()" aria-label="Close reminder">&times;</button>
+      </div>
+      <div class="unlim-reminder-body">
+        Unlimited Stock mean i currently don't have the wood on stock and will get it by when you order it,if your okay in waiting please continue to browse the store
+      </div>
+      <div class="unlim-reminder-sub">TAP &times; TO CLOSE THIS REMINDER</div>
+    </div>
+  </div>
+
   <!-- Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) -->
   <div class="wood-zoom-overlay" id="wood-zoom-modal" onclick="if(event.target === this) closeWoodZoomModal()">
     <div class="wood-zoom-card" onclick="event.stopPropagation()">
@@ -2727,6 +2803,27 @@
     let woodZoomOpenRaf = null;
     let activeZoomedWoodKey = '';
     let activeZoomSlotIndex = 0;
+
+    function openUnlimitedReminderModal() {
+      const modal = document.getElementById('unlim-reminder-modal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeUnlimitedReminderModal() {
+      const modal = document.getElementById('unlim-reminder-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    // Prevent Escape from closing the required-X Unlimited Stock Reminder modal
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const unlimModal = document.getElementById('unlim-reminder-modal');
+        if (unlimModal && unlimModal.classList.contains('open')) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }
+    }, true);
 
     function getWoodCutImage(product, cut = "") {
       if (!product) return "";
@@ -3590,6 +3687,9 @@
         shakeCartHeartbeat();
         const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
         flashGreen(refreshedPlus);
+        if (!hasLimitedStock(key, cut)) {
+          openUnlimitedReminderModal();
+        }
       }
     }
 
@@ -4074,6 +4174,10 @@
       shakeCartHeartbeat();
       const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
       flashGreen(refreshedPlus || btnEl);
+
+      if (!hasLimitedStock(key, cut)) {
+        openUnlimitedReminderModal();
+      }
     }
 
     function decrementWoodByKey(key, cut) {
@@ -4405,4 +4509,5 @@
   </script>
 </body>
 </html>
+
 
