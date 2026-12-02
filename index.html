@@ -1965,6 +1965,21 @@
       font-weight: 800;
       color: var(--cyan);
       margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .lock-timer-pill {
+      color: var(--amber);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      white-space: nowrap;
     }
     .receipt-preview {
       width: 100%;
@@ -2030,17 +2045,6 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-    }
-    .btn-copy-primary {
-      background: var(--emerald);
-      color: #03180e;
-      border: none;
-      min-height: 46px;
-      padding: 0.82rem;
-      border-radius: 10px;
-      font-weight: 900;
-      font-size: 0.94rem;
-      cursor: pointer;
     }
     .btn-close-modal {
       background: #131e42;
@@ -2296,16 +2300,18 @@
     </div>
   </div>
 
-  <!-- Receipt Modal (Manual Copy Only) -->
+  <!-- Receipt Modal (Auto-Copied on Cart COPY ORDER + 30s Lock Countdown) -->
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
       <h3>ORDER RECEIPT</h3>
-      <p>TAP <strong>COPY ORDER</strong> BELOW, THEN PASTE ON <strong>MY POST</strong>:</p>
-      <div class="autoclose-note" id="autoclose-countdown">READY TO COPY</div>
+      <p>AUTO-COPIED FROM CART · PASTE ON <strong>MY POST</strong>:</p>
+      <div class="autoclose-note" id="autoclose-countdown">
+        <span id="receipt-status-text">AUTO-COPIED TO CLIPBOARD</span>
+        <span class="lock-timer-pill" id="lock-countdown-pill">LOCKS IN 30S</span>
+      </div>
       <div class="receipt-visual-box" id="receipt-visual-box"></div>
       <textarea id="receipt-text" class="receipt-preview" readonly onclick="this.select()"></textarea>
       <div class="modal-actions">
-        <button id="copy-btn" class="btn-copy-primary" onclick="copyReceiptManually()">COPY ORDER</button>
         <button class="btn-close-modal" onclick="closeStoreNow()">CLOSE NOW</button>
       </div>
     </div>
@@ -2346,6 +2352,7 @@
     const MAX_WOOD_PER_PERSON = 10;
     const MAX_ITEM_PER_PERSON = 100;
     const UNCUT_MULTIPLIER = 3;
+    const RECEIPT_LOCK_SECONDS = 30;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
@@ -2393,6 +2400,8 @@
     let woodZoomOpenRaf = null;
     let activeZoomedWoodKey = '';
     let activeZoomSlotIndex = 0;
+    let receiptLockTimer = null;
+    let receiptLockInterval = null;
 
     function openUnlimitedReminderModal() {
       const modal = document.getElementById('unlim-reminder-modal');
@@ -3101,14 +3110,49 @@
       }
     }
 
+    function clearReceiptLockTimers() {
+      if (receiptLockTimer) {
+        clearTimeout(receiptLockTimer);
+        receiptLockTimer = null;
+      }
+      if (receiptLockInterval) {
+        clearInterval(receiptLockInterval);
+        receiptLockInterval = null;
+      }
+    }
+
     function renderBlankLockedScreen() {
+      clearReceiptLockTimers();
       document.body.className = 'shop-locked';
       document.body.innerHTML = `
         <div class="locked-box">
-          <h2>ORDER COPIED</h2>
+          <h2>ORDER LOCKED</h2>
           <p>PASTE YOUR ORDER ON <strong>MY POST</strong>. THIS SESSION IS NOW CLOSED.</p>
         </div>
       `;
+    }
+
+    function startReceiptLockCountdown(seconds = RECEIPT_LOCK_SECONDS) {
+      clearReceiptLockTimers();
+      let remaining = seconds;
+      const pill = document.getElementById('lock-countdown-pill');
+      if (pill) pill.textContent = `LOCKS IN ${remaining}S`;
+
+      receiptLockInterval = setInterval(() => {
+        remaining -= 1;
+        const currentPill = document.getElementById('lock-countdown-pill');
+        if (currentPill) {
+          currentPill.textContent = `LOCKS IN ${Math.max(0, remaining)}S`;
+        }
+        if (remaining <= 0) {
+          clearInterval(receiptLockInterval);
+          receiptLockInterval = null;
+        }
+      }, 1000);
+
+      receiptLockTimer = setTimeout(() => {
+        renderBlankLockedScreen();
+      }, seconds * 1000);
     }
 
     function showNoticeMessage(msg, isError = true) {
@@ -3651,7 +3695,7 @@
       }).join('');
     }
 
-    function generateOrder() {
+    async function generateOrder() {
       if (hasSavedOrderInSession()) {
         renderBlankLockedScreen();
         return;
@@ -3685,25 +3729,21 @@
       renderReceiptVisuals(allItems);
       const textarea = document.getElementById('receipt-text');
       textarea.value = receipt;
-      const copyBtn = document.getElementById('copy-btn');
-      copyBtn.innerText = "COPY ORDER";
-      document.getElementById('autoclose-countdown').innerText = "ORDER LOCKED FOR SESSION · TAP COPY ORDER";
+
+      const copied = await copyTextToClipboard(receipt);
+      const statusEl = document.getElementById('receipt-status-text');
+      if (statusEl) {
+        statusEl.textContent = copied
+          ? "AUTO-COPIED TO CLIPBOARD"
+          : "TAP RECEIPT BOX TO COPY MANUALLY";
+      }
 
       const cartOverlay = document.getElementById('cart-overlay');
       if (cartOverlay && cartOverlay.classList.contains('open')) {
         cartOverlay.classList.remove('open');
       }
       document.getElementById('order-modal').classList.add('open');
-    }
-
-    async function copyReceiptManually() {
-      const textarea = document.getElementById('receipt-text');
-      const btn = document.getElementById('copy-btn');
-      textarea.select();
-      await copyTextToClipboard(textarea.value);
-      saveOrderToSession(textarea.value);
-      btn.innerText = "COPIED!";
-      document.getElementById('autoclose-countdown').innerText = "COPIED TO CLIPBOARD · PASTE ON MY POST";
+      startReceiptLockCountdown(RECEIPT_LOCK_SECONDS);
     }
 
     function closeStoreNow() {
