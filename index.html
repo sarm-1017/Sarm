@@ -327,8 +327,8 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
       align-items: start;
     }
 
@@ -338,7 +338,7 @@
 
     /* Woodbox */
     .card {
-      min-height: 296px;
+      min-height: 318px;
       width: 100%;
       background:
         radial-gradient(circle at 50% 34%, rgba(0, 240, 255, 0.08), transparent 60%),
@@ -372,9 +372,9 @@
     }
 
     .woodbox-hud {
-      background: rgba(4, 8, 22, 0.88);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
-      padding: 0.36rem 0.5rem;
+      background: rgba(4, 8, 22, 0.92);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      padding: 0.42rem 0.52rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -395,16 +395,41 @@
       flex-wrap: wrap;
       justify-self: start;
     }
-    .card-price-top-center {
+
+    /* Main Price + Subtotal Pill Grouped Together */
+    .main-price-cluster {
       grid-column: 2;
       justify-self: center;
-      font-size: 1.26rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      flex-wrap: nowrap;
+    }
+    .card-price-top-center {
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--emerald);
       line-height: 1.05;
       text-align: center;
       white-space: nowrap;
       text-shadow: 0 0 14px var(--emerald-glow);
+    }
+    .card-box-total {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .card-box-total.active-total {
+      color: #03180e;
+      background: var(--emerald);
+      border-color: #b8ffde;
+      box-shadow: 0 0 10px var(--emerald-glow);
     }
 
     .wiki-link {
@@ -441,11 +466,11 @@
 
     .woodbox-body {
       flex: 1 1 auto;
-      padding: 0.34rem 0.5rem 0.45rem;
+      padding: 0.38rem 0.52rem 0.48rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.28rem;
+      gap: 0.38rem;
       min-height: 0;
     }
 
@@ -453,7 +478,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      max-height: 124px;
+      max-height: 118px;
       margin: 0 auto;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
@@ -483,14 +508,12 @@
       display: block;
       pointer-events: none;
     }
-    /* Main wood image fills color edge-to-edge down to the wood name */
     .plank-stage.is-plank-main .plank-img {
       object-fit: cover;
       object-position: center;
       transform: scale(1.45);
       transform-origin: center;
     }
-    /* 4:3 cut photos keep truck lower and show tall wood above the bed */
     .plank-stage.is-cut-photo .plank-img {
       width: 100%;
       height: 100%;
@@ -520,25 +543,60 @@
       flex-shrink: 0;
     }
 
-    /* Per-Woodbox Required Cut Selector (Obvious Tappable Buttons) */
+    /* Large Stock Pills with "OnStock:" Prefix (Placed Above Cut Row) */
+    .stock-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.36rem;
+      flex: 0 0 auto;
+    }
+
+    .stock-pill {
+      background: rgba(6, 11, 28, 0.94);
+      border: 1.5px solid rgba(0, 240, 255, 0.34);
+      border-radius: 10px;
+      padding: 0.36rem 0.44rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.24rem;
+      white-space: nowrap;
+      min-width: 0;
+      min-height: 34px;
+    }
+    .stock-pill-label {
+      font-weight: 900;
+      color: var(--cyan);
+      font-size: 0.66rem;
+      letter-spacing: 0.01em;
+    }
+    .stock-pill-val {
+      font-weight: 900;
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+    .stock-pill-val.zero { color: var(--pink); }
+    .stock-pill-val.unlimited { color: var(--emerald); }
+
+    /* Extra-Large Easy-to-Touch Cut Selector (Swapped Below Stock Pills) */
     .box-cut-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.3rem;
+      gap: 0.4rem;
       width: 100%;
     }
     .box-cut-btn {
       position: relative;
-      min-height: 28px;
-      padding: 0 0.34rem;
-      border-radius: 8px;
-      border: 1.5px solid #3c5ca8;
-      background: linear-gradient(180deg, #1b2c63 0%, #101b3f 100%);
-      color: #eef6ff;
-      font-size: 0.68rem;
+      min-height: 40px;
+      padding: 0.3rem 0.42rem;
+      border-radius: 10px;
+      border: 2px solid #486ec4;
+      background: linear-gradient(180deg, #1f3375 0%, #111d45 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
       font-weight: 900;
-      letter-spacing: 0.03em;
-      box-shadow: 0 3px 0 #070c1d, 0 0 10px rgba(0, 240, 255, 0.14);
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 0 #070c1d, 0 0 12px rgba(0, 240, 255, 0.18);
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
@@ -547,19 +605,19 @@
     .box-cut-btn::before {
       content: "";
       display: inline-block;
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--cyan);
-      margin-right: 4px;
+      margin-right: 5px;
       vertical-align: middle;
-      opacity: 0.85;
+      opacity: 0.9;
     }
     .box-cut-btn:hover:not(:disabled) {
       border-color: var(--cyan);
       color: var(--cyan);
       transform: translateY(-1px);
-      box-shadow: 0 4px 0 #070c1d, 0 0 14px rgba(0, 240, 255, 0.28);
+      box-shadow: 0 5px 0 #070c1d, 0 0 16px rgba(0, 240, 255, 0.32);
     }
     .box-cut-btn:active:not(:disabled) {
       transform: translateY(2px);
@@ -569,7 +627,7 @@
       background: linear-gradient(180deg, #42f5ff 0%, #00b8e6 100%);
       color: #030b1c;
       border-color: #ffffff;
-      box-shadow: 0 3px 0 #005b7a, 0 0 14px var(--cyan-glow);
+      box-shadow: 0 4px 0 #005b7a, 0 0 16px var(--cyan-glow);
     }
     .box-cut-btn.selected::before {
       background: #030b1c;
@@ -589,7 +647,7 @@
       display: none;
     }
 
-    /* Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) */
+    /* Full View Wood Image Modal */
     .wood-zoom-overlay {
       position: fixed;
       inset: 0;
@@ -727,65 +785,10 @@
       color: var(--cyan);
     }
 
-    .woodbox-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-    }
-
-    .card-box-total {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--muted);
-      padding: 1.5px 8px;
-      border-radius: 999px;
-      background: rgba(14, 22, 51, 0.85);
-      border: 1px solid var(--border);
-    }
-    .card-box-total.active-total {
-      color: #03180e;
-      background: var(--emerald);
-      border-color: #b8ffde;
-    }
-
-    .stock-breakdown {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.3rem;
-      flex: 0 0 auto;
-    }
-
-    .stock-pill {
-      background: rgba(6, 11, 28, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.18rem 0.34rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.16rem;
-      white-space: nowrap;
-      min-width: 0;
-    }
-    .stock-pill-label {
-      font-weight: 800;
-      color: var(--muted);
-      font-size: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-    .stock-pill-val {
-      font-weight: 900;
-      color: var(--text);
-      font-size: 0.68rem;
-    }
-    .stock-pill-val.zero { color: var(--pink); }
-    .stock-pill-val.unlimited { color: var(--emerald); }
-
     .woodbox-controls {
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
+      gap: 0.34rem;
       flex: 0 0 auto;
     }
 
@@ -794,7 +797,7 @@
       grid-template-columns: 1.75fr minmax(0, 0.75fr) 1.75fr;
       gap: 0.34rem;
       align-items: stretch;
-      height: 34px;
+      height: 36px;
     }
 
     .live-step-btn {
@@ -1311,35 +1314,42 @@
         gap: 0.65rem;
       }
       .card {
-        min-height: 254px;
+        min-height: 274px;
         border-radius: 13px;
       }
       .woodbox-hud {
-        padding: 0.28rem 0.36rem;
+        padding: 0.32rem 0.36rem;
       }
       .woodbox-top-price-bar {
-        gap: 0.16rem;
+        gap: 0.14rem;
       }
       .price-and-badges {
-        gap: 0.16rem;
+        gap: 0.14rem;
       }
       .condition-badge {
-        font-size: 0.46rem;
+        font-size: 0.45rem;
         padding: 1px 3.5px;
       }
       .wiki-link {
-        font-size: 0.54rem;
+        font-size: 0.52rem;
         padding: 1px 4px;
       }
+      .main-price-cluster {
+        gap: 0.22rem;
+      }
       .card-price-top-center {
-        font-size: 1.08rem;
+        font-size: 1rem;
+      }
+      .card-box-total {
+        font-size: 0.56rem;
+        padding: 1.5px 5px;
       }
       .woodbox-body {
-        padding: 0.3rem 0.4rem 0.4rem;
-        gap: 0.24rem;
+        padding: 0.32rem 0.4rem 0.42rem;
+        gap: 0.3rem;
       }
       .plank-stage {
-        max-height: 104px;
+        max-height: 98px;
         padding: 0;
         border-radius: 9px;
       }
@@ -1348,35 +1358,33 @@
         margin-bottom: 0.2rem;
         padding: 0.1rem 0.36rem;
       }
-      .box-cut-row {
-        gap: 0.22rem;
-      }
-      .box-cut-btn {
-        min-height: 25px;
-        font-size: 0.6rem;
-        padding: 0 0.2rem;
-      }
-      .box-cut-btn::before {
-        width: 4px;
-        height: 4px;
-        margin-right: 3px;
-      }
-      .card-box-total {
-        font-size: 0.6rem;
-        padding: 1px 6px;
-      }
       .stock-breakdown {
-        gap: 0.22rem;
+        gap: 0.24rem;
       }
       .stock-pill {
-        padding: 0.16rem 0.24rem;
-        border-radius: 6px;
+        padding: 0.26rem 0.3rem;
+        border-radius: 8px;
+        min-height: 30px;
       }
       .stock-pill-label {
-        font-size: 0.44rem;
+        font-size: 0.54rem;
       }
       .stock-pill-val {
-        font-size: 0.6rem;
+        font-size: 0.7rem;
+      }
+      .box-cut-row {
+        gap: 0.28rem;
+      }
+      .box-cut-btn {
+        min-height: 36px;
+        font-size: 0.72rem;
+        padding: 0.2rem 0.24rem;
+        border-radius: 9px;
+      }
+      .box-cut-btn::before {
+        width: 5px;
+        height: 5px;
+        margin-right: 4px;
       }
       .live-qty-row {
         height: 34px;
@@ -1723,381 +1731,6 @@
       border-color: var(--pink);
     }
 
-    .cart-item-summary {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-    .cart-item-summary.incomplete {
-      color: var(--amber);
-    }
-
-    .cart-item-truck-btn {
-      min-height: 30px;
-      padding: 0.24rem 0.62rem;
-      border-radius: 8px;
-      border: 1.5px solid rgba(0, 240, 255, 0.65);
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--cyan);
-      font-size: 0.76rem;
-      font-weight: 900;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-    .cart-item-truck-btn:hover {
-      border-color: #ffffff;
-      background: var(--cyan);
-      color: #030b1c;
-    }
-    .cart-item-truck-btn.assigned {
-      border-color: rgba(0, 255, 136, 0.65);
-      background: rgba(0, 255, 136, 0.14);
-      color: var(--emerald);
-    }
-    .cart-item-truck-btn.missing {
-      border-color: var(--amber);
-      background: rgba(255, 209, 102, 0.16);
-      color: var(--amber);
-    }
-
-    /* Single Truck Bar for ItemShop (1 Truck for up to 100 Items) */
-    .itemshop-truck-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      background: #0b132e;
-      border: 1.5px solid rgba(0, 255, 136, 0.45);
-      border-radius: 10px;
-      padding: 0.45rem 0.6rem;
-      margin-bottom: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .itemshop-truck-label {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .itemshop-truck-label.missing {
-      color: var(--amber);
-    }
-    .itemshop-truck-pills {
-      display: flex;
-      gap: 0.3rem;
-      flex-wrap: wrap;
-    }
-    .itemshop-truck-pill {
-      min-height: 28px;
-      padding: 0.2rem 0.55rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 900;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .itemshop-truck-pill:hover:not(:disabled) {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-    .itemshop-truck-pill.selected {
-      background: var(--emerald);
-      color: #03180e;
-      border-color: #ffffff;
-    }
-    .itemshop-truck-pill:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    /* Truck Editor Modal (Set Count per Truck for Merged Wood Box) */
-    .vehicle-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 14, 0.92);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 530;
-      padding: 0.6rem;
-    }
-    .vehicle-modal-overlay.open {
-      display: flex;
-    }
-    .vehicle-modal-card {
-      width: 100%;
-      max-width: 620px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.2), transparent 62%),
-        linear-gradient(165deg, #0f193d 0%, #070d24 100%);
-      border: 2px solid var(--cyan);
-      border-radius: 16px;
-      padding: 0.75rem 0.85rem;
-      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.96), 0 0 32px rgba(0, 240, 255, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .vehicle-modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .vehicle-modal-top h3 {
-      font-size: clamp(1rem, 2.2vw, 1.22rem);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-    .vehicle-modal-top .close-btn {
-      width: 32px;
-      height: 32px;
-      font-size: 1.25rem;
-      border-radius: 8px;
-    }
-    .vehicle-alert-banner {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--emerald);
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.45);
-      border-radius: 9px;
-      padding: 0.36rem 0.6rem;
-      text-align: center;
-      line-height: 1.25;
-    }
-    .vehicle-alert-banner.warn {
-      color: var(--amber);
-      background: rgba(255, 209, 102, 0.12);
-      border-color: rgba(255, 209, 102, 0.5);
-    }
-    .vehicle-target-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1.5px solid rgba(0, 240, 255, 0.5);
-      border-radius: 10px;
-      padding: 0.32rem 0.45rem 0.32rem 0.65rem;
-      min-height: 44px;
-    }
-    .vehicle-target-thumb {
-      width: 48px;
-      aspect-ratio: 4 / 3;
-      height: auto;
-      border-radius: 7px;
-      object-fit: cover;
-      object-position: center 68%;
-      border: 1.5px solid rgba(0, 240, 255, 0.75);
-      background: #050918;
-      flex-shrink: 0;
-      display: none;
-    }
-    .vehicle-target-thumb.visible {
-      display: block;
-    }
-    .vehicle-target-label {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: var(--cyan);
-      text-align: left;
-      line-height: 1.15;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .vehicle-three-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.5rem;
-      width: 100%;
-    }
-    .vehicle-touch-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.35rem;
-      padding: 0.42rem;
-      border-radius: 12px;
-      border: 2px solid var(--border-strong);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.14), transparent 70%),
-        linear-gradient(165deg, #101c45 0%, #070d24 100%);
-      color: #ffffff;
-      user-select: none;
-      text-align: left;
-      min-width: 0;
-      transition: border-color 0.14s ease, box-shadow 0.16s ease;
-    }
-    .vehicle-touch-card.has-count {
-      border-color: var(--emerald);
-      box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
-    }
-    .vehicle-touch-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1.2px solid rgba(255, 255, 255, 0.16);
-      background: #040818;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .vehicle-touch-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transform: none;
-      display: block;
-      pointer-events: none;
-    }
-    .vehicle-touch-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.14rem;
-    }
-    .vehicle-touch-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.25rem;
-    }
-    .vehicle-touch-name {
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .vehicle-touch-price {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--emerald);
-      white-space: nowrap;
-    }
-    .vehicle-touch-stock {
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: var(--cyan);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .vehicle-touch-stock.limited { color: var(--amber); }
-    .vehicle-touch-stock.zero { color: #ff85b8; }
-
-    .truck-count-stepper {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 0.24rem;
-      align-items: center;
-    }
-    .truck-step-btn {
-      min-height: 28px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border-strong);
-      background: #142048;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .truck-step-btn:hover:not(:disabled) {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-    .truck-step-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-    .truck-count-val {
-      min-width: 24px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--emerald);
-    }
-    .truck-fill-btn {
-      width: 100%;
-      min-height: 24px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--cyan);
-      font-size: 0.66rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .truck-fill-btn:hover:not(:disabled) {
-      background: var(--cyan);
-      color: #030b1c;
-    }
-    .truck-fill-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .vehicle-confirm-btn {
-      width: 100%;
-      min-height: 42px;
-      padding: 0.36rem 0.75rem;
-      border-radius: 10px;
-      border: 2px solid #b8ffde;
-      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-      color: #03180e;
-      font-size: 0.88rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .vehicle-confirm-btn:disabled {
-      opacity: 0.4;
-      background: #1a2442;
-      color: var(--muted);
-      border-color: var(--border-strong);
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 640px) {
-      .vehicle-three-row {
-        gap: 0.34rem;
-      }
-      .vehicle-touch-card {
-        padding: 0.3rem;
-        gap: 0.24rem;
-      }
-      .vehicle-touch-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.04rem;
-      }
-      .vehicle-touch-name { font-size: 0.7rem; }
-      .vehicle-touch-price { font-size: 0.68rem; }
-      .vehicle-touch-stock { font-size: 0.56rem; }
-      .truck-step-btn { min-height: 26px; font-size: 0.9rem; }
-      .truck-count-val { font-size: 0.8rem; }
-      .truck-fill-btn { font-size: 0.58rem; }
-    }
-
     .store-crate-section {
       background: #060b1c;
       border: 1.5px solid var(--border-strong);
@@ -2178,12 +1811,6 @@
       font-size: 0.8rem;
       font-weight: 800;
       color: var(--emerald);
-    }
-    .cart-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
     }
     .cart-item-media {
       display: inline-flex;
@@ -2461,13 +2088,6 @@
 <body>
 
   <script>
-    // TRUCKLOAD STOCK CONFIG: leave blank ("") for unlimited stock, or put a number (e.g. "3", "0")
-    const TRUCK_STOCK = {
-      "Random": "",
-      "Black":  "",
-      "Pink":   ""
-    };
-
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
     const STOCK = {
       // Unique
@@ -2581,92 +2201,12 @@
     </div>
   </div>
 
-  <!-- Truck Editor Modal (Set Count per Truck for Merged Wood Box) -->
-  <div class="vehicle-modal-overlay" id="vehicle-modal" onclick="if(event.target === this) closeVehicleModal()">
-    <div class="vehicle-modal-card" onclick="event.stopPropagation()">
-      <div class="vehicle-modal-top">
-        <h3>TRUCK EDITOR (1 WOOD = 1 TRUCK)</h3>
-        <button type="button" class="close-btn" onclick="closeVehicleModal()" aria-label="Close truck editor">&times;</button>
-      </div>
-
-      <div class="vehicle-alert-banner" id="vehicle-alert-banner">
-        ASSIGNED: 0 / 0 · REMAINING: 0
-      </div>
-
-      <div class="vehicle-target-row">
-        <span class="vehicle-target-label" id="vehicle-target-label">WOOD BOX</span>
-        <img class="vehicle-target-thumb" id="vehicle-target-thumb" src="" alt="">
-      </div>
-
-      <div class="vehicle-three-row" id="vehicle-three-row">
-        <div class="vehicle-touch-card" id="vehicle-card-0">
-          <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-0" src="" alt="Random Truck">
-          </div>
-          <div class="vehicle-touch-info">
-            <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-0">RANDOM</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-0">FREE</span>
-            </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-0">UNLIMITED</span>
-          </div>
-          <div class="truck-count-stepper">
-            <button type="button" class="truck-step-btn" id="truck-minus-0" onclick="stepTruckSplitCount('Random', -1)">−</button>
-            <span class="truck-count-val" id="truck-count-0">0</span>
-            <button type="button" class="truck-step-btn" id="truck-plus-0" onclick="stepTruckSplitCount('Random', 1)">+</button>
-          </div>
-          <button type="button" class="truck-fill-btn" id="truck-fill-0" onclick="fillTruckSplit('Random')">ALL HERE</button>
-        </div>
-
-        <div class="vehicle-touch-card" id="vehicle-card-1">
-          <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-1" src="" alt="Black Truck">
-          </div>
-          <div class="vehicle-touch-info">
-            <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-1">BLACK</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-1">150K</span>
-            </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-1">UNLIMITED</span>
-          </div>
-          <div class="truck-count-stepper">
-            <button type="button" class="truck-step-btn" id="truck-minus-1" onclick="stepTruckSplitCount('Black', -1)">−</button>
-            <span class="truck-count-val" id="truck-count-1">0</span>
-            <button type="button" class="truck-step-btn" id="truck-plus-1" onclick="stepTruckSplitCount('Black', 1)">+</button>
-          </div>
-          <button type="button" class="truck-fill-btn" id="truck-fill-1" onclick="fillTruckSplit('Black')">ALL HERE</button>
-        </div>
-
-        <div class="vehicle-touch-card" id="vehicle-card-2">
-          <div class="vehicle-touch-img-wrap">
-            <img class="vehicle-touch-img" id="vehicle-card-img-2" src="" alt="Pink Truck">
-          </div>
-          <div class="vehicle-touch-info">
-            <div class="vehicle-touch-top">
-              <span class="vehicle-touch-name" id="vehicle-card-name-2">PINK</span>
-              <span class="vehicle-touch-price" id="vehicle-card-price-2">300K</span>
-            </div>
-            <span class="vehicle-touch-stock" id="vehicle-card-stock-2">UNLIMITED</span>
-          </div>
-          <div class="truck-count-stepper">
-            <button type="button" class="truck-step-btn" id="truck-minus-2" onclick="stepTruckSplitCount('Pink', -1)">−</button>
-            <span class="truck-count-val" id="truck-count-2">0</span>
-            <button type="button" class="truck-step-btn" id="truck-plus-2" onclick="stepTruckSplitCount('Pink', 1)">+</button>
-          </div>
-          <button type="button" class="truck-fill-btn" id="truck-fill-2" onclick="fillTruckSplit('Pink')">ALL HERE</button>
-        </div>
-      </div>
-
-      <button type="button" class="vehicle-confirm-btn" id="vehicle-confirm-btn" onclick="confirmVehicleSelection()">SAVE TRUCKS</button>
-    </div>
-  </div>
-
   <div id="store-content">
     <section class="command-deck">
       <div class="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">SARM'S <span>WOOD STORE</span></h1>
-          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX · 1 WOOD = 1 TRUCKLOAD (MAX 10 WOOD).</p>
+          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).</p>
         </div>
       </div>
 
@@ -2743,10 +2283,6 @@
               <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">CLEAR ITEMS</button>
             </div>
           </div>
-          <div class="itemshop-truck-bar" id="itemshop-truck-bar">
-            <span class="itemshop-truck-label" id="itemshop-truck-label">1 TRUCK FOR ITEMS: PICK ONE</span>
-            <div class="itemshop-truck-pills" id="itemshop-truck-pills"></div>
-          </div>
           <div id="item-crate-list"></div>
         </div>
       </div>
@@ -2804,13 +2340,6 @@
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
 
-    // 3 Truckload Options: Random (0), Black (1), Pink (2)
-    const VEHICLE_SLIDES = [
-      { key: "Random", label: "RANDOM", receiptTag: "__RT.__", price: 0,      priceLabel: "FREE", image: "Image/randomtruck.jpg" },
-      { key: "Black",  label: "BLACK",  receiptTag: "__BT.__", price: 150000, priceLabel: "150K", image: "Image/blacktruck.jpg" },
-      { key: "Pink",   label: "PINK",   receiptTag: "__PT.__", price: 300000, priceLabel: "300K", image: "Image/pinktruck.jpg" }
-    ];
-
     const NA_WOODS = ["Cavecrawler", "Snowglow", "Maple"];
     const NA_WOOD_CUTS = [];
 
@@ -2820,7 +2349,6 @@
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    // Each wood has plankImg (wood name image) + 1x1Cut & Uncut images in CUT_IMAGES
     const products = [
       { key: "Phantom", name: "Phantom", tag: "Unique", price: 2000000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", desc1x1: "SLICED MANUALLY BY 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 5 STUD, MAX 10 STUD" },
       { key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", desc1x1: "SLICED USING A CHOPSAW AND SAWMILLED AT 1.8X2", descUncut: "MAX SAWMILLED (2.6X3), MIN HEIGHT 3.2 STUD, MAX 10 STUD" },
@@ -2855,17 +2383,11 @@
     let currentFilter = 'All';
     let currentItemCategory = 'All'; // 'All' | 'Gift' | 'Box' | 'Loose'
     let selectedWoodCuts = {}; // Required per-woodbox cut selection: { [woodKey]: '1x1Cut' | 'Uncut' }
-    let activeEditorCartKey = '';
-    let draftTruckSplit = { Random: 0, Black: 0, Pink: 0 };
-    let itemShopTruckKey = ''; // Single truck for the entire ItemShop batch (up to 100 items)
-    let itemShopTruckAlert = false;
     let selectedItemOptions = {};
     let itemDraftQty = {};
     let itemEntryErrors = {};
     let woodDraftQty = {};
-    // Merged wood boxes: { cartKey, key, name, image, cut, price, maxStock, qty, trucks: { Random, Black, Pink }, needsTruckAlert: boolean }
     let woodCrate = [];
-    // ItemShop crate stays separate on MAX_ITEM_PER_PERSON = 100 with 1 truck for the batch
     let itemCrate = [];
     let woodZoomCloseTimer = null;
     let woodZoomOpenRaf = null;
@@ -2882,7 +2404,6 @@
       if (modal) modal.classList.remove('open');
     }
 
-    // Prevent Escape from closing the required-X Unlimited Stock Reminder modal
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         const unlimModal = document.getElementById('unlim-reminder-modal');
@@ -2912,57 +2433,6 @@
       return (product.plankImg || "").trim();
     }
 
-    function makeEmptyTruckSplit() {
-      return { Random: 0, Black: 0, Pink: 0 };
-    }
-
-    function normalizeTruckSplit(trucks) {
-      return {
-        Random: Math.max(0, Number(trucks?.Random) || 0),
-        Black: Math.max(0, Number(trucks?.Black) || 0),
-        Pink: Math.max(0, Number(trucks?.Pink) || 0)
-      };
-    }
-
-    function getSplitAssignedCount(split) {
-      const s = normalizeTruckSplit(split);
-      return s.Random + s.Black + s.Pink;
-    }
-
-    // Automatically trims excess trucks starting from Pink -> Black -> Random when wood quantity decreases
-    function syncWoodBoxTruckSplit(box) {
-      if (!box) return;
-      box.trucks = normalizeTruckSplit(box.trucks);
-      let overflow = getSplitAssignedCount(box.trucks) - box.qty;
-      if (overflow > 0) {
-        const trimOrder = ['Pink', 'Black', 'Random'];
-        for (const tKey of trimOrder) {
-          if (overflow <= 0) break;
-          const take = Math.min(box.trucks[tKey], overflow);
-          box.trucks[tKey] -= take;
-          overflow -= take;
-        }
-      }
-    }
-
-    function formatTruckSummaryText(box) {
-      if (!box) return '';
-      const s = normalizeTruckSplit(box.trucks);
-      const assigned = getSplitAssignedCount(s);
-      const parts = [];
-      if (s.Pink > 0) parts.push(`${s.Pink} Pink`);
-      if (s.Black > 0) parts.push(`${s.Black} Black`);
-      if (s.Random > 0) parts.push(`${s.Random} Random`);
-
-      if (assigned === box.qty && parts.length > 0) {
-        return `Trucks: ${parts.join(' · ')}`;
-      }
-      if (assigned > 0) {
-        return `Trucks: ${parts.join(' · ')} (${assigned}/${box.qty} assigned)`;
-      }
-      return `No trucks picked (0/${box.qty})`;
-    }
-
     function getWoodSelectedCut(key) {
       return selectedWoodCuts[key] || '';
     }
@@ -2978,99 +2448,6 @@
       return val === '' || val === null || val === undefined;
     }
 
-    function hasTruckLimitedStock(key) {
-      if (!Object.prototype.hasOwnProperty.call(TRUCK_STOCK, key)) return false;
-      return !isSlotBlank(TRUCK_STOCK[key]);
-    }
-
-    function getTruckUsedCountInOtherBoxes(truckKey, excludeCartKey = '') {
-      let count = 0;
-      woodCrate.forEach(box => {
-        if (box.cartKey === excludeCartKey) return;
-        count += normalizeTruckSplit(box.trucks)[truckKey] || 0;
-      });
-      if (itemCrate.length > 0 && itemShopTruckKey === truckKey) {
-        count += 1;
-      }
-      return count;
-    }
-
-    function getTruckRemainingStock(truckKey, excludeCartKey = '') {
-      if (!hasTruckLimitedStock(truckKey)) return Infinity;
-      const base = Math.max(0, Number(TRUCK_STOCK[truckKey]) || 0);
-      return Math.max(0, base - getTruckUsedCountInOtherBoxes(truckKey, excludeCartKey));
-    }
-
-    function getTruckStockDisplay(truckKey, excludeCartKey = '') {
-      if (!hasTruckLimitedStock(truckKey)) {
-        return { text: 'UNLIMITED', cls: '', maxForBox: Infinity };
-      }
-      const rem = getTruckRemainingStock(truckKey, excludeCartKey);
-      if (rem <= 0) {
-        return { text: '0 (OUT OF STOCK)', cls: 'zero', maxForBox: 0 };
-      }
-      return { text: `${rem} LEFT`, cls: 'limited', maxForBox: rem };
-    }
-
-    function getVehicleConfig(key) {
-      return VEHICLE_SLIDES.find(v => v.key === key) || null;
-    }
-
-    function selectItemShopTruck(truckKey) {
-      const stockInfo = getTruckStockDisplay(truckKey);
-      if (hasTruckLimitedStock(truckKey) && stockInfo.maxForBox <= 0 && itemShopTruckKey !== truckKey) {
-        return;
-      }
-      itemShopTruckKey = truckKey;
-      itemShopTruckAlert = false;
-      hideNoticeMessage();
-      updateCartUI();
-    }
-
-    function renderItemShopTruckBar() {
-      const labelEl = document.getElementById('itemshop-truck-label');
-      const pillsEl = document.getElementById('itemshop-truck-pills');
-      if (!labelEl || !pillsEl) return;
-
-      const vCfg = getVehicleConfig(itemShopTruckKey);
-      if (vCfg) {
-        labelEl.textContent = `1 TRUCK FOR ITEMS: ${vCfg.label} (${vCfg.priceLabel})`;
-        labelEl.classList.remove('missing');
-      } else {
-        labelEl.textContent = `1 TRUCK FOR ITEMS: PICK ONE`;
-        labelEl.classList.toggle('missing', itemShopTruckAlert);
-      }
-
-      pillsEl.innerHTML = VEHICLE_SLIDES.map(slide => {
-        const stockInfo = getTruckStockDisplay(slide.key);
-        const disabled = hasTruckLimitedStock(slide.key) && stockInfo.maxForBox <= 0 && itemShopTruckKey !== slide.key;
-        const selected = itemShopTruckKey === slide.key;
-        return `<button type="button" class="itemshop-truck-pill ${selected ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="selectItemShopTruck('${slide.key}')">${slide.label} (${slide.priceLabel})</button>`;
-      }).join('');
-    }
-
-    function getCrateVehicleFees(storeType) {
-      if (storeType === 'wood') {
-        return woodCrate.reduce((sum, box) => {
-          const s = normalizeTruckSplit(box.trucks);
-          return sum + (s.Random * 0) + (s.Black * 150000) + (s.Pink * 300000);
-        }, 0);
-      }
-      if (storeType === 'item' && itemCrate.length > 0) {
-        const cfg = getVehicleConfig(itemShopTruckKey);
-        return cfg ? cfg.price : 0;
-      }
-      return 0;
-    }
-
-    function findWoodBoxByKey(cartKey) {
-      return woodCrate.find(b => b.cartKey === cartKey) || null;
-    }
-
-    function findFirstIncompleteWoodBox() {
-      return woodCrate.find(b => getSplitAssignedCount(b.trucks) !== b.qty) || null;
-    }
-
     function getEntryImageUrl(entry) {
       if (!entry) return '';
       if (entry.store === 'item' || entry.itemIndex !== undefined) {
@@ -3082,155 +2459,6 @@
       return getWoodCardImage(prod, entry.cut || '');
     }
 
-    function renderVehicleEditor() {
-      const box = findWoodBoxByKey(activeEditorCartKey);
-      if (!box) return;
-
-      const targetThumb = document.getElementById('vehicle-target-thumb');
-      const targetLabel = document.getElementById('vehicle-target-label');
-      const alertBanner = document.getElementById('vehicle-alert-banner');
-      const confirmBtn = document.getElementById('vehicle-confirm-btn');
-
-      const needed = box.qty;
-      const assigned = getSplitAssignedCount(draftTruckSplit);
-      const remaining = Math.max(0, needed - assigned);
-
-      if (targetThumb) {
-        const thumbSrc = getEntryImageUrl(box);
-        if (thumbSrc) {
-          targetThumb.src = thumbSrc;
-          targetThumb.alt = box.name;
-          targetThumb.classList.add('visible');
-        } else {
-          targetThumb.removeAttribute('src');
-          targetThumb.classList.remove('visible');
-        }
-      }
-
-      if (targetLabel) {
-        targetLabel.textContent = `${needed}x ${box.name.toUpperCase()} [${box.cut.toUpperCase()}]`;
-      }
-
-      if (alertBanner) {
-        alertBanner.textContent = `ASSIGNED: ${assigned} / ${needed} · REMAINING: ${remaining}`;
-        alertBanner.classList.toggle('warn', remaining > 0);
-      }
-
-      VEHICLE_SLIDES.forEach((slide, idx) => {
-        const cardEl = document.getElementById(`vehicle-card-${idx}`);
-        const imgEl = document.getElementById(`vehicle-card-img-${idx}`);
-        const nameEl = document.getElementById(`vehicle-card-name-${idx}`);
-        const priceEl = document.getElementById(`vehicle-card-price-${idx}`);
-        const stockEl = document.getElementById(`vehicle-card-stock-${idx}`);
-        const countEl = document.getElementById(`truck-count-${idx}`);
-        const minusBtn = document.getElementById(`truck-minus-${idx}`);
-        const plusBtn = document.getElementById(`truck-plus-${idx}`);
-        const fillBtn = document.getElementById(`truck-fill-${idx}`);
-
-        const currentVal = draftTruckSplit[slide.key] || 0;
-        const stockInfo = getTruckStockDisplay(slide.key, box.cartKey);
-        const maxAllowedOnThisTruck = Math.min(needed, stockInfo.maxForBox);
-        const canInc = remaining > 0 && currentVal < maxAllowedOnThisTruck;
-        const canDec = currentVal > 0;
-
-        if (imgEl && imgEl.getAttribute('src') !== slide.image) {
-          imgEl.src = slide.image;
-        }
-        if (nameEl) nameEl.textContent = slide.label;
-        if (priceEl) priceEl.textContent = slide.priceLabel;
-        if (stockEl) {
-          stockEl.textContent = stockInfo.text;
-          stockEl.className = `vehicle-touch-stock ${stockInfo.cls}`.trim();
-        }
-        if (countEl) countEl.textContent = String(currentVal);
-        if (minusBtn) minusBtn.disabled = !canDec;
-        if (plusBtn) plusBtn.disabled = !canInc;
-
-        const maxFillable = Math.min(needed, stockInfo.maxForBox);
-        if (fillBtn) {
-          fillBtn.disabled = maxFillable <= 0;
-          fillBtn.textContent = maxFillable >= needed ? `ALL (${needed})` : `MAX (${maxFillable})`;
-        }
-
-        if (cardEl) {
-          cardEl.classList.toggle('has-count', currentVal > 0);
-        }
-      });
-
-      if (confirmBtn) {
-        confirmBtn.disabled = assigned !== needed;
-        confirmBtn.textContent = assigned === needed
-          ? `SAVE TRUCKS (${assigned}/${needed})`
-          : `ASSIGN ${remaining} MORE TRUCK${remaining === 1 ? '' : 'S'}`;
-      }
-    }
-
-    function stepTruckSplitCount(truckKey, delta) {
-      const box = findWoodBoxByKey(activeEditorCartKey);
-      if (!box) return;
-      const needed = box.qty;
-      const assigned = getSplitAssignedCount(draftTruckSplit);
-      const currentVal = draftTruckSplit[truckKey] || 0;
-      const stockInfo = getTruckStockDisplay(truckKey, box.cartKey);
-      const maxAllowed = Math.min(needed, stockInfo.maxForBox);
-
-      if (delta > 0) {
-        if (assigned >= needed || currentVal >= maxAllowed) return;
-        draftTruckSplit[truckKey] = currentVal + 1;
-      } else if (delta < 0) {
-        if (currentVal <= 0) return;
-        draftTruckSplit[truckKey] = currentVal - 1;
-      }
-      renderVehicleEditor();
-    }
-
-    function fillTruckSplit(truckKey) {
-      const box = findWoodBoxByKey(activeEditorCartKey);
-      if (!box) return;
-      const needed = box.qty;
-      const stockInfo = getTruckStockDisplay(truckKey, box.cartKey);
-      const maxFillable = Math.min(needed, stockInfo.maxForBox);
-      if (maxFillable <= 0) return;
-
-      draftTruckSplit = makeEmptyTruckSplit();
-      draftTruckSplit[truckKey] = maxFillable;
-      renderVehicleEditor();
-    }
-
-    function openVehicleModalForBox(cartKey) {
-      const box = findWoodBoxByKey(cartKey);
-      if (!box) return;
-      syncWoodBoxTruckSplit(box);
-      activeEditorCartKey = cartKey;
-      draftTruckSplit = normalizeTruckSplit(box.trucks);
-      document.getElementById('vehicle-modal').classList.add('open');
-      renderVehicleEditor();
-    }
-
-    function closeVehicleModal() {
-      activeEditorCartKey = '';
-      document.getElementById('vehicle-modal').classList.remove('open');
-    }
-
-    function confirmVehicleSelection() {
-      const box = findWoodBoxByKey(activeEditorCartKey);
-      if (!box) return;
-      if (getSplitAssignedCount(draftTruckSplit) !== box.qty) return;
-
-      box.trucks = normalizeTruckSplit(draftTruckSplit);
-      box.needsTruckAlert = false;
-      hideNoticeMessage();
-      updateCartUI();
-      shakeCartHeartbeat();
-      closeVehicleModal();
-
-      const cartOverlay = document.getElementById('cart-overlay');
-      if (cartOverlay && !cartOverlay.classList.contains('open')) {
-        cartOverlay.classList.add('open');
-      }
-    }
-
-    // Slot 0 = Wood Name (plankImg), Slot 1 = 1x1Cut image, Slot 2 = Uncut image
     function getWoodImageList(product) {
       const plank = (product && product.plankImg ? product.plankImg : "").trim();
       const cut1x1 = getWoodCutImage(product, "1x1Cut") || plank;
@@ -3459,7 +2687,6 @@
       } else {
         itemDraftQty[itemIndex] = '';
       }
-      if (itemCrate.length === 0) itemShopTruckKey = '';
       delete itemEntryErrors[itemIndex];
       updateCartUI();
       renderProducts();
@@ -3631,7 +2858,6 @@
         });
       }
 
-      if (itemCrate.length === 0) itemShopTruckKey = '';
       itemDraftQty[itemIndex] = targetQty > 0 ? String(targetQty) : '';
       updateCartUI();
       renderProducts();
@@ -3686,7 +2912,6 @@
         existing.price = getPrice(product, cut);
         existing.image = getWoodCardImage(product, cut);
         existing.maxStock = maxStock;
-        syncWoodBoxTruckSplit(existing);
       } else {
         woodCrate.push({
           cartKey,
@@ -3696,9 +2921,7 @@
           cut,
           price: getPrice(product, cut),
           maxStock,
-          qty: targetQty,
-          trucks: makeEmptyTruckSplit(),
-          needsTruckAlert: false
+          qty: targetQty
         });
       }
     }
@@ -3777,7 +3000,7 @@
         itemFilters.classList.remove('hidden');
         searchInput.placeholder = 'Search item...';
         bannerTitle.innerHTML = `SARM'S <span>ITEMSHOP</span>`;
-        bannerSubtitle.innerHTML = `PICK GIFT, BOX, OR LOOSE · 1 TRUCK FOR UP TO 100 ITEMS.`;
+        bannerSubtitle.innerHTML = `PICK GIFT, BOX, OR LOOSE (MAX 100 ITEMS).`;
         hideNoticeMessage();
       } else {
         switchBtn.classList.remove('active-mode');
@@ -3786,7 +3009,7 @@
         itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
         bannerTitle.innerHTML = `SARM'S <span>WOOD STORE</span>`;
-        bannerSubtitle.innerHTML = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX · 1 WOOD = 1 TRUCKLOAD (MAX 10 WOOD).`;
+        bannerSubtitle.innerHTML = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).`;
       }
 
       updateCartUI();
@@ -3865,8 +3088,7 @@
           savedAt: new Date().toISOString(),
           receipt: receiptText,
           woodCrate,
-          itemCrate,
-          itemShopTruckKey
+          itemCrate
         }));
       } catch (e) {}
     }
@@ -3931,11 +3153,6 @@
 
     function formatPrice(amount) {
       return `$${compactNum(amount).toUpperCase()}`;
-    }
-
-    function formatReceiptAmount(amount) {
-      if (Number(amount) === 0) return 'Free';
-      return compactNum(amount);
     }
 
     function setFilter(filter, btn) {
@@ -4157,7 +3374,10 @@
                 <div class="price-and-badges">
                   <span class="condition-badge ${badgeClass}">${p.tag.toUpperCase()}</span>
                 </div>
-                <span class="card-price-top-center">${formatPrice(price)}</span>
+                <div class="main-price-cluster">
+                  <span class="card-price-top-center">${formatPrice(price)}</span>
+                  <span class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">SUB ${formatPrice(boxTotal)}</span>
+                </div>
                 <a class="wiki-link" href="${WIKI_BASE}${p.wiki}" target="_blank" rel="noopener">WIKI ↗</a>
               </div>
             </div>
@@ -4168,24 +3388,20 @@
                 <div class="plank-box-name">${p.name.toUpperCase()}</div>
               </div>
 
-              <div class="box-cut-row">
-                <button type="button" class="box-cut-btn ${boxCut === '1x1Cut' ? 'selected' : ''} ${c1Blocked ? 'blocked' : ''}" ${c1Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', '1x1Cut')">1X1CUT</button>
-                <button type="button" class="box-cut-btn ${boxCut === 'Uncut' ? 'selected' : ''} ${c2Blocked ? 'blocked' : ''}" ${c2Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', 'Uncut')">UNCUT</button>
-              </div>
-
-              <div class="woodbox-sub-row">
-                <div class="card-box-total ${inBoxQty > 0 ? 'active-total' : ''}">SUB: ${formatPrice(boxTotal)}</div>
-              </div>
-
               <div class="stock-breakdown">
                 <div class="stock-pill">
-                  <span class="stock-pill-label">1X1CUT:</span>
+                  <span class="stock-pill-label">OnStock:</span>
                   <span class="stock-pill-val ${cut1x1Stock.cls}">${cut1x1Stock.text}</span>
                 </div>
                 <div class="stock-pill">
-                  <span class="stock-pill-label">UNCUT:</span>
+                  <span class="stock-pill-label">OnStock:</span>
                   <span class="stock-pill-val ${cutUncutStock.cls}">${cutUncutStock.text}</span>
                 </div>
+              </div>
+
+              <div class="box-cut-row">
+                <button type="button" class="box-cut-btn ${boxCut === '1x1Cut' ? 'selected' : ''} ${c1Blocked ? 'blocked' : ''}" ${c1Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', '1x1Cut')">1X1CUT</button>
+                <button type="button" class="box-cut-btn ${boxCut === 'Uncut' ? 'selected' : ''} ${c2Blocked ? 'blocked' : ''}" ${c2Blocked ? 'disabled' : ''} onclick="selectWoodBoxCut('${p.key}', 'Uncut')">UNCUT</button>
               </div>
 
               <div class="woodbox-controls">
@@ -4269,10 +3485,6 @@
           itemDraftQty[removed.itemIndex] = '';
           delete itemEntryErrors[removed.itemIndex];
         }
-        if (itemCrate.length === 0) {
-          itemShopTruckKey = '';
-          itemShopTruckAlert = false;
-        }
       } else {
         const removed = woodCrate.find(i => i.cartKey === cartKey);
         woodCrate = woodCrate.filter(i => i.cartKey !== cartKey);
@@ -4290,8 +3502,6 @@
         itemCrate = [];
         itemDraftQty = {};
         itemEntryErrors = {};
-        itemShopTruckKey = '';
-        itemShopTruckAlert = false;
       } else {
         if (woodCrate.length === 0) return;
         woodCrate = [];
@@ -4308,8 +3518,6 @@
       itemDraftQty = {};
       itemEntryErrors = {};
       woodDraftQty = {};
-      itemShopTruckKey = '';
-      itemShopTruckAlert = false;
       hideNoticeMessage();
       updateCartUI();
       renderProducts();
@@ -4324,18 +3532,8 @@
 
       if (storeType === 'wood') {
         listEl.innerHTML = items.map(box => {
-          syncWoodBoxTruckSplit(box);
-          const assigned = getSplitAssignedCount(box.trucks);
-          const isComplete = assigned === box.qty;
           const thumbSrc = getEntryImageUrl(box);
           const boxSub = box.price * box.qty;
-
-          let truckBtnClass = 'cart-item-truck-btn';
-          if (isComplete) {
-            truckBtnClass = 'cart-item-truck-btn assigned';
-          } else if (box.needsTruckAlert || assigned > 0) {
-            truckBtnClass = 'cart-item-truck-btn missing';
-          }
 
           const mediaHtml = thumbSrc
             ? `<div class="cart-item-media">
@@ -4349,10 +3547,6 @@
               <div class="cart-item-info">
                 <h4>${box.qty}x ${box.name.toUpperCase()} [${box.cut.toUpperCase()}]</h4>
                 <span class="cart-item-price">${formatPrice(boxSub)}</span>
-                <span class="cart-item-summary ${isComplete ? '' : 'incomplete'}">${formatTruckSummaryText(box)}</span>
-                <div class="cart-item-actions">
-                  <button type="button" class="${truckBtnClass}" onclick="openVehicleModalForBox('${box.cartKey}')">EDIT TRUCKS</button>
-                </div>
               </div>
               ${mediaHtml}
             </div>
@@ -4386,8 +3580,8 @@
     function updateCartUI() {
       const woodCount = getStoreTotalQty('wood');
       const itemCount = getStoreTotalQty('item');
-      const woodSub = getStoreSubtotal('wood') + getCrateVehicleFees('wood');
-      const itemSub = getStoreSubtotal('item') + getCrateVehicleFees('item');
+      const woodSub = getStoreSubtotal('wood');
+      const itemSub = getStoreSubtotal('item');
       const total = woodSub + itemSub;
       const formattedTotal = formatPrice(total);
 
@@ -4411,7 +3605,6 @@
       document.getElementById('item-crate-max').innerText = MAX_ITEM_PER_PERSON;
       document.getElementById('item-crate-subtotal').innerText = formatPrice(itemSub);
 
-      renderItemShopTruckBar();
       renderCrateSectionList('wood', document.getElementById('wood-crate-list'));
       renderCrateSectionList('item', document.getElementById('item-crate-list'));
     }
@@ -4466,58 +3659,13 @@
       const allItems = getAllCrateItems();
       if (allItems.length === 0) return;
 
-      woodCrate.forEach(box => {
-        syncWoodBoxTruckSplit(box);
-        box.needsTruckAlert = getSplitAssignedCount(box.trucks) !== box.qty;
-      });
-
-      const incompleteBox = findFirstIncompleteWoodBox();
-      if (incompleteBox) {
-        updateCartUI();
-        showNoticeMessage(`ASSIGN TRUCKS FOR ${incompleteBox.qty}x ${incompleteBox.name.toUpperCase()} FIRST.`, true);
-        openVehicleModalForBox(incompleteBox.cartKey);
-        return;
-      }
-
-      if (itemCrate.length > 0 && !getVehicleConfig(itemShopTruckKey)) {
-        itemShopTruckAlert = true;
-        updateCartUI();
-        showNoticeMessage("PICK 1 TRUCK FOR YOUR ITEMSHOP ITEMS FIRST.", true);
-        return;
-      }
-
       const lines = ['ORDER!'];
       let grandTotal = 0;
 
-      VEHICLE_SLIDES.forEach(slide => {
-        const groupEntries = [];
-        let truckCount = 0;
-        let woodGroupPrice = 0;
-
-        woodCrate.forEach(box => {
-          const countOnTruck = normalizeTruckSplit(box.trucks)[slide.key] || 0;
-          if (countOnTruck > 0) {
-            truckCount += countOnTruck;
-            const sub = countOnTruck * box.price;
-            woodGroupPrice += sub;
-            groupEntries.push({
-              name: box.name,
-              cut: box.cut,
-              qty: countOnTruck,
-              subtotal: sub
-            });
-          }
-        });
-
-        if (truckCount === 0) return;
-
-        groupEntries.forEach(entry => {
-          lines.push(`> ${entry.qty} ${entry.name} [${entry.cut}] =${compactNum(entry.subtotal)}.`);
-        });
-
-        const truckTotalFee = truckCount * slide.price;
-        grandTotal += woodGroupPrice + truckTotalFee;
-        lines.push(`${slide.receiptTag}= ${formatReceiptAmount(truckTotalFee)}.`);
+      woodCrate.forEach(box => {
+        const sub = box.price * box.qty;
+        grandTotal += sub;
+        lines.push(`> ${box.qty} ${box.name} [${box.cut}] =${compactNum(sub)}.`);
       });
 
       if (itemCrate.length > 0) {
@@ -4526,11 +3674,6 @@
           grandTotal += itemSub;
           lines.push(`> ${item.qty} ${item.name} [${item.cut}] =${compactNum(itemSub)}.`);
         });
-        const itemTruckCfg = getVehicleConfig(itemShopTruckKey);
-        if (itemTruckCfg) {
-          grandTotal += itemTruckCfg.price;
-          lines.push(`${itemTruckCfg.receiptTag}= ${formatReceiptAmount(itemTruckCfg.price)}.`);
-        }
       }
 
       lines.push(`Total: ${grandTotal === 0 ? '0' : compactNum(grandTotal)}.`);
