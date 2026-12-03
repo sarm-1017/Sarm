@@ -1619,6 +1619,12 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
+    .unlim-reminder-subhead {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+    }
     .unlim-reminder-body {
       background: #040509;
       border: 1px solid var(--border);
@@ -1628,7 +1634,10 @@
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
     .unlim-reminder-sub {
       font-size: 0.78rem;
@@ -2109,7 +2118,7 @@
       "Sinister":    [5, 0],
       "Spooky":      [5, 0],
       "Blue Spruce": [5, 0],
-      "Maple":       [20, 0],
+      "Maple":       [50, 0],
 
       // Rare (blank = unlimited)
       "Frost":       ["", ""],
@@ -2125,7 +2134,7 @@
       "Volcano":     ["", ""],
       "Fir":         ["", ""],
       "Pine":        ["", ""],
-      "Birch":       ["2", ""],
+      "Birch":       ["", ""],
       "Cherry":      ["", ""],
       "Elm":         ["", ""],
       "Oak":         ["", ""]
@@ -2178,11 +2187,14 @@
   <div class="unlim-reminder-overlay" id="unlim-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="unlim-reminder-title">
     <div class="unlim-reminder-card">
       <div class="unlim-reminder-top">
-        <h3 id="unlim-reminder-title">Reminder</h3>
+        <h3 id="unlim-reminder-title">REMINDER!</h3>
         <button type="button" class="close-btn" onclick="closeUnlimitedReminderModal()" aria-label="Close reminder">&times;</button>
       </div>
+      <div class="unlim-reminder-subhead">You Picked Unlimited stock!</div>
       <div class="unlim-reminder-body">
-        Unlimited Stock mean i currently don't have the wood on stock and will get it by when you order it,if your okay in waiting please continue to browse the store
+        <p>It means i dont have the wood onstock and will get it by when you order it.</p>
+        <p>You will need to wait within 24hr!</p>
+        <p>If your in a hurry or something just pick wood with onstock value in it.</p>
       </div>
       <div class="unlim-reminder-sub">TAP &times; TO CLOSE THIS REMINDER</div>
     </div>
@@ -2823,7 +2835,7 @@
       }
     }
 
-    function commitItemEditableQty(itemIndex) {
+    function commitItemEditableQty(itemIndex, isPlusClick = false) {
       const item = ITEMS[itemIndex];
       if (!item || !item.name || !item.name.trim() || !item.image || !item.image.trim()) return;
 
@@ -2847,7 +2859,13 @@
       const typedQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
 
       let targetQty = typedQty;
-      if (typedQty === currentItemQty || (cleaned === '' && currentItemQty > 0)) {
+      if (isPlusClick) {
+        if (typedQty > currentItemQty) {
+          targetQty = typedQty;
+        } else {
+          targetQty = currentItemQty + 1;
+        }
+      } else if (typedQty === currentItemQty || (cleaned === '' && currentItemQty > 0)) {
         targetQty = currentItemQty + 1;
       } else if (typedQty <= 0 && currentItemQty === 0) {
         targetQty = 1;
@@ -3359,7 +3377,7 @@
                   id="item-add-btn-${idx}"
                   class="item-add-btn"
                   ${canAdd ? '' : 'disabled'}
-                  onclick="commitItemEditableQty(${idx})"
+                  onclick="commitItemEditableQty(${idx}, true)"
                   title="Add to item cart"
                 >+</button>
                 <input
@@ -3373,7 +3391,7 @@
                   onfocus="focusItemQtyInput(${idx}, this)"
                   onclick="focusItemQtyInput(${idx}, this)"
                   oninput="handleItemQtyInput(${idx}, this.value)"
-                  onchange="commitItemEditableQty(${idx})"
+                  onchange="commitItemEditableQty(${idx}, false)"
                   aria-label="${cleanName} quantity"
                 >
                 <button
