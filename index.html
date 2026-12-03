@@ -50,7 +50,7 @@
 
     /* Sticky Obsidian Header */
     header {
-      background: rgba(3, 4, 7, 0.95);
+      background: rgba(3, 4, 7, 0.96);
       backdrop-filter: blur(14px);
       padding: 0.65rem 3%;
       display: grid;
@@ -59,9 +59,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1.5px solid rgba(0, 240, 255, 0.24);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
-      gap: 0.6rem;
+      border-bottom: 1.5px solid rgba(0, 240, 255, 0.26);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.92);
+      gap: 0.65rem;
     }
 
     .header-left {
@@ -77,7 +77,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      flex-wrap: nowrap;
     }
 
     .header-right {
@@ -149,34 +150,59 @@
       text-shadow: none !important;
     }
 
-    /* Centered Standout ItemShop Button */
-    .itemshop-center-btn {
-      background: linear-gradient(180deg, #00f0ff 0%, #0088cc 100%);
-      color: #030912;
-      border: 2px solid #9cf7ff;
-      min-height: 42px;
-      padding: 0.48rem 1.25rem;
-      border-radius: 12px;
+    /* Separated Standout Store Tabs in Header */
+    .store-tab-btn {
+      position: relative;
+      min-height: 40px;
+      padding: 0.46rem 1.05rem;
+      border-radius: 11px;
       cursor: pointer;
       touch-action: manipulation;
       font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
       white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .itemshop-center-btn:hover {
-      filter: brightness(1.07);
+    .store-tab-btn:hover {
       transform: translateY(-1px) scale(1.03);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.56);
     }
-    .itemshop-center-btn.active-mode {
+
+    .wood-tab-btn {
+      background: #070b14;
+      color: #8ceeff;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .wood-tab-btn:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+    }
+    .wood-tab-btn.active-tab {
+      background: linear-gradient(180deg, #00f0ff 0%, #0088cc 100%);
+      color: #030912;
+      border-color: #b8fbff;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .side-tab-btn {
+      background: #0d0a12;
+      color: #ffe299;
+      border: 2px solid rgba(255, 209, 102, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .side-tab-btn:hover {
+      border-color: var(--amber);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.3);
+    }
+    .side-tab-btn.active-tab {
       background: linear-gradient(180deg, #ffd166 0%, #e07a00 100%);
       color: #140800;
-      border-color: #fff2be;
-      box-shadow: 0 0 22px rgba(255, 209, 102, 0.42);
+      border-color: #fff4c8;
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
     .cart-btn {
@@ -241,6 +267,13 @@
       gap: 0.8rem;
       flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+    .banner-bar.side-theme {
+      background:
+        radial-gradient(circle at 92% 50%, rgba(255, 209, 102, 0.1), transparent 45%),
+        linear-gradient(145deg, #0e0c14 0%, #05070c 100%);
+      border-left-color: var(--amber);
     }
 
     .banner-text h1 {
@@ -254,6 +287,10 @@
     .banner-text h1 span {
       color: var(--cyan);
       text-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+    .banner-bar.side-theme .banner-text h1 span {
+      color: var(--amber);
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.3);
     }
     .banner-text p {
       font-size: 0.84rem;
@@ -939,7 +976,7 @@
       transform: translateY(-1px);
     }
 
-    /* Obsidian ItemBox */
+    /* Obsidian Side Store ItemBox */
     .item-entry {
       width: 100%;
       min-height: 204px;
@@ -1252,7 +1289,7 @@
     /* Responsive / Phone Tuning */
     @media (max-width: 900px) {
       header {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr auto;
         padding: 0.5rem 2.5%;
         gap: 0.42rem;
       }
@@ -1263,6 +1300,7 @@
       }
       .header-center {
         justify-content: flex-start;
+        gap: 0.45rem;
       }
       .header-right {
         justify-content: flex-end;
@@ -1289,11 +1327,14 @@
         padding: 0.32rem 0.65rem;
         font-size: 0.75rem;
       }
-      .itemshop-center-btn {
+      .store-tab-btn {
         min-height: 34px;
-        padding: 0.32rem 0.72rem;
-        font-size: 0.75rem;
-        border-radius: 10px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.72rem;
+        border-radius: 9px;
+      }
+      .header-center {
+        gap: 0.35rem;
       }
       .header-total-badge {
         padding: 0.28rem 0.46rem;
@@ -1806,7 +1847,7 @@
       border-color: rgba(0, 240, 255, 0.34);
     }
     .store-crate-section.item-section {
-      border-color: rgba(0, 255, 136, 0.34);
+      border-color: rgba(255, 209, 102, 0.38);
     }
     .store-crate-head {
       display: flex;
@@ -1826,7 +1867,7 @@
       color: var(--cyan);
     }
     .store-crate-section.item-section .store-crate-title {
-      color: var(--emerald);
+      color: var(--amber);
     }
     .store-crate-meta {
       display: inline-flex;
@@ -2221,8 +2262,9 @@
       <div class="logo">🪵 SARM'S <span class="logo-badge">LT2</span></div>
     </div>
 
-    <div class="header-center">
-      <button type="button" class="itemshop-center-btn" id="store-mode-btn" onclick="toggleStoreMode()">ITEMSHOP</button>
+    <div class="header-center" role="group" aria-label="Store switcher">
+      <button type="button" class="store-tab-btn wood-tab-btn active-tab" id="wood-store-btn" onclick="setStoreMode('wood')">WOOD STORE</button>
+      <button type="button" class="store-tab-btn side-tab-btn" id="side-store-btn" onclick="setStoreMode('item')">SIDE STORE</button>
     </div>
 
     <div class="header-right">
@@ -2278,7 +2320,7 @@
 
   <div id="store-content">
     <section class="command-deck">
-      <div class="banner-bar">
+      <div class="banner-bar" id="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">SARM'S <span>WOOD STORE</span></h1>
           <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).</p>
@@ -2352,7 +2394,7 @@
 
         <div class="store-crate-section item-section" id="item-crate-section">
           <div class="store-crate-head">
-            <span class="store-crate-title">🎁 ITEMSHOP (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
+            <span class="store-crate-title">🎁 SIDE STORE (<span id="item-crate-count">0</span>/<span id="item-crate-max">100</span>)</span>
             <div class="store-crate-meta">
               <span class="store-crate-sub" id="item-crate-subtotal">$0</span>
               <button type="button" class="clear-all-btn" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.72rem;" onclick="clearStoreCrate('item')">CLEAR ITEMS</button>
@@ -2457,7 +2499,7 @@
       Seasonal: "cond-seasonal"
     };
 
-    let activeStore = 'wood'; // 'wood' or 'item'
+    let activeStore = 'wood'; // 'wood' or 'item' (Side Store)
     let currentFilter = 'All';
     let currentItemCategory = 'All'; // 'All' | 'Gift' | 'Box' | 'Loose'
     let selectedWoodCuts = {}; // Required per-woodbox cut selection: { [woodKey]: '1x1Cut' | 'Uncut' }
@@ -2879,7 +2921,7 @@
       if (hasItemOptionLimitedStock(item, option) && num > remStock) {
         itemEntryErrors[itemIndex] = { text: `MAX STOCK IS ${remStock}!`, isInfo: false };
       } else if (num > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
       } else {
         delete itemEntryErrors[itemIndex];
       }
@@ -2927,7 +2969,7 @@
           errEl.textContent = `MAX STOCK IS ${remStock}!`;
           errEl.className = 'item-error-msg';
         } else if (overCrate) {
-          errEl.textContent = `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`;
+          errEl.textContent = `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`;
           errEl.className = 'item-error-msg';
         } else {
           errEl.textContent = '';
@@ -2993,7 +3035,7 @@
       }
 
       if (targetQty > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `ITEMSHOP LIMIT REACHED (MAX ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `SIDE STORE LIMIT REACHED (MAX ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
         renderProducts();
         return;
       }
@@ -3148,27 +3190,33 @@
       }
     }
 
-    function toggleStoreMode() {
-      activeStore = activeStore === 'wood' ? 'item' : 'wood';
-      const switchBtn = document.getElementById('store-mode-btn');
+    function setStoreMode(mode) {
+      const targetMode = mode === 'item' ? 'item' : 'wood';
+      activeStore = targetMode;
+
+      const woodBtn = document.getElementById('wood-store-btn');
+      const sideBtn = document.getElementById('side-store-btn');
       const woodFilters = document.getElementById('wood-filters');
       const itemFilters = document.getElementById('item-filters');
       const searchInput = document.getElementById('search-input');
+      const bannerBar = document.getElementById('banner-bar');
       const bannerTitle = document.getElementById('banner-title');
       const bannerSubtitle = document.getElementById('banner-subtitle');
 
       if (activeStore === 'item') {
-        switchBtn.classList.add('active-mode');
-        switchBtn.textContent = 'WOOD STORE';
+        if (woodBtn) woodBtn.classList.remove('active-tab');
+        if (sideBtn) sideBtn.classList.add('active-tab');
+        if (bannerBar) bannerBar.classList.add('side-theme');
         woodFilters.classList.add('hidden');
         itemFilters.classList.remove('hidden');
-        searchInput.placeholder = 'Search item...';
-        bannerTitle.innerHTML = `SARM'S <span>ITEMSHOP</span>`;
+        searchInput.placeholder = 'Search side store...';
+        bannerTitle.innerHTML = `SARM'S <span>SIDE STORE</span>`;
         bannerSubtitle.innerHTML = `PICK GIFT, BOX, OR LOOSE (MAX 100 ITEMS).`;
         hideNoticeMessage();
       } else {
-        switchBtn.classList.remove('active-mode');
-        switchBtn.textContent = 'ITEMSHOP';
+        if (sideBtn) sideBtn.classList.remove('active-tab');
+        if (woodBtn) woodBtn.classList.add('active-tab');
+        if (bannerBar) bannerBar.classList.remove('side-theme');
         woodFilters.classList.remove('hidden');
         itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
@@ -3385,7 +3433,7 @@
         });
 
       if (entries.length === 0) {
-        grid.innerHTML = `<p class="empty-store-note">NO ITEMS IN ${currentItemCategory === 'All' ? 'ITEMSHOP' : currentItemCategory.toUpperCase()}.</p>`;
+        grid.innerHTML = `<p class="empty-store-note">NO ITEMS IN ${currentItemCategory === 'All' ? 'SIDE STORE' : currentItemCategory.toUpperCase()}.</p>`;
         return;
       }
 
@@ -3442,9 +3490,9 @@
         } else if (overStock) {
           errText = `MAX STOCK IS ${remStock}!`;
         } else if (overCrate) {
-          errText = `ITEMSHOP MAX IS ${MAX_ITEM_PER_PERSON}!`;
+          errText = `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`;
         } else if (crateFull) {
-          errText = `ITEMSHOP LIMIT REACHED (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+          errText = `SIDE STORE LIMIT REACHED (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
         }
 
         const optionButtonsHtml = ITEM_OPTIONS.map(opt => {
@@ -3487,7 +3535,7 @@
                   class="item-add-btn"
                   ${canAdd ? '' : 'disabled'}
                   onclick="commitItemEditableQty(${idx}, true)"
-                  title="Add to item cart"
+                  title="Add to side store cart"
                 >+</button>
                 <input
                   type="text"
@@ -3509,7 +3557,7 @@
                   class="item-clear-btn"
                   ${canClear ? '' : 'disabled'}
                   onclick="clearItemEntry(${idx})"
-                  title="Remove from item cart"
+                  title="Remove from side store cart"
                 >−</button>
               </div>
             </div>
