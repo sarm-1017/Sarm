@@ -1664,7 +1664,7 @@
       cursor: pointer;
     }
 
-    /* Required-X Unlimited Stock Reminder Popup (Blocks Surrounding) */
+    /* Required-X Reminder Popups (Blocks Surrounding, Close via X Only) */
     .unlim-reminder-overlay {
       position: fixed;
       inset: 0;
@@ -1693,6 +1693,13 @@
       flex-direction: column;
       gap: 0.85rem;
     }
+    .unlim-reminder-card.uncut-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.11), transparent 62%),
+        linear-gradient(165deg, #0b0e18 0%, #05070c 100%);
+      border-color: var(--cyan);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.98), 0 0 32px rgba(0, 240, 255, 0.22);
+    }
     .unlim-reminder-top {
       display: flex;
       align-items: center;
@@ -1701,6 +1708,9 @@
       border-bottom: 1px solid rgba(255, 209, 102, 0.24);
       padding-bottom: 0.6rem;
     }
+    .unlim-reminder-card.uncut-card .unlim-reminder-top {
+      border-bottom-color: rgba(0, 240, 255, 0.24);
+    }
     .unlim-reminder-top h3 {
       font-size: 1.18rem;
       font-weight: 900;
@@ -1708,11 +1718,18 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
+    .unlim-reminder-card.uncut-card .unlim-reminder-top h3 {
+      color: var(--cyan);
+    }
     .unlim-reminder-subhead {
       font-size: 1rem;
       font-weight: 900;
       color: var(--cyan);
       letter-spacing: 0.02em;
+    }
+    .unlim-reminder-card.uncut-card .unlim-reminder-subhead {
+      color: var(--emerald);
+      font-size: 1.12rem;
     }
     .unlim-reminder-body {
       background: #040509;
@@ -1727,6 +1744,9 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+    }
+    .unlim-reminder-card.uncut-card .unlim-reminder-body {
+      border-left-color: var(--cyan);
     }
     .unlim-reminder-sub {
       font-size: 0.78rem;
@@ -2275,7 +2295,7 @@
     </div>
   </header>
 
-  <!-- Required-X Unlimited Stock Reminder Popup (Blocks Surrounding) -->
+  <!-- Once-Per-Session Unlimited Stock Reminder Popup (Close via X Only) -->
   <div class="unlim-reminder-overlay" id="unlim-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="unlim-reminder-title">
     <div class="unlim-reminder-card">
       <div class="unlim-reminder-top">
@@ -2287,6 +2307,21 @@
         <p>It means i dont have the wood onstock and will get it by when you order it.</p>
         <p>You will need to wait within 24hr!</p>
         <p>If your in a hurry or something just pick wood with onstock value in it.</p>
+      </div>
+      <div class="unlim-reminder-sub">TAP &times; TO CLOSE THIS REMINDER</div>
+    </div>
+  </div>
+
+  <!-- Once-Per-Session Uncut Reminder Popup (Close via X Only) -->
+  <div class="unlim-reminder-overlay" id="uncut-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="uncut-reminder-title">
+    <div class="unlim-reminder-card uncut-card">
+      <div class="unlim-reminder-top">
+        <h3 id="uncut-reminder-title">REMINDER!</h3>
+        <button type="button" class="close-btn" onclick="closeUncutReminderModal()" aria-label="Close uncut reminder">&times;</button>
+      </div>
+      <div class="unlim-reminder-subhead">Please read  CUT INFO!!!</div>
+      <div class="unlim-reminder-body">
+        <p>Uncut wood sizes and heights vary—check <strong>CUT INFO</strong> before ordering so you know the exact stud dimensions.</p>
       </div>
       <div class="unlim-reminder-sub">TAP &times; TO CLOSE THIS REMINDER</div>
     </div>
@@ -2468,6 +2503,8 @@
     const UNCUT_MULTIPLIER = 3;
     const RECEIPT_LOCK_SECONDS = 30;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
+    const UNLIM_REMINDER_SESSION_KEY = "sarms_wood_store_unlim_reminder_shown";
+    const UNCUT_REMINDER_SESSION_KEY = "sarms_wood_store_uncut_reminder_shown";
     const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
     const products = [
@@ -2508,7 +2545,8 @@
     let itemDraftQty = {};
     let itemEntryErrors = {};
     let woodDraftQty = {};
-    let shownUnlimitedReminderForWood = {}; // Track once-per-wood unlimited stock popup
+    let unlimReminderShownInSession = readSessionFlag(UNLIM_REMINDER_SESSION_KEY);
+    let uncutReminderShownInSession = readSessionFlag(UNCUT_REMINDER_SESSION_KEY);
     let woodCrate = [];
     let itemCrate = [];
     let woodZoomCloseTimer = null;
@@ -2518,6 +2556,20 @@
     let receiptLockTimer = null;
     let receiptLockInterval = null;
     const preloadedImageCache = new Map();
+
+    function readSessionFlag(storageKey) {
+      try {
+        return sessionStorage.getItem(storageKey) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function writeSessionFlag(storageKey) {
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch (e) {}
+    }
 
     function preloadSingleImage(url) {
       const cleanUrl = typeof url === 'string' ? url.trim() : '';
@@ -2551,7 +2603,8 @@
     }
 
     function triggerUnlimitedReminderAndResetZero(key, cut) {
-      shownUnlimitedReminderForWood[key] = true;
+      unlimReminderShownInSession = true;
+      writeSessionFlag(UNLIM_REMINDER_SESSION_KEY);
       woodDraftQty[getWoodDraftKey(key, cut)] = '0';
       const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
       const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
@@ -2564,7 +2617,7 @@
     function shouldInterceptUnlimitedWoodAdd(key, cut) {
       if (!key || !cut) return false;
       if (hasLimitedStock(key, cut)) return false;
-      if (shownUnlimitedReminderForWood[key]) return false;
+      if (unlimReminderShownInSession) return false;
       return triggerUnlimitedReminderAndResetZero(key, cut);
     }
 
@@ -2578,10 +2631,26 @@
       if (modal) modal.classList.remove('open');
     }
 
+    function maybeShowUncutReminderOncePerSession(cut) {
+      if (cut !== 'Uncut') return false;
+      if (uncutReminderShownInSession) return false;
+      uncutReminderShownInSession = true;
+      writeSessionFlag(UNCUT_REMINDER_SESSION_KEY);
+      const modal = document.getElementById('uncut-reminder-modal');
+      if (modal) modal.classList.add('open');
+      return true;
+    }
+
+    function closeUncutReminderModal() {
+      const modal = document.getElementById('uncut-reminder-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         const unlimModal = document.getElementById('unlim-reminder-modal');
-        if (unlimModal && unlimModal.classList.contains('open')) {
+        const uncutModal = document.getElementById('uncut-reminder-modal');
+        if ((unlimModal && unlimModal.classList.contains('open')) || (uncutModal && uncutModal.classList.contains('open'))) {
           e.preventDefault();
           e.stopPropagation();
         }
@@ -2622,6 +2691,9 @@
       selectedWoodCuts[key] = cut;
       hideNoticeMessage();
       renderProducts();
+      if (cut === 'Uncut') {
+        maybeShowUncutReminderOncePerSession(cut);
+      }
     }
 
     function isSlotBlank(val) {
@@ -3192,6 +3264,7 @@
         shakeCartHeartbeat();
         const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
         flashGreen(refreshedPlus);
+        maybeShowUncutReminderOncePerSession(cut);
       }
     }
 
@@ -3763,6 +3836,7 @@
       shakeCartHeartbeat();
       const refreshedPlus = document.querySelector(`.card .live-step-btn.plus-btn[data-plus-key="${key}"]`);
       flashGreen(refreshedPlus || btnEl);
+      maybeShowUncutReminderOncePerSession(cut);
     }
 
     function decrementWoodByKey(key, cut) {
