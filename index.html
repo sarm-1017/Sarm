@@ -942,8 +942,8 @@
     /* Obsidian ItemBox */
     .item-entry {
       width: 100%;
-      min-height: 196px;
-      max-height: 280px;
+      min-height: 204px;
+      max-height: none;
       background:
         radial-gradient(circle at 22% 45%, rgba(0, 240, 255, 0.055), transparent 62%),
         linear-gradient(160deg, #0c101b 0%, #07090f 65%, #040508 100%);
@@ -951,11 +951,11 @@
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       display: grid;
-      grid-template-columns: minmax(135px, 1.15fr) 1.1fr;
+      grid-template-columns: minmax(140px, 1.15fr) 1.1fr;
       gap: 0.65rem;
       align-items: stretch;
       padding: 0.6rem 0.72rem;
-      overflow: hidden;
+      overflow: visible;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .item-entry:hover {
@@ -966,6 +966,7 @@
     .item-entry-left {
       height: 100%;
       min-height: 160px;
+      min-width: 0;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
       background:
@@ -977,13 +978,13 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      min-width: 0;
     }
     .item-entry-img {
       width: 100%;
       height: 100%;
-      max-height: 100%;
-      padding: 0.2rem;
+      min-height: 140px;
+      max-height: 210px;
+      padding: 0.24rem;
       border-radius: 10px;
       object-fit: contain;
       display: block;
@@ -1005,11 +1006,12 @@
     }
     .item-entry-right {
       height: 100%;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.28rem;
-      min-width: 0;
     }
     .item-entry-top-row {
       display: flex;
@@ -1456,23 +1458,27 @@
       }
       .item-entry {
         aspect-ratio: auto;
-        min-height: 196px;
+        min-height: 204px;
         max-height: none;
         grid-template-columns: 1.25fr 1fr;
         gap: 0.38rem;
         padding: 0.42rem 0.46rem;
         border-radius: 13px;
+        overflow: visible;
       }
       .item-entry-left {
         min-height: 152px;
         padding: 0.22rem;
       }
       .item-entry-img {
-        padding: 0.12rem;
+        min-height: 136px;
+        max-height: 190px;
+        padding: 0.14rem;
         border-radius: 8px;
       }
       .item-entry-right {
         height: auto;
+        min-height: 0;
         gap: 0.16rem;
       }
       .item-entry-price {
@@ -2742,7 +2748,8 @@
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
-      return '';
+      const firstAvailable = ITEM_OPTIONS.find(opt => !isItemOptionBlocked(item, opt));
+      return firstAvailable || '';
     }
 
     function getItemDisplayPrice(item, chosenOption) {
