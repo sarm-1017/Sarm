@@ -529,20 +529,23 @@
       object-position: center 90%;
       transform: none;
     }
+    .plank-stage.missing-cut-sample .plank-img {
+      opacity: 0.48;
+      filter: blur(0.6px) saturate(0.85);
+    }
 
     .no-sample-msg {
       position: relative;
-      z-index: 1;
-      flex: 1 1 auto;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.45rem 0.6rem 0.15rem;
+      z-index: 2;
+      margin: auto 0.45rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 8px;
+      background: rgba(3, 4, 8, 0.88);
+      border: 1px solid rgba(255, 209, 102, 0.45);
       text-align: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--amber);
       letter-spacing: 0.02em;
       pointer-events: none;
     }
@@ -739,6 +742,7 @@
       color: #ffffff;
     }
     .wood-zoom-stage {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       max-height: 54vh;
@@ -767,12 +771,22 @@
       transform: none;
       opacity: 1;
     }
+    .wood-zoom-stage.missing-cut-sample .wood-zoom-img {
+      opacity: 0.42;
+      filter: blur(0.8px) saturate(0.85);
+    }
     .wood-zoom-empty {
-      padding: 1rem;
+      position: relative;
+      z-index: 2;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(3, 4, 8, 0.88);
+      border: 1px solid rgba(255, 209, 102, 0.45);
       text-align: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--amber);
+      pointer-events: none;
     }
     .wood-zoom-thumbs {
       display: grid;
@@ -1386,8 +1400,8 @@
         border-radius: 9px;
       }
       .no-sample-msg {
-        font-size: 0.68rem;
-        padding: 0.35rem 0.45rem 0.1rem;
+        font-size: 0.62rem;
+        padding: 0.18rem 0.4rem;
       }
       .plank-box-name {
         font-size: 0.74rem;
@@ -2168,7 +2182,7 @@
       "Oak":         ["", ""]
     };
 
-    // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") for "No available sample atm."
+    // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") for "No Image Sample At The moment" over plankImg
     const CUT_IMAGES = {
       "Phantom":     ["", ""],
       "Sinister":    ["", ""],
@@ -2192,7 +2206,7 @@
       "Oak":         ["", ""]
     };
 
-    const NO_SAMPLE_TEXT = "No available sample atm.";
+    const NO_SAMPLE_TEXT = "No Image Sample At The moment";
   </script>
 
   <header>
@@ -2242,7 +2256,7 @@
       </div>
       <div class="wood-zoom-stage" id="wood-zoom-stage">
         <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="">
-        <div class="wood-zoom-empty" id="wood-zoom-empty" style="display:none;">No available sample atm.</div>
+        <div class="wood-zoom-empty" id="wood-zoom-empty" style="display:none;">No Image Sample At The moment</div>
       </div>
       <div class="wood-zoom-thumbs">
         <button type="button" class="wood-zoom-thumb-btn active" id="zoom-slot-btn-0" onclick="selectZoomImageSlot(0)">WOOD NAME</button>
@@ -2503,12 +2517,19 @@
       return (product.plankImg || "").trim();
     }
 
+    function isCutSampleMissing(product, cut = "") {
+      if (!product) return false;
+      if (cut !== "1x1Cut" && cut !== "Uncut") return false;
+      return !getWoodCutImage(product, cut);
+    }
+
     function getWoodCardImage(product, cut = "") {
       if (!product) return "";
+      const plank = (product.plankImg || "").trim();
       if (cut === "1x1Cut" || cut === "Uncut") {
-        return getWoodCutImage(product, cut);
+        return getWoodCutImage(product, cut) || plank;
       }
-      return (product.plankImg || "").trim();
+      return plank;
     }
 
     function getWoodSelectedCut(key) {
@@ -2534,7 +2555,7 @@
         return match && match.image ? match.image.trim() : '';
       }
       const prod = products.find(p => p.key === entry.key);
-      return getWoodCardImage(prod, entry.cut || '') || (prod && prod.plankImg ? prod.plankImg.trim() : '');
+      return getWoodCardImage(prod, entry.cut || '');
     }
 
     function getWoodImageList(product) {
@@ -2548,7 +2569,11 @@
       const product = products.find(p => p.key === activeZoomedWoodKey);
       if (!product) return;
       const imgs = getWoodImageList(product);
-      const chosen = slotIdx === 0 ? (imgs[0] || '') : (imgs[slotIdx] || '');
+      const plank = imgs[0] || '';
+      const isCutSlot = slotIdx === 1 || slotIdx === 2;
+      const cutSample = isCutSlot ? (imgs[slotIdx] || '') : plank;
+      const missingSample = isCutSlot && !cutSample;
+      const chosen = cutSample || plank;
       activeZoomSlotIndex = slotIdx;
 
       for (let i = 0; i < 3; i++) {
@@ -2556,23 +2581,24 @@
         if (btn) btn.classList.toggle('active', i === slotIdx);
       }
 
+      const stageEl = document.getElementById('wood-zoom-stage');
       const imgEl = document.getElementById('wood-zoom-img');
       const emptyEl = document.getElementById('wood-zoom-empty');
-      if (chosen) {
-        if (imgEl) {
+      if (stageEl) {
+        stageEl.classList.toggle('missing-cut-sample', missingSample);
+      }
+      if (imgEl) {
+        if (chosen) {
           imgEl.src = chosen;
           imgEl.style.display = 'block';
-        }
-        if (emptyEl) emptyEl.style.display = 'none';
-      } else {
-        if (imgEl) {
+        } else {
           imgEl.removeAttribute('src');
           imgEl.style.display = 'none';
         }
-        if (emptyEl) {
-          emptyEl.textContent = NO_SAMPLE_TEXT;
-          emptyEl.style.display = 'block';
-        }
+      }
+      if (emptyEl) {
+        emptyEl.textContent = NO_SAMPLE_TEXT;
+        emptyEl.style.display = missingSample || !chosen ? 'block' : 'none';
       }
     }
 
@@ -3008,14 +3034,14 @@
       if (existing) {
         existing.qty = targetQty;
         existing.price = getPrice(product, cut);
-        existing.image = getWoodCardImage(product, cut) || (product.plankImg || "").trim();
+        existing.image = getWoodCardImage(product, cut);
         existing.maxStock = maxStock;
       } else {
         woodCrate.push({
           cartKey,
           key,
           name: product.name,
-          image: getWoodCardImage(product, cut) || (product.plankImg || "").trim(),
+          image: getWoodCardImage(product, cut),
           cut,
           price: getPrice(product, cut),
           maxStock,
@@ -3477,8 +3503,9 @@
         const boxCut = getWoodSelectedCut(p.key);
         const woodNA = isWoodNA(p.key, boxCut);
         const activeCutForPrice = boxCut || '1x1Cut';
+        const missingSample = isCutSampleMissing(p, boxCut);
         const stageImgSrc = getWoodCardImage(p, boxCut);
-        const isPlankMain = !(boxCut === '1x1Cut' || boxCut === 'Uncut');
+        const isPlankMain = !(boxCut === '1x1Cut' || boxCut === 'Uncut') || missingSample;
         const price = getPrice(p, activeCutForPrice);
         const limited = boxCut ? hasLimitedStock(p.key, boxCut) : false;
         const maxStock = boxCut ? getStock(p.key, boxCut) : 0;
@@ -3501,9 +3528,12 @@
         const c1Blocked = isWoodNA(p.key, '1x1Cut');
         const c2Blocked = isWoodNA(p.key, 'Uncut');
 
-        const stageMediaHtml = stageImgSrc
-          ? `<img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" onerror="this.style.display='none'; if(this.nextElementSibling && this.nextElementSibling.classList.contains('no-sample-msg')) this.nextElementSibling.style.display='flex';"><div class="no-sample-msg" style="display:none;">${NO_SAMPLE_TEXT}</div>`
-          : `<div class="no-sample-msg">${NO_SAMPLE_TEXT}</div>`;
+        const imgHtml = stageImgSrc
+          ? `<img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" onerror="this.style.display='none'; if(this.parentElement) this.parentElement.classList.add('missing-cut-sample'); if(this.nextElementSibling && this.nextElementSibling.classList.contains('no-sample-msg')) this.nextElementSibling.style.display='block';">`
+          : '';
+        const noSampleHtml = missingSample
+          ? `<div class="no-sample-msg">${NO_SAMPLE_TEXT}</div>`
+          : `<div class="no-sample-msg" style="display:none;">${NO_SAMPLE_TEXT}</div>`;
 
         return `
           <div class="card ${inBoxQty > 0 ? 'has-items' : ''} ${(woodNA || !anyStock) ? 'sold-out' : ''}">
@@ -3521,8 +3551,9 @@
             </div>
 
             <div class="woodbox-body">
-              <div class="plank-stage ${isBig ? 'big-plank' : ''} ${isPlankMain ? 'is-plank-main' : 'is-cut-photo'}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
-                ${stageMediaHtml}
+              <div class="plank-stage ${isBig ? 'big-plank' : ''} ${isPlankMain ? 'is-plank-main' : 'is-cut-photo'} ${missingSample ? 'missing-cut-sample' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
+                ${imgHtml}
+                ${noSampleHtml}
                 <div class="plank-box-name">${p.name.toUpperCase()}</div>
               </div>
 
