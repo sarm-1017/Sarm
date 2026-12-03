@@ -2331,6 +2331,7 @@
         <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
         <div class="filters" id="wood-filters">
           <button class="filter-btn active" onclick="setFilter('All', this)">ALL (20)</button>
+          <button class="filter-btn" onclick="setFilter('OnStock', this)">ON STOCK</button>
           <button class="filter-btn" onclick="setFilter('Common', this)">COMMON</button>
           <button class="filter-btn" onclick="setFilter('Rare', this)">RARE</button>
           <button class="filter-btn" onclick="setFilter('Unique', this)">UNIQUE</button>
@@ -2661,6 +2662,20 @@
         if (btn) btn.classList.toggle('active', i === slotIdx);
       }
 
+      const cutLabelEl = document.getElementById('wood-zoom-cut');
+      const priceEl = document.getElementById('wood-zoom-price');
+      if (slotIdx === 1) {
+        if (cutLabelEl) cutLabelEl.textContent = '1X1CUT';
+        if (priceEl) priceEl.textContent = formatPrice(getPrice(product, '1x1Cut'));
+      } else if (slotIdx === 2) {
+        if (cutLabelEl) cutLabelEl.textContent = 'UNCUT';
+        if (priceEl) priceEl.textContent = formatPrice(getPrice(product, 'Uncut'));
+      } else {
+        const activeCut = getWoodSelectedCut(product.key) || '1x1Cut';
+        if (cutLabelEl) cutLabelEl.textContent = activeCut.toUpperCase();
+        if (priceEl) priceEl.textContent = formatPrice(getPrice(product, activeCut));
+      }
+
       const stageEl = document.getElementById('wood-zoom-stage');
       const imgEl = document.getElementById('wood-zoom-img');
       const emptyEl = document.getElementById('wood-zoom-empty');
@@ -2819,11 +2834,11 @@
       return false;
     }
 
+    // Default to none ('') until explicitly chosen
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
-      const firstAvailable = ITEM_OPTIONS.find(opt => !isItemOptionBlocked(item, opt));
-      return firstAvailable || '';
+      return '';
     }
 
     function getItemDisplayPrice(item, chosenOption) {
@@ -2833,6 +2848,7 @@
       return 0;
     }
 
+    // Do not pre-select options when switching categories; keep default as none
     function setItemCategory(category, btn) {
       currentItemCategory = category;
       document.querySelectorAll('#item-filters .filter-btn').forEach(b => b.classList.remove('active'));
@@ -2841,17 +2857,6 @@
       selectedItemOptions = {};
       itemDraftQty = {};
       itemEntryErrors = {};
-
-      if (category === 'Gift' || category === 'Box' || category === 'Loose') {
-        ITEMS.forEach((item, idx) => {
-          if (!item || !item.name || !item.name.trim()) return;
-          if (!isItemOptionBlocked(item, category)) {
-            selectedItemOptions[idx] = category;
-            const inCartQty = getItemOptionTotalInCart(idx, category);
-            itemDraftQty[idx] = inCartQty > 0 ? String(inCartQty) : '';
-          }
-        });
-      }
 
       renderProducts();
     }
@@ -3274,6 +3279,13 @@
       return cut === 'Uncut' ? Math.max(0, Number(pair[1]) || 0) : Math.max(0, Number(pair[0]) || 0);
     }
 
+    function hasPositiveOnStock(key) {
+      if (isWoodNA(key)) return false;
+      const cut1x1HasStock = hasLimitedStock(key, '1x1Cut') && !isWoodNA(key, '1x1Cut') && getStock(key, '1x1Cut') > 0;
+      const uncutHasStock = hasLimitedStock(key, 'Uncut') && !isWoodNA(key, 'Uncut') && getStock(key, 'Uncut') > 0;
+      return cut1x1HasStock || uncutHasStock;
+    }
+
     function getWoodTotalInCart(key, cut) {
       return woodCrate
         .filter(i => i.key === key && i.cut === cut)
@@ -3405,7 +3417,7 @@
     function setFilter(filter, btn) {
       currentFilter = filter;
       document.querySelectorAll('#wood-filters .filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       renderProducts();
     }
 
@@ -3582,9 +3594,19 @@
       const crateFull = totalWoodInCrate >= MAX_WOOD_PER_PERSON;
 
       const filtered = products.filter(p => {
-        const matchesFilter = currentFilter === 'All' || p.tag === currentFilter;
+        let matchesFilter = true;
+        if (currentFilter === 'OnStock') {
+          matchesFilter = hasPositiveOnStock(p.key);
+        } else if (currentFilter !== 'All') {
+          matchesFilter = p.tag === currentFilter;
+        }
         return matchesFilter && p.name.toLowerCase().includes(search);
       });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="empty-store-note">NO WOOD FOUND FOR "${currentFilter.toUpperCase()}".</p>`;
+        return;
+      }
 
       grid.innerHTML = filtered.map(p => {
         const boxCut = getWoodSelectedCut(p.key);
@@ -3699,19 +3721,43 @@
       }
       if (getStoreTotalQty('wood') >= MAX_WOOD_PER_PERSON) return;
 
-      if (shouldInterceptUnlimitedWoodAdd(key, cut)) {
+      const product = products.find(p => p.key === key);
+      if (!product) return;
+
+      const draftKey = getWoodDraftKey(key, cut);
+      const currentQty = getWoodTotalInCart(key, cut);
+      const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
+      const rawVal = inputEl ? inputEl.value : (woodDraftQty[draftKey] ?? '');
+      const cleaned = String(rawVal).replace(/[^\d]/g, '');
+      const typedQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
+
+      let nextQty = currentQty + 1;
+      if (typedQty > currentQty) {
+        nextQty = typedQty;
+      }
+
+      if (nextQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) {
         return;
       }
 
-      const product = products.find(p => p.key === key);
       const maxStock = getStock(key, cut);
-      const nextQty = getWoodTotalInCart(key, cut) + 1;
-      if (nextQty > maxStock) return;
+      if (nextQty > maxStock) {
+        nextQty = maxStock;
+      }
+
+      const otherWoodQty = getStoreTotalQty('wood') - currentQty;
+      const maxAllowedByCrate = Math.max(0, MAX_WOOD_PER_PERSON - otherWoodQty);
+      if (nextQty > maxAllowedByCrate) {
+        nextQty = maxAllowedByCrate;
+      }
+
+      if (nextQty <= currentQty) return;
 
       hideNoticeMessage();
       setWoodBoxQuantity(key, cut, nextQty, product, maxStock);
 
-      woodDraftQty[getWoodDraftKey(key, cut)] = String(nextQty);
+      woodDraftQty[draftKey] = String(nextQty);
       updateCartUI();
       renderProducts();
       shakeCartHeartbeat();
