@@ -2474,6 +2474,38 @@
     let activeZoomSlotIndex = 0;
     let receiptLockTimer = null;
     let receiptLockInterval = null;
+    const preloadedImageCache = new Map();
+
+    function preloadSingleImage(url) {
+      const cleanUrl = typeof url === 'string' ? url.trim() : '';
+      if (!cleanUrl || preloadedImageCache.has(cleanUrl)) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = cleanUrl;
+      preloadedImageCache.set(cleanUrl, img);
+    }
+
+    function preloadAllStoreImages() {
+      const urls = new Set();
+
+      products.forEach((p) => {
+        if (p && p.plankImg) urls.add(p.plankImg.trim());
+        const cutPair = p && CUT_IMAGES[p.key];
+        if (Array.isArray(cutPair)) {
+          cutPair.forEach((u) => {
+            if (u && String(u).trim()) urls.add(String(u).trim());
+          });
+        }
+      });
+
+      ITEMS.forEach((item) => {
+        if (item && item.image && String(item.image).trim()) {
+          urls.add(String(item.image).trim());
+        }
+      });
+
+      urls.forEach((url) => preloadSingleImage(url));
+    }
 
     function triggerUnlimitedReminderAndResetZero(key, cut) {
       shownUnlimitedReminderForWood[key] = true;
@@ -3887,6 +3919,7 @@
     } else {
       renderProducts();
       updateCartUI();
+      preloadAllStoreImages();
     }
   </script>
 </body>
