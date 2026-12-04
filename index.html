@@ -2678,6 +2678,7 @@
     ];
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
+    const CATEGORY_DEFAULT_OPTION_PRIORITY = ["Loose", "Box", "Gift"];
 
     const NA_WOODS = [];
     const NA_WOOD_CUTS = [];
@@ -2778,6 +2779,38 @@
       return ITEMS.filter(item => item && item.name && item.name.trim()).length;
     }
 
+    function getDefaultAvailableItemOption(item) {
+      if (!item) return '';
+      for (const opt of CATEGORY_DEFAULT_OPTION_PRIORITY) {
+        if (!isItemOptionBlocked(item, opt)) {
+          return opt;
+        }
+      }
+      return '';
+    }
+
+    function isInSideCategoryView() {
+      return activeStore === 'item' && currentSideView !== 'ShowAll' && currentSideView !== 'Categories';
+    }
+
+    function applyCategoryDefaultsForView(categoryName) {
+      if (!categoryName || categoryName === 'ShowAll' || categoryName === 'Categories') return;
+      ITEMS.forEach((item, idx) => {
+        if (!item || !item.name || !item.name.trim()) return;
+        const itemCats = getItemCategories(item);
+        const matchesCat = itemCats.some(c => String(c).toLowerCase() === String(categoryName).toLowerCase());
+        if (!matchesCat) return;
+
+        const currentChosen = selectedItemOptions[idx] || '';
+        if (!currentChosen || isItemOptionBlocked(item, currentChosen)) {
+          const defaultOpt = getDefaultAvailableItemOption(item);
+          if (defaultOpt) {
+            selectedItemOptions[idx] = defaultOpt;
+          }
+        }
+      });
+    }
+
     function buildSideToolbar() {
       const container = document.getElementById('item-filters');
       if (!container) return;
@@ -2802,6 +2835,9 @@
 
     function selectSideCategoryCard(viewName) {
       currentSideView = viewName;
+      if (viewName !== 'ShowAll' && viewName !== 'Categories') {
+        applyCategoryDefaultsForView(viewName);
+      }
       buildSideToolbar();
       renderProducts();
     }
@@ -3183,6 +3219,13 @@
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
+      if (isInSideCategoryView()) {
+        const defaultOpt = getDefaultAvailableItemOption(item);
+        if (defaultOpt) {
+          selectedItemOptions[itemIndex] = defaultOpt;
+          return defaultOpt;
+        }
+      }
       return '';
     }
 
@@ -3812,6 +3855,9 @@
       }
 
       const effectiveView = hasSearch ? 'ShowAll' : currentSideView;
+      if (effectiveView !== 'ShowAll') {
+        applyCategoryDefaultsForView(effectiveView);
+      }
       const crateFull = totalItemsInCrate >= MAX_ITEM_PER_PERSON;
       const entries = ITEMS
         .map((item, idx) => ({ item, idx }))
