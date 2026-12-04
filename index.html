@@ -411,13 +411,14 @@
       align-items: start;
     }
 
-    /* 2 itemboxes/category-boxes per row across devices (including mobile) */
+    /* 1x2 format: 2 itemboxes/category-boxes per row across devices (including mobile) */
     .product-grid.itemshop-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.85rem;
+      align-items: stretch;
     }
 
-    /* 2-Column Category Card: full column width (width: 2x relative to half-column), ~0.5x height of itembox */
+    /* 2-Column Category Card (~0.5x height of itembox) */
     .side-category-card {
       width: 100%;
       min-height: 102px;
@@ -1070,21 +1071,21 @@
       transform: translateY(-1px);
     }
 
-    /* Obsidian Side Store ItemBox */
+    /* Obsidian Side Store ItemBox: 1x2 grid with big 1x1 square image on the right */
     .item-entry {
       width: 100%;
-      min-height: 204px;
+      min-height: 212px;
       background:
-        radial-gradient(circle at 22% 45%, rgba(0, 240, 255, 0.055), transparent 62%),
+        radial-gradient(circle at 78% 45%, rgba(0, 240, 255, 0.055), transparent 62%),
         linear-gradient(160deg, #0c101b 0%, #07090f 65%, #040508 100%);
       border-radius: 16px;
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       display: grid;
-      grid-template-columns: minmax(120px, 1.05fr) 1.15fr;
-      gap: 0.55rem;
-      align-items: stretch;
-      padding: 0.55rem 0.65rem;
+      grid-template-columns: minmax(0, 1.15fr) minmax(136px, 0.95fr);
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.58rem 0.65rem;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .item-entry:hover {
@@ -1092,10 +1093,13 @@
       border-color: rgba(0, 240, 255, 0.72);
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.92), 0 0 16px rgba(0, 240, 255, 0.14);
     }
+
+    /* Big 1x1 Square Image Box on the Right */
     .item-entry-left {
+      order: 2;
       position: relative;
-      height: 100%;
-      min-height: 156px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       min-width: 0;
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
@@ -1109,13 +1113,12 @@
       justify-content: center;
       gap: 0.35rem;
       overflow: hidden;
+      flex-shrink: 0;
     }
     .item-entry-img {
       width: 100%;
       height: 100%;
-      min-height: 136px;
-      max-height: 195px;
-      padding: 0.2rem;
+      padding: 0.18rem;
       border-radius: 10px;
       object-fit: contain;
       display: block;
@@ -1126,7 +1129,7 @@
       background: rgba(7, 10, 18, 0.92);
       border: 1px dashed rgba(0, 240, 255, 0.45);
       color: var(--cyan);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 900;
       text-align: center;
       line-height: 1.25;
@@ -1144,6 +1147,7 @@
     }
 
     .item-entry-right {
+      order: 1;
       height: 100%;
       min-height: 0;
       min-width: 0;
@@ -1417,6 +1421,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.65rem;
       }
+      .item-entry {
+        grid-template-columns: minmax(0, 1.05fr) minmax(112px, 0.9fr);
+        gap: 0.45rem;
+      }
     }
 
     @media (max-width: 640px) {
@@ -1619,30 +1627,35 @@
         border-radius: 7px;
       }
 
+      /* Mobile 1x2 itembox: big 1x1 square image on the right */
       .item-entry {
-        min-height: 186px;
-        grid-template-columns: 1fr;
-        gap: 0.34rem;
-        padding: 0.38rem;
+        min-height: 196px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(88px, 0.85fr);
+        gap: 0.36rem;
+        padding: 0.4rem;
         border-radius: 12px;
+        align-items: center;
       }
       .item-entry-left {
-        min-height: 86px;
-        height: 86px;
+        order: 2;
+        width: 100%;
+        aspect-ratio: 1 / 1;
         padding: 0.2rem;
+        border-radius: 9px;
       }
       .item-entry-img {
-        min-height: 76px;
-        max-height: 80px;
+        width: 100%;
+        height: 100%;
         padding: 0.1rem;
-        border-radius: 8px;
+        border-radius: 7px;
       }
       .item-stage-prompt,
       .item-no-sample-msg {
-        font-size: 0.6rem;
-        padding: 0.22rem 0.32rem;
+        font-size: 0.56rem;
+        padding: 0.2rem 0.26rem;
       }
       .item-entry-right {
+        order: 1;
         height: auto;
         min-height: 0;
         gap: 0.18rem;
