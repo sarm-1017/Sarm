@@ -2377,32 +2377,13 @@
       "Pearlescence":   ["Image/THUMBGIFTpearlescence.webp", "", ""],
       "YellowboneTurkey": ["", "Image/THUMBBOXYellowTurkey.webp", ""],
       "BlueberryPie":   ["", "Image/THUMBBOXBlueberryPie.webp", ""],
-      "Haunted": ["", "Image/THUMBBOXSpookyAxe.webp", ""],
-      "Burnt":     ["", "Image/THUMBBOXBurntCandy.webp", ""],
-      "Carved":  ["", "Image/CarvedPumpkinBox (1).webp", ""],
-      "Many":        ["", "", "Image/AXEmany.webp"],
-      "Refined":     ["", "", "Image/Refinedaxe.webp"],
-      "Frost":       ["", "", "Image/THUMBFrostAxe.webp"],
-      "Endtimes":    ["", "", "Image/AXEend.webp"],
-      "":    ["", "", ""],
-      "":    ["", "", ""]
-    };
-
-    // EASY CATEGORY ASSIGNMENT: add/move item names inside any category array below
-    const ITEM_CATEGORIES = {
-      "Axe": ["Haunted", "Many", "Refined", "Frost", ""],
-      "Ball": ["Pearlescence"],
-      "Book": [],
-      "Candybag": ["Burnt"],
-      "Candy": [],
-      "Food": ["YellowboneTurkey", "BlueberryPie"],
-      "FineArt": [],
-      "Game": [],
-      "Home": [""],
-      "Pumpkin": ["Carved"],
-      "Wobble": [],
-      "Vehicle": [],
-      "Miscellaneus": []
+      "Haunted":        ["", "Image/THUMBBOXSpookyAxe.webp", ""],
+      "Burnt":          ["", "Image/THUMBBOXBurntCandy.webp", ""],
+      "Carved":         ["", "Image/CarvedPumpkinBox (1).webp", ""],
+      "Many":           ["", "", "Image/AXEmany.webp"],
+      "Refined":        ["", "", "Image/Refinedaxe.webp"],
+      "Frost":          ["", "", "Image/THUMBFrostAxe.webp"],
+      "Endtimes":       ["", "", "Image/AXEend.webp"]
     };
 
     // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
@@ -2663,22 +2644,20 @@
     }
 
     const ITEMS = [
-      makeItem("Pearlescence", "", 80000, 0, 0,  1, 0, 0, ["Ball"]),
-      makeItem("YellowboneTurkey", "", 0, 50000, 0,  0, 1500, 0, ["Food"]),
-      makeItem("BlueberryPie", "", 0, 50000, 0,  0, 1000, 0, ["Food"]),
-      makeItem("Haunted", "", 0, 150000, 0,  0, 300, 0, ["Axe"]),
-      makeItem("Burnt", "", 0, 60000, 0,  0, 1500, 0, ["Candybag"]),
-      makeItem("Carved", "", 0, 60000, 0,  0, 1500, 0, ["Pumpkin"]),
-      makeItem("Many", "", 0, 0, 50000,  0, 0, 300, ["Axe"]),
-      makeItem("Refined", "", 0, 0, 50000,  0, 0, 50, ["Axe"]),
-      makeItem("Frost", "", 0, 0, 50000,  0, 0, 50, ["Axe"]),
-      makeItem("Endtimes", "", 0, 0, 25000, 0, 0, 150, ["Axe"]),
-      makeItem("", "", 0, 0, 0,  0, 0, 0, []),
-      makeItem("", "", 0, 0, 0,  0, 0, 0, [])
+      makeItem("Pearlescence", "", 80000, 0, 0,       1, 0, 0,       ["Ball"]),
+      makeItem("YellowboneTurkey", "", 0, 50000, 0,  0, 1500, 0,    ["Food"]),
+      makeItem("BlueberryPie", "", 0, 50000, 0,    0, 1000, 0,    ["Food"]),
+      makeItem("Haunted", "", 0, 150000, 0,        0, 300, 0,     ["Axe"]),
+      makeItem("Burnt", "", 0, 60000, 0,           0, 1500, 0,    ["Candybag"]),
+      makeItem("Carved", "", 0, 60000, 0,          0, 1500, 0,    ["Pumpkin"]),
+      makeItem("Many", "", 0, 0, 50000,            0, 0, 300,      ["Axe"]),
+      makeItem("Refined", "", 0, 0, 50000,         0, 0, 50,       ["Axe"]),
+      makeItem("Frost", "", 0, 0, 50000,           0, 0, 50,       ["Axe"]),
+      makeItem("Endtimes", "", 0, 0, 25000,        0, 0, 150,      ["Axe"])
     ];
 
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
-    const CATEGORY_DEFAULT_OPTION_PRIORITY = ["Loose", "Box", "Gift"];
+    const AUTO_SELECT_PRIORITY = ["Loose", "Box", "Gift"];
 
     const NA_WOODS = [];
     const NA_WOOD_CUTS = [];
@@ -2751,27 +2730,14 @@
     }
 
     function getItemCategories(item) {
-      if (!item) return [];
-      const cleanName = String(item.name || '').trim();
-      const fromMap = [];
-
-      for (const [catName, itemNames] of Object.entries(ITEM_CATEGORIES)) {
-        if (!Array.isArray(itemNames)) continue;
-        const found = itemNames.some(
-          n => String(n).trim().toLowerCase() === cleanName.toLowerCase()
-        );
-        if (found) fromMap.push(catName);
-      }
-
-      if (fromMap.length > 0) return fromMap;
-      return Array.isArray(item.categories) ? item.categories : [];
+      if (!item || !Array.isArray(item.categories)) return [];
+      return item.categories;
     }
 
     function countItemsInCategory(category) {
       return ITEMS.filter(item => {
         if (!item || !item.name || !item.name.trim()) return false;
-        const itemCats = getItemCategories(item);
-        return itemCats.some(c => String(c).toLowerCase() === String(category).toLowerCase());
+        return getItemCategories(item).some(c => String(c).toLowerCase() === String(category).toLowerCase());
       }).length;
     }
 
@@ -2781,7 +2747,7 @@
 
     function getDefaultAvailableItemOption(item) {
       if (!item) return '';
-      for (const opt of CATEGORY_DEFAULT_OPTION_PRIORITY) {
+      for (const opt of AUTO_SELECT_PRIORITY) {
         if (!isItemOptionBlocked(item, opt)) {
           return opt;
         }
@@ -2789,18 +2755,8 @@
       return '';
     }
 
-    function isInSideCategoryView() {
-      return activeStore === 'item' && currentSideView !== 'ShowAll' && currentSideView !== 'Categories';
-    }
-
-    function applyCategoryDefaultsForView(categoryName) {
-      if (!categoryName || categoryName === 'ShowAll' || categoryName === 'Categories') return;
-      ITEMS.forEach((item, idx) => {
-        if (!item || !item.name || !item.name.trim()) return;
-        const itemCats = getItemCategories(item);
-        const matchesCat = itemCats.some(c => String(c).toLowerCase() === String(categoryName).toLowerCase());
-        if (!matchesCat) return;
-
+    function applyAutoSelectForItems(itemsList) {
+      itemsList.forEach(({ item, idx }) => {
         const currentChosen = selectedItemOptions[idx] || '';
         if (!currentChosen || isItemOptionBlocked(item, currentChosen)) {
           const defaultOpt = getDefaultAvailableItemOption(item);
@@ -2835,9 +2791,6 @@
 
     function selectSideCategoryCard(viewName) {
       currentSideView = viewName;
-      if (viewName !== 'ShowAll' && viewName !== 'Categories') {
-        applyCategoryDefaultsForView(viewName);
-      }
       buildSideToolbar();
       renderProducts();
     }
@@ -3219,12 +3172,10 @@
     function getEffectiveItemOption(itemIndex, item) {
       const chosen = selectedItemOptions[itemIndex] || '';
       if (chosen && !isItemOptionBlocked(item, chosen)) return chosen;
-      if (isInSideCategoryView()) {
-        const defaultOpt = getDefaultAvailableItemOption(item);
-        if (defaultOpt) {
-          selectedItemOptions[itemIndex] = defaultOpt;
-          return defaultOpt;
-        }
+      const defaultOpt = getDefaultAvailableItemOption(item);
+      if (defaultOpt) {
+        selectedItemOptions[itemIndex] = defaultOpt;
+        return defaultOpt;
       }
       return '';
     }
@@ -3855,9 +3806,6 @@
       }
 
       const effectiveView = hasSearch ? 'ShowAll' : currentSideView;
-      if (effectiveView !== 'ShowAll') {
-        applyCategoryDefaultsForView(effectiveView);
-      }
       const crateFull = totalItemsInCrate >= MAX_ITEM_PER_PERSON;
       const entries = ITEMS
         .map((item, idx) => ({ item, idx }))
@@ -3869,9 +3817,10 @@
           if (effectiveView === 'ShowAll') {
             return true;
           }
-          const itemCats = getItemCategories(item);
-          return itemCats.some(c => String(c).toLowerCase() === String(effectiveView).toLowerCase());
+          return getItemCategories(item).some(c => String(c).toLowerCase() === String(effectiveView).toLowerCase());
         });
+
+      applyAutoSelectForItems(entries);
 
       if (entries.length === 0) {
         const label = effectiveView === 'ShowAll' ? 'SHOW ALL' : effectiveView.toUpperCase();
