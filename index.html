@@ -50,8 +50,8 @@
 
     /* Sticky Obsidian Header */
     header {
-      background: rgba(3, 4, 7, 0.96);
-      backdrop-filter: blur(14px);
+      background: rgba(3, 4, 7, 0.97);
+      backdrop-filter: blur(8px);
       padding: 0.65rem 3%;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -411,14 +411,12 @@
       align-items: start;
     }
 
-    /* 1x2 format: 2 itemboxes/category-boxes per row across devices (including mobile) */
     .product-grid.itemshop-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.85rem;
       align-items: stretch;
     }
 
-    /* 2-Column Category Card (~0.5x height of itembox) */
     .side-category-card {
       width: 100%;
       min-height: 102px;
@@ -812,7 +810,6 @@
       position: fixed;
       inset: 0;
       background: rgba(1, 2, 4, 0);
-      backdrop-filter: blur(0px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -820,9 +817,8 @@
       padding: 1rem;
       opacity: 0;
       transition:
-        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        backdrop-filter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .wood-zoom-overlay.mounted {
       display: flex;
@@ -830,7 +826,6 @@
     .wood-zoom-overlay.open {
       opacity: 1;
       background: rgba(1, 2, 4, 0.94);
-      backdrop-filter: blur(8px);
     }
     .wood-zoom-card {
       width: 100%;
@@ -845,11 +840,11 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
-      transform: scale(0.56) translateY(18px);
+      transform: scale(0.75) translateY(14px);
       opacity: 0;
       transition:
-        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
     .wood-zoom-overlay.open .wood-zoom-card {
@@ -892,11 +887,11 @@
       object-fit: cover;
       object-position: center 68%;
       display: block;
-      transform: scale(0.84);
+      transform: scale(0.9);
       opacity: 0;
       transition:
-        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
     .wood-zoom-overlay.open .wood-zoom-img {
@@ -1071,7 +1066,7 @@
       transform: translateY(-1px);
     }
 
-    /* Obsidian Side Store ItemBox: 1x2 grid with big 1x1 square image on the right */
+    /* Obsidian Side Store ItemBox */
     .item-entry {
       width: 100%;
       min-height: 212px;
@@ -1094,7 +1089,6 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.92), 0 0 16px rgba(0, 240, 255, 0.14);
     }
 
-    /* Big 1x1 Square Image Box on the Right */
     .item-entry-left {
       order: 2;
       position: relative;
@@ -1627,7 +1621,6 @@
         border-radius: 7px;
       }
 
-      /* Mobile 1x2 itembox: big 1x1 square image on the right */
       .item-entry {
         min-height: 196px;
         grid-template-columns: minmax(0, 1.05fr) minmax(88px, 0.85fr);
@@ -1718,7 +1711,6 @@
       position: fixed;
       inset: 0;
       background: rgba(1, 2, 4, 0.94);
-      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1805,7 +1797,6 @@
       position: fixed;
       inset: 0;
       background: rgba(1, 2, 4, 0.96);
-      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1895,8 +1886,7 @@
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(1, 2, 4, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(1, 2, 4, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2191,8 +2181,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(1, 2, 4, 0.88);
-      backdrop-filter: blur(4px);
+      background: rgba(1, 2, 4, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2506,7 +2495,7 @@
         <button type="button" class="close-btn" onclick="closeWoodZoomModal()" aria-label="Close full view">&times;</button>
       </div>
       <div class="wood-zoom-stage" id="wood-zoom-stage">
-        <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="">
+        <img class="wood-zoom-img" id="wood-zoom-img" src="" alt="" decoding="async">
         <div class="wood-zoom-empty" id="wood-zoom-empty" style="display:none;">No Image Sample At The moment</div>
       </div>
       <div class="wood-zoom-thumbs">
@@ -2720,7 +2709,6 @@
     let activeZoomSlotIndex = 0;
     let receiptLockTimer = null;
     let receiptLockInterval = null;
-    const preloadedImageCache = new Map();
 
     function getVisibleSideCategories() {
       return SIDE_STORE_CATEGORIES.filter(cat => {
@@ -2819,43 +2807,6 @@
       try {
         sessionStorage.setItem(storageKey, '1');
       } catch (e) {}
-    }
-
-    function preloadSingleImage(url) {
-      const cleanUrl = typeof url === 'string' ? url.trim() : '';
-      if (!cleanUrl || preloadedImageCache.has(cleanUrl)) return;
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = cleanUrl;
-      preloadedImageCache.set(cleanUrl, img);
-    }
-
-    function preloadAllStoreImages() {
-      const urls = new Set();
-
-      products.forEach((p) => {
-        if (p && p.plankImg) urls.add(p.plankImg.trim());
-        const cutPair = p && CUT_IMAGES[p.key];
-        if (Array.isArray(cutPair)) {
-          cutPair.forEach((u) => {
-            if (u && String(u).trim()) urls.add(String(u).trim());
-          });
-        }
-      });
-
-      ITEMS.forEach((item) => {
-        if (item && item.image && String(item.image).trim()) {
-          urls.add(String(item.image).trim());
-        }
-        const optImgs = item && item.name ? ITEM_OPTION_IMAGES[item.name.trim()] : null;
-        if (Array.isArray(optImgs)) {
-          optImgs.forEach((u) => {
-            if (u && String(u).trim()) urls.add(String(u).trim());
-          });
-        }
-      });
-
-      urls.forEach((url) => preloadSingleImage(url));
     }
 
     function triggerUnlimitedReminderAndResetZero(key, cut) {
@@ -3092,7 +3043,7 @@
       woodZoomCloseTimer = setTimeout(() => {
         overlay.classList.remove('mounted');
         woodZoomCloseTimer = null;
-      }, 420);
+      }, 320);
     }
 
     function getCrateByStore(storeType) {
@@ -3840,7 +3791,7 @@
           const optImg = getItemOptionImage(item, chosenOption);
           if (optImg) {
             imageStageHtml = `
-              <img class="item-entry-img" src="${optImg}" alt="${cleanName} ${chosenOption}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
+              <img class="item-entry-img" src="${optImg}" alt="${cleanName} ${chosenOption}" loading="lazy" decoding="async" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
               <div class="item-no-sample-msg" style="display:none;">${NO_SAMPLE_TEXT}</div>
             `;
           } else {
@@ -3995,7 +3946,7 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = filtered.map((p, cardIdx) => {
         const boxCut = getWoodSelectedCut(p.key);
         const woodNA = isWoodNA(p.key, boxCut);
         const activeCutForPrice = boxCut || '1x1Cut';
@@ -4024,8 +3975,9 @@
         const c1Blocked = isWoodNA(p.key, '1x1Cut');
         const c2Blocked = isWoodNA(p.key, 'Uncut');
 
+        const imgLoadAttr = cardIdx < 4 ? 'loading="eager"' : 'loading="lazy"';
         const imgHtml = stageImgSrc
-          ? `<img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" onerror="this.style.display='none'; if(this.parentElement) this.parentElement.classList.add('missing-cut-sample'); if(this.nextElementSibling && this.nextElementSibling.classList.contains('no-sample-msg')) this.nextElementSibling.style.display='block';">`
+          ? `<img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" ${imgLoadAttr} decoding="async" onerror="this.style.display='none'; if(this.parentElement) this.parentElement.classList.add('missing-cut-sample'); if(this.nextElementSibling && this.nextElementSibling.classList.contains('no-sample-msg')) this.nextElementSibling.style.display='block';">`
           : '';
         const noSampleHtml = missingSample
           ? `<div class="no-sample-msg">${NO_SAMPLE_TEXT}</div>`
@@ -4227,7 +4179,7 @@
 
           const mediaHtml = thumbSrc
             ? `<div class="cart-item-media">
-                 <img class="cart-mini-thumb" src="${thumbSrc}" alt="${box.name}" onerror="this.style.display='none'">
+                 <img class="cart-mini-thumb" src="${thumbSrc}" alt="${box.name}" decoding="async" onerror="this.style.display='none'">
                </div>`
             : '';
 
@@ -4250,7 +4202,7 @@
         const thumbSrc = getEntryImageUrl(item);
         const mediaHtml = thumbSrc
           ? `<div class="cart-item-media">
-               <img class="cart-mini-thumb item-thumb" src="${thumbSrc}" alt="${item.name}" onerror="this.style.display='none'">
+               <img class="cart-mini-thumb item-thumb" src="${thumbSrc}" alt="${item.name}" decoding="async" onerror="this.style.display='none'">
              </div>`
           : '';
 
@@ -4329,7 +4281,7 @@
         const imgSrc = getEntryImageUrl(i);
         const itemTotal = i.price * i.qty;
         const thumbHtml = imgSrc
-          ? `<img class="receipt-mini-thumb ${i.store === 'item' ? 'item-thumb' : ''}" src="${imgSrc}" alt="${i.name}" onerror="this.style.display='none'">`
+          ? `<img class="receipt-mini-thumb ${i.store === 'item' ? 'item-thumb' : ''}" src="${imgSrc}" alt="${i.name}" decoding="async" onerror="this.style.display='none'">`
           : '';
         return `
           <div class="receipt-visual-row">
@@ -4402,7 +4354,6 @@
       buildSideToolbar();
       renderProducts();
       updateCartUI();
-      preloadAllStoreImages();
     }
   </script>
 </body>
