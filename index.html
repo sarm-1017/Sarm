@@ -4313,34 +4313,41 @@
       const lines = ['Order!'];
       let grandTotal = 0;
 
-      const uncutBoxes = woodCrate.filter(box => box.cut === 'Uncut');
-      const cut1x1Boxes = woodCrate.filter(box => box.cut === '1x1Cut');
+      const formatDoubleUnderscore = (label) => {
+        const clean = String(label || '').trim();
+        if (!clean) return '';
+        if (clean.toLowerCase() === '1x1cut') return '__1x1cut__';
+        if (clean.toLowerCase() === 'uncut') return '__Uncut__';
+        return `__${clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase()}__`;
+      };
 
-      if (uncutBoxes.length > 0) {
-        lines.push('__Uncut__');
-        uncutBoxes.forEach(box => {
-          const sub = box.price * box.qty;
-          grandTotal += sub;
-          lines.push(`> ${box.qty}x ${box.name.toLowerCase()} =${compactNum(sub)}`);
-        });
-      }
+      const appendGroupedEntries = (entries) => {
+        const groups = new Map();
 
-      if (cut1x1Boxes.length > 0) {
-        lines.push('__1x1cut__');
-        cut1x1Boxes.forEach(box => {
-          const sub = box.price * box.qty;
-          grandTotal += sub;
-          lines.push(`> ${box.qty}x ${box.name.toLowerCase()} =${compactNum(sub)}`);
+        entries.forEach(entry => {
+          const groupKey = String(entry.cut || '');
+          if (!groups.has(groupKey)) {
+            groups.set(groupKey, []);
+          }
+          groups.get(groupKey).push(entry);
         });
-      }
 
-      if (itemCrate.length > 0) {
-        itemCrate.forEach(item => {
-          const itemSub = item.price * item.qty;
-          grandTotal += itemSub;
-          lines.push(`> ${item.qty}x ${item.name.toLowerCase()} [${item.cut}] =${compactNum(itemSub)}`);
+        groups.forEach((groupItems, groupKey) => {
+          groupItems.forEach(entry => {
+            const sub = entry.price * entry.qty;
+            grandTotal += sub;
+            lines.push(`> ${entry.qty}x ${entry.name.toLowerCase()} =${compactNum(sub)}`);
+          });
+
+          const tag = formatDoubleUnderscore(groupKey);
+          if (tag) {
+            lines.push(tag);
+          }
         });
-      }
+      };
+
+      appendGroupedEntries(woodCrate);
+      appendGroupedEntries(itemCrate);
 
       lines.push(`-# TOTAL: ${grandTotal === 0 ? '0' : compactNum(grandTotal)}`);
       lines.push('||@sarm1017||');
