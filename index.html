@@ -2628,99 +2628,6 @@
   </div>
 
   <script>
-    // SIDE STORE VISIBILITY TOGGLE: set to true to show "Miscellaneus" in Side Store
-    const SHOW_MISC_CATEGORY = false;
-
-    const SIDE_STORE_CATEGORIES = [
-      "Axe",
-      "Ball",
-      "Book",
-      "Candybag",
-      "Candy",
-      "Food",
-      "FineArt",
-      "Game",
-      "Home",
-      "Pumpkin",
-      "Wobble",
-      "Vehicle",
-      "Miscellaneus"
-    ];
-
-    // EASY SIDE STORE IMAGE CONFIG: [GiftImg, BoxImg, LooseImg] — leave "" for "No Image Sample ATM."
-    const ITEM_OPTION_IMAGES = {
-      "Pearlescence":   ["Image/THUMBGIFTpearlescence.webp", "", ""],
-      "YellowboneTurkey": ["", "Image/THUMBBOXYellowTurkey.webp", ""],
-      "BlueberryPie":   ["", "Image/THUMBBOXBlueberryPie.webp", ""],
-      "Haunted":        ["", "Image/THUMBBOXSpookyAxe.webp", ""],
-      "Burnt":          ["", "Image/THUMBBOXBurntCandy.webp", ""],
-      "Carved":         ["", "Image/CarvedPumpkinBox (1).webp", ""],
-      "Many":           ["", "", "Image/AXEmany.webp"],
-      "Refined":        ["", "", "Image/Refinedaxe.webp"],
-      "Frost":          ["", "", "Image/THUMBFrostAxe.webp"],
-      "Endtimes":       ["", "", "Image/AXEend.webp"]
-    };
-
-    // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
-    const STOCK = {
-      // Unique
-      "Phantom":     [0, 0],
-
-      // Seasonal
-      "Sinister":    [5, 0],
-      "Spooky":      [5, 0],
-      "Blue Spruce": [5, 0],
-      "Maple":       [50, 0],
-
-      // Rare (blank = unlimited)
-      "Frost":       ["", ""],
-      "Cavecrawler": ["0", "0"],
-      "Gold":        ["1", "1"],
-      "Zombie":      ["", ""],
-      "Palm":        ["5", "5"],
-      "Snowglow":    ["0", "0"],
-      "Koa":         ["", ""],
-      "Walnut":      ["", ""],
-
-      // Common (blank = unlimited)
-      "Volcano":     ["", ""],
-      "Fir":         ["", ""],
-      "Pine":        ["", ""],
-      "Birch":       ["5", "5"],
-      "Cherry":      ["", ""],
-      "Elm":         ["", ""],
-      "Oak":         ["", ""]
-    };
-
-    // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") for "No Image Sample ATM."
-    const CUT_IMAGES = {
-      "Phantom":     ["", ""],
-      "Sinister":    ["Image/sinister1x1cut.jpg", ""],
-      "Spooky":      ["Image/spook1x1cut.jpg", ""],
-      "Blue Spruce": ["Image/bluespruce1x1cut.jpg", ""],
-      "Maple":       ["Image/maple1x1cut.jpg", "Image/mapleuncut.jpg"],
-      "Frost":       ["", ""],
-      "Cavecrawler": ["", ""],
-      "Gold":        ["Image/gold1x1cut.jpg", "Image/golduncut.jpg"],
-      "Zombie":      ["", ""],
-      "Volcano":     ["", ""],
-      "Palm":        ["Image/palm1x1cut.jpg", "Image/palmuncut.jpg"],
-      "Snowglow":    ["", ""],
-      "Koa":         ["", ""],
-      "Walnut":      ["", ""],
-      "Fir":         ["", ""],
-      "Pine":        ["", ""],
-      "Birch":       ["", ""],
-      "Cherry":      ["", ""],
-      "Elm":         ["", ""],
-      "Oak":         ["", ""]
-    };
-
-    const NO_SAMPLE_TEXT = "No Image Sample ATM.";
-    const CHOOSE_IMAGE_TEXT = "Choose and the image will Show.";
-  </script>
-
-  <script>
     function makeItem(name, image, giftPrice, boxPrice, loosePrice, giftStock = "", boxStock = "", looseStock = "", categories = []) {
       return {
         name,
@@ -2777,8 +2684,8 @@
       { key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (7STUD)" },
       { key: "Koa", name: "Koa", tag: "Rare", price: 150000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (5STUD) and a maximum of (12STUD)" },
       { key: "Walnut", name: "Walnut", tag: "Rare", price: 100000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (5STUD) and a maximum of (10STUD)" },
-      { key: "Fir", name: "Fir", tag: "Common", price: 150000, wiki: "Fir_Wood", plankImg: "Image/THUMBpineplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)" },
-      { key: "Pine", name: "Pine", tag: "Common", price: 50000, wiki: "Pine_Wood", plankImg: "Image/THUMBpineplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (6STUD) and a maximum of (12STUD)" },
+      { key: "Fir", name: "Fir", tag: "Common", price: 150000, wiki: "Fir_Wood", plankImg: "Image/THUMBpinekplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)" },
+      { key: "Pine", name: "Pine", tag: "Common", price: 50000, wiki: "Pine_Wood", plankImg: "Image/THUMBpinekplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (6STUD) and a maximum of (12STUD)" },
       { key: "Birch", name: "Birch", tag: "Common", price: 100000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (7STUD)" },
       { key: "Cherry", name: "Cherry", tag: "Common", price: 50000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)" },
       { key: "Elm", name: "Elm", tag: "Common", price: 25000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (10STUD) and a maximum of (12STUD)" },
