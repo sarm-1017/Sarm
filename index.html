@@ -4310,24 +4310,39 @@
       const allItems = getAllCrateItems();
       if (allItems.length === 0) return;
 
-      const lines = ['ORDER!'];
+      const lines = ['Order!'];
       let grandTotal = 0;
 
-      woodCrate.forEach(box => {
-        const sub = box.price * box.qty;
-        grandTotal += sub;
-        lines.push(`> ${box.qty} ${box.name} [${box.cut}] =${compactNum(sub)}.`);
-      });
+      const uncutBoxes = woodCrate.filter(box => box.cut === 'Uncut');
+      const cut1x1Boxes = woodCrate.filter(box => box.cut === '1x1Cut');
+
+      if (uncutBoxes.length > 0) {
+        lines.push('__Uncut__');
+        uncutBoxes.forEach(box => {
+          const sub = box.price * box.qty;
+          grandTotal += sub;
+          lines.push(`> ${box.qty}x ${box.name.toLowerCase()} =${compactNum(sub)}`);
+        });
+      }
+
+      if (cut1x1Boxes.length > 0) {
+        lines.push('__1x1cut__');
+        cut1x1Boxes.forEach(box => {
+          const sub = box.price * box.qty;
+          grandTotal += sub;
+          lines.push(`> ${box.qty}x ${box.name.toLowerCase()} =${compactNum(sub)}`);
+        });
+      }
 
       if (itemCrate.length > 0) {
         itemCrate.forEach(item => {
           const itemSub = item.price * item.qty;
           grandTotal += itemSub;
-          lines.push(`> ${item.qty} ${item.name} [${item.cut}] =${compactNum(itemSub)}.`);
+          lines.push(`> ${item.qty}x ${item.name.toLowerCase()} [${item.cut}] =${compactNum(itemSub)}`);
         });
       }
 
-      lines.push(`Total: ${grandTotal === 0 ? '0' : compactNum(grandTotal)}.`);
+      lines.push(`-# TOTAL: ${grandTotal === 0 ? '0' : compactNum(grandTotal)}`);
       lines.push('||@sarm1017||');
 
       const receipt = lines.join('\n');
