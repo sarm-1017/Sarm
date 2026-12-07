@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #030407;
-      --bg-elevated: #06080e;
       --surface: #0b0e17;
       --card: #080b12;
       --border: #171d2c;
@@ -48,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Obsidian Header */
+    /* Sticky Header */
     header {
       background: rgba(3, 4, 7, 0.97);
       backdrop-filter: blur(8px);
@@ -64,31 +63,14 @@
       gap: 0.65rem;
     }
 
-    .header-left {
+    .header-left, .header-center, .header-right {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      justify-content: flex-start;
-      flex-wrap: wrap;
       min-width: 0;
     }
-
-    .header-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      flex-wrap: nowrap;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
+    .header-left { justify-content: flex-start; gap: 0.55rem; flex-wrap: wrap; }
+    .header-center { justify-content: center; gap: 0.65rem; flex-wrap: nowrap; }
+    .header-right { justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
 
     .logo {
       display: flex;
@@ -150,47 +132,57 @@
       text-shadow: none !important;
     }
 
-    /* Header Woodcut Bulk Toggle Button (Wood Store Only) */
+    /* Bulk Wood Cut Selector Button */
     .header-woodcut-btn {
-      background: linear-gradient(180deg, #101828 0%, #070b14 100%);
-      color: var(--cyan);
-      border: 1.5px solid rgba(0, 240, 255, 0.58);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      background: linear-gradient(180deg, #132036 0%, #080e1a 100%);
+      color: #8ceeff;
+      border: 1.5px dashed rgba(0, 240, 255, 0.72);
       min-height: 36px;
-      padding: 0.38rem 0.75rem;
+      padding: 0.38rem 0.8rem;
       border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
     .header-woodcut-btn:hover {
+      border-style: solid;
       border-color: #ffffff;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
       transform: translateY(-1px);
     }
     .header-woodcut-btn.mode-1x1 {
+      border-style: solid;
       background: linear-gradient(180deg, #42f5ff 0%, #00b8e6 100%);
       color: #030912;
       border-color: #ffffff;
-      box-shadow: 0 0 14px var(--cyan-glow);
+      box-shadow: 0 0 16px var(--cyan-glow);
     }
     .header-woodcut-btn.mode-uncut {
+      border-style: solid;
       background: linear-gradient(180deg, #ffd166 0%, #e07a00 100%);
       color: #140800;
       border-color: #fff4c8;
-      box-shadow: 0 0 14px rgba(255, 209, 102, 0.38);
+      box-shadow: 0 0 16px rgba(255, 209, 102, 0.42);
     }
-    .header-woodcut-btn.hidden {
-      display: none;
-    }
+    .header-woodcut-btn.hidden { display: none; }
 
-    /* Separated Standout Store Tabs in Header */
+    /* Store Switcher Tabs */
     .store-tab-btn {
       position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
       min-height: 40px;
       padding: 0.46rem 1.05rem;
       border-radius: 11px;
@@ -203,9 +195,7 @@
       white-space: nowrap;
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .store-tab-btn:hover {
-      transform: translateY(-1px) scale(1.03);
-    }
+    .store-tab-btn:hover { transform: translateY(-1px) scale(1.03); }
 
     .wood-tab-btn {
       background: #070b14;
@@ -225,22 +215,45 @@
       box-shadow: 0 0 22px rgba(0, 240, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
+    /* Catchy Side Store Button */
+    @keyframes sideStoreGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 209, 102, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+      50% { box-shadow: 0 0 22px rgba(255, 179, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+    }
+    @keyframes sideSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
     .side-tab-btn {
-      background: #0d0a12;
-      color: #ffe299;
-      border: 2px solid rgba(255, 209, 102, 0.48);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: linear-gradient(145deg, #1d1507 0%, #120c18 100%);
+      color: #ffe8a3;
+      border: 2px solid rgba(255, 209, 102, 0.78);
+      animation: sideStoreGlow 2.6s ease-in-out infinite;
+    }
+    .side-tab-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 232, 163, 0.28), transparent);
+      animation: sideSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
     .side-tab-btn:hover {
-      border-color: var(--amber);
+      border-color: #ffffff;
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(255, 209, 102, 0.3);
+      background: linear-gradient(145deg, #2b1f09 0%, #1b1224 100%);
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.52);
     }
     .side-tab-btn.active-tab {
-      background: linear-gradient(180deg, #ffd166 0%, #e07a00 100%);
+      animation: none;
+      background: linear-gradient(180deg, #ffe082 0%, #f59e0b 55%, #d97706 100%);
       color: #140800;
-      border-color: #fff4c8;
-      box-shadow: 0 0 24px rgba(255, 209, 102, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      border-color: #fff8db;
+      box-shadow: 0 0 26px rgba(255, 209, 102, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
     .cart-btn {
@@ -277,11 +290,9 @@
       75% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-    .cart-btn.heartbeat-shake {
-      animation: cratePulse 0.55s ease;
-    }
+    .cart-btn.heartbeat-shake { animation: cratePulse 0.55s ease; }
 
-    /* Compact Obsidian Banner & Filter Strip */
+    /* Banner & Filter Strip */
     .command-deck {
       max-width: 1380px;
       margin: 0.85rem auto 0;
@@ -335,9 +346,6 @@
       color: var(--muted);
       font-weight: 600;
     }
-    .banner-text strong {
-      color: var(--emerald);
-    }
 
     .filter-strip {
       display: flex;
@@ -373,9 +381,8 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .filters.hidden {
-      display: none;
-    }
+    .filters.hidden { display: none; }
+
     .filter-btn {
       background: #080b12;
       color: var(--muted);
@@ -435,7 +442,7 @@
       white-space: nowrap;
     }
 
-    /* Store Grid */
+    /* Main Grid */
     .shop-main {
       max-width: 1380px;
       margin: 0 auto;
@@ -449,12 +456,7 @@
       align-items: stretch;
     }
 
-    .product-grid.itemshop-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-      align-items: stretch;
-    }
-
+    /* Side Store Category Cards */
     .side-category-card {
       width: 100%;
       min-height: 102px;
@@ -510,11 +512,9 @@
       color: var(--cyan);
       flex-shrink: 0;
     }
-    .side-category-card.show-all-card .side-category-arrow {
-      color: var(--emerald);
-    }
+    .side-category-card.show-all-card .side-category-arrow { color: var(--emerald); }
 
-    /* Obsidian Wood Card (16:9 Width-Fit Image + Wheel-Aligned Framing + Name Below) */
+    /* Wood Card */
     .card {
       width: 100%;
       background:
@@ -540,9 +540,7 @@
       border-color: rgba(0, 255, 136, 0.68);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.88), 0 0 14px rgba(0, 255, 136, 0.12);
     }
-    .card.sold-out {
-      opacity: 0.56;
-    }
+    .card.sold-out { opacity: 0.56; }
     .card.sold-out:hover {
       transform: none;
       border-color: var(--border);
@@ -642,6 +640,7 @@
     .cond-unique { background: rgba(255, 42, 133, 0.14); color: #ff85b8; border: 1px solid rgba(255, 42, 133, 0.7); }
     .cond-seasonal { background: rgba(255, 209, 102, 0.12); color: #ffe08a; border: 1px solid rgba(255, 209, 102, 0.7); }
 
+    /* Tappable Wood Image Stage + Zoom Cue */
     .plank-stage {
       position: relative;
       width: 100%;
@@ -660,15 +659,40 @@
     }
     .plank-stage:hover {
       border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
     }
-    .plank-stage.big-plank {
-      border-color: rgba(0, 240, 255, 0.75);
+    .plank-stage.big-plank { border-color: rgba(0, 240, 255, 0.75); }
+
+    .zoom-hint-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(4, 7, 14, 0.84);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: var(--cyan);
+      font-size: 0.56rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .plank-stage:hover .zoom-hint-badge {
+      background: var(--cyan);
+      color: #030912;
+      transform: scale(1.06);
     }
 
     .plank-img {
       position: absolute;
-      inset: 1;
+      inset: 0;
       width: 110%;
       height: 100%;
       object-fit: cover;
@@ -678,18 +702,14 @@
     }
     .plank-stage.is-plank-main .plank-img {
       width: 166%;
-      object-fit: cover;
       object-position: center 45%;
-      transform: none;
     }
     .plank-stage.is-cut-photo .plank-img {
-      object-fit: cover;
       object-position: center 95%;
-      transform: none;
     }
     .plank-stage.missing-cut-sample .plank-img {
       opacity: 0.80;
-      filter: blur(0px) saturate(0.85);
+      filter: saturate(0.85);
     }
 
     .no-sample-msg {
@@ -708,7 +728,7 @@
       pointer-events: none;
     }
 
-    /* Futuristic Individual Wood Colors (Custom Requested Palette) */
+    /* Individual Wood Colors */
     .wood-entry-name {
       --wood-color: #38bdf8;
       --wood-accent: #00f0ff;
@@ -735,129 +755,26 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-
-    /* 1. Phantom: Matched to Unique Tag (#ff85b8 / #ff2a85) */
-    .wood-color-phantom {
-      --wood-color: #ff85b8;
-      --wood-accent: #ff2a85;
-      --wood-tint: rgba(255, 42, 133, 0.18);
-    }
-    /* 2. Sinister: Neon Orange */
-    .wood-color-sinister {
-      --wood-color: #ff5e00;
-      --wood-accent: #ff9100;
-      --wood-tint: rgba(255, 94, 0, 0.22);
-    }
-    /* 3. Spooky: Rusty */
-    .wood-color-spooky {
-      --wood-color: #b4532a;
-      --wood-accent: #d97742;
-      --wood-tint: rgba(180, 83, 42, 0.2);
-    }
-    /* 4. Blue Spruce: RGB(159, 173, 192) - Wood */
-    .wood-color-blue-spruce {
-      --wood-color: rgb(159, 173, 192);
-      --wood-accent: #38bdf8;
-      --wood-tint: rgba(159, 173, 192, 0.18);
-    }
-    /* 5. Maple: RGB(149, 137, 136) - Wood */
-    .wood-color-maple {
-      --wood-color: rgb(149, 137, 136);
-      --wood-accent: #b8aba9;
-      --wood-tint: rgba(149, 137, 136, 0.18);
-    }
-    /* 6. Frost: RGB(159, 243, 233) - Ice */
-    .wood-color-frost {
-      --wood-color: rgb(159, 243, 233);
-      --wood-accent: #22d3ee;
-      --wood-tint: rgba(159, 243, 233, 0.18);
-    }
-    /* 7. Cavecrawler: RGB(16, 42, 220) - Neon */
-    .wood-color-cavecrawler {
-      --wood-color: #4a6bff;
-      --wood-accent: rgb(16, 42, 220);
-      --wood-tint: rgba(16, 42, 220, 0.28);
-    }
-    /* 8. Gold: RGB(226, 155, 64) - Wood */
-    .wood-color-gold {
-      --wood-color: rgb(226, 155, 64);
-      --wood-accent: #fbbf24;
-      --wood-tint: rgba(226, 155, 64, 0.18);
-    }
-    /* 9. Zombie: RGB(52, 142, 64) - Wood */
-    .wood-color-zombie {
-      --wood-color: #56b864;
-      --wood-accent: rgb(52, 142, 64);
-      --wood-tint: rgba(52, 142, 64, 0.22);
-    }
-    /* 10. Volcano: RGB(255, 0, 0) - Wood */
-    .wood-color-volcano {
-      --wood-color: rgb(255, 0, 0);
-      --wood-accent: #ff6b4a;
-      --wood-tint: rgba(255, 0, 0, 0.2);
-    }
-    /* 11. Palm: RGB(226, 220, 188) - Wood */
-    .wood-color-palm {
-      --wood-color: rgb(226, 220, 188);
-      --wood-accent: #fde68a;
-      --wood-tint: rgba(226, 220, 188, 0.16);
-    }
-    /* 12. Snowglow: RGB(255, 255, 0) - Smooth Plastic */
-    .wood-color-snowglow {
-      --wood-color: rgb(255, 255, 0);
-      --wood-accent: #fef08a;
-      --wood-tint: rgba(255, 255, 0, 0.18);
-    }
-    /* 13. Koa: RGB(143, 76, 42) - Wood */
-    .wood-color-koa {
-      --wood-color: rgb(143, 76, 42);
-      --wood-accent: #c96d3b;
-      --wood-tint: rgba(143, 76, 42, 0.22);
-    }
-    /* 14. Walnut: RGB(105, 64, 40) - Wood */
-    .wood-color-walnut {
-      --wood-color: #b5734d;
-      --wood-accent: rgb(105, 64, 40);
-      --wood-tint: rgba(105, 64, 40, 0.24);
-    }
-    /* 15. Fir: RGB(215, 197, 154) - Wood */
-    .wood-color-fir {
-      --wood-color: rgb(215, 197, 154);
-      --wood-accent: #efe2c2;
-      --wood-tint: rgba(215, 197, 154, 0.18);
-    }
-    /* 16. Pine: RGB(215, 197, 154) - Wood */
-    .wood-color-pine {
-      --wood-color: rgb(215, 197, 154);
-      --wood-accent: #efe2c2;
-      --wood-tint: rgba(215, 197, 154, 0.18);
-    }
-    /* 17. Birch: RGB(205, 205, 205) - Wood */
-    .wood-color-birch {
-      --wood-color: rgb(205, 205, 205);
-      --wood-accent: #ffffff;
-      --wood-tint: rgba(205, 205, 205, 0.16);
-    }
-    /* 18. Cherry: RGB(163, 75, 75) - Wood */
-    .wood-color-cherry {
-      --wood-color: rgb(163, 75, 75);
-      --wood-accent: #d97777;
-      --wood-tint: rgba(163, 75, 75, 0.22);
-    }
-    /* 19. Elm: RGB(234, 184, 146) - Wood */
-    .wood-color-elm {
-      --wood-color: rgb(234, 184, 146);
-      --wood-accent: #fcd34d;
-      --wood-tint: rgba(234, 184, 146, 0.18);
-    }
-    /* 20. Oak: RGB(204, 142, 105) - Wood */
-    .wood-color-oak {
-      --wood-color: rgb(204, 142, 105);
-      --wood-accent: #f59e0b;
-      --wood-tint: rgba(204, 142, 105, 0.18);
-    }
+    .wood-color-phantom { --wood-color: #ff85b8; --wood-accent: #ff2a85; --wood-tint: rgba(255, 42, 133, 0.18); }
+    .wood-color-sinister { --wood-color: #ff5e00; --wood-accent: #ff9100; --wood-tint: rgba(255, 94, 0, 0.22); }
+    .wood-color-spooky { --wood-color: #b4532a; --wood-accent: #d97742; --wood-tint: rgba(180, 83, 42, 0.2); }
+    .wood-color-blue-spruce { --wood-color: rgb(159, 173, 192); --wood-accent: #38bdf8; --wood-tint: rgba(159, 173, 192, 0.18); }
+    .wood-color-maple { --wood-color: rgb(149, 137, 136); --wood-accent: #b8aba9; --wood-tint: rgba(149, 137, 136, 0.18); }
+    .wood-color-frost { --wood-color: rgb(159, 243, 233); --wood-accent: #22d3ee; --wood-tint: rgba(159, 243, 233, 0.18); }
+    .wood-color-cavecrawler { --wood-color: #4a6bff; --wood-accent: rgb(16, 42, 220); --wood-tint: rgba(16, 42, 220, 0.28); }
+    .wood-color-gold { --wood-color: rgb(226, 155, 64); --wood-accent: #fbbf24; --wood-tint: rgba(226, 155, 64, 0.18); }
+    .wood-color-zombie { --wood-color: #56b864; --wood-accent: rgb(52, 142, 64); --wood-tint: rgba(52, 142, 64, 0.22); }
+    .wood-color-volcano { --wood-color: rgb(255, 0, 0); --wood-accent: #ff6b4a; --wood-tint: rgba(255, 0, 0, 0.2); }
+    .wood-color-palm { --wood-color: rgb(226, 220, 188); --wood-accent: #fde68a; --wood-tint: rgba(226, 220, 188, 0.16); }
+    .wood-color-snowglow { --wood-color: rgb(255, 255, 0); --wood-accent: #fef08a; --wood-tint: rgba(255, 255, 0, 0.18); }
+    .wood-color-koa { --wood-color: rgb(143, 76, 42); --wood-accent: #c96d3b; --wood-tint: rgba(143, 76, 42, 0.22); }
+    .wood-color-walnut { --wood-color: #b5734d; --wood-accent: rgb(105, 64, 40); --wood-tint: rgba(105, 64, 40, 0.24); }
+    .wood-color-fir, .wood-color-pine { --wood-color: rgb(215, 197, 154); --wood-accent: #efe2c2; --wood-tint: rgba(215, 197, 154, 0.18); }
+    .wood-color-birch { --wood-color: rgb(205, 205, 205); --wood-accent: #ffffff; --wood-tint: rgba(205, 205, 205, 0.16); }
+    .wood-color-cherry { --wood-color: rgb(163, 75, 75); --wood-accent: #d97777; --wood-tint: rgba(163, 75, 75, 0.22); }
+    .wood-color-elm { --wood-color: rgb(234, 184, 146); --wood-accent: #fcd34d; --wood-tint: rgba(234, 184, 146, 0.18); }
+    .wood-color-oak { --wood-color: rgb(204, 142, 105); --wood-accent: #f59e0b; --wood-tint: rgba(204, 142, 105, 0.18); }
 
     .stock-breakdown {
       display: grid;
@@ -943,10 +860,7 @@
       border-color: #ffffff;
       box-shadow: 0 3px 0 #005570, 0 0 14px var(--cyan-glow);
     }
-    .box-cut-btn.selected::before {
-      background: #030912;
-      opacity: 1;
-    }
+    .box-cut-btn.selected::before { background: #030912; opacity: 1; }
     .box-cut-btn.blocked,
     .box-cut-btn:disabled {
       background: rgba(255, 42, 133, 0.1);
@@ -957,11 +871,9 @@
       cursor: not-allowed;
     }
     .box-cut-btn.blocked::before,
-    .box-cut-btn:disabled::before {
-      display: none;
-    }
+    .box-cut-btn:disabled::before { display: none; }
 
-    /* Full View Wood Image Modal */
+    /* Wood Zoom Modal */
     .wood-zoom-overlay {
       position: fixed;
       inset: 0;
@@ -972,17 +884,11 @@
       z-index: 540;
       padding: 1rem;
       opacity: 0;
-      transition:
-        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .wood-zoom-overlay.mounted {
-      display: flex;
-    }
-    .wood-zoom-overlay.open {
-      opacity: 1;
-      background: rgba(1, 2, 4, 0.94);
-    }
+    .wood-zoom-overlay.mounted { display: flex; }
+    .wood-zoom-overlay.open { opacity: 1; background: rgba(1, 2, 4, 0.94); }
+
     .wood-zoom-card {
       width: 100%;
       max-width: 520px;
@@ -998,15 +904,10 @@
       gap: 0.65rem;
       transform: scale(0.75) translateY(14px);
       opacity: 0;
-      transition:
-        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .wood-zoom-overlay.open .wood-zoom-card {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
+    .wood-zoom-overlay.open .wood-zoom-card { transform: scale(1) translateY(0); opacity: 1; }
+
     .wood-zoom-top {
       display: flex;
       align-items: center;
@@ -1045,19 +946,11 @@
       display: block;
       transform: scale(0.9);
       opacity: 0;
-      transition:
-        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .wood-zoom-overlay.open .wood-zoom-img {
-      transform: none;
-      opacity: 1;
-    }
-    .wood-zoom-stage.missing-cut-sample .wood-zoom-img {
-      opacity: 0.70;
-      filter: blur(0px) saturate(0.85);
-    }
+    .wood-zoom-overlay.open .wood-zoom-img { transform: none; opacity: 1; }
+    .wood-zoom-stage.missing-cut-sample .wood-zoom-img { opacity: 0.70; filter: saturate(0.85); }
+
     .wood-zoom-empty {
       position: relative;
       z-index: 2;
@@ -1185,15 +1078,8 @@
       cursor: text;
       touch-action: manipulation;
     }
-    .live-qty-num.has-qty {
-      color: var(--emerald);
-      border-color: var(--emerald);
-    }
-    .live-qty-num:disabled {
-      opacity: 0.35;
-      border-color: var(--border);
-      cursor: not-allowed;
-    }
+    .live-qty-num.has-qty { color: var(--emerald); border-color: var(--emerald); }
+    .live-qty-num:disabled { opacity: 0.35; border-color: var(--border); cursor: not-allowed; }
 
     .cutinfo-btn {
       width: 100%;
@@ -1224,7 +1110,7 @@
       transform: translateY(-1px);
     }
 
-    /* Obsidian Side Store ItemBox: Image + Name on Left, Price + Options + Controls on Right */
+    /* Side Store ItemBox */
     .item-entry {
       width: 100%;
       min-height: 204px;
@@ -1248,11 +1134,10 @@
     }
 
     .item-entry-left {
-      order: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.36rem;
+      gap: 0.34rem;
       min-width: 0;
     }
 
@@ -1303,8 +1188,42 @@
       line-height: 1.2;
     }
 
+    /* Short Name + Full Name Description Block */
+    .item-name-stack {
+      width: 100%;
+      background: #040509;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.3rem 0.42rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.14rem;
+      text-align: center;
+    }
+    .item-short-name {
+      width: 100%;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-full-desc {
+      width: 100%;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .item-entry-right {
-      order: 2;
       height: 100%;
       min-height: 0;
       min-width: 0;
@@ -1335,9 +1254,7 @@
       line-height: 1.05;
       text-align: right;
     }
-    .item-entry-sub.active {
-      color: var(--emerald);
-    }
+    .item-entry-sub.active { color: var(--emerald); }
 
     .item-type-row {
       display: grid;
@@ -1383,21 +1300,6 @@
       cursor: not-allowed;
     }
 
-    .item-name-box {
-      width: 100%;
-      background: #040509;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 0.3rem 0.42rem;
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.12;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .item-stock-box {
       width: 100%;
       background: #040509;
@@ -1426,9 +1328,7 @@
       line-height: 1.05;
       text-align: center;
     }
-    .item-error-msg.info {
-      color: var(--amber);
-    }
+    .item-error-msg.info { color: var(--amber); }
 
     .item-editable-box {
       display: grid;
@@ -1439,7 +1339,8 @@
       width: 100%;
       flex: 0 0 auto;
     }
-    .item-add-btn {
+    .item-add-btn,
+    .item-clear-btn {
       width: 100%;
       height: 100%;
       padding: 0;
@@ -1467,13 +1368,20 @@
       border-color: #ffffff !important;
       color: #03180e !important;
     }
-    .item-add-btn:disabled {
+    .item-clear-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ff4d9a 0%, #9f1239 100%);
+      color: #ffffff;
+      border-color: #ffa6cd;
+    }
+    .item-add-btn:disabled,
+    .item-clear-btn:disabled {
       opacity: 0.28;
       background: #05070c;
       color: var(--muted);
       border-color: var(--border);
       cursor: not-allowed;
     }
+
     .item-qty-input {
       width: 100%;
       height: 100%;
@@ -1488,53 +1396,11 @@
       cursor: text;
       touch-action: manipulation;
     }
-    .item-qty-input::placeholder {
-      color: var(--muted);
-      font-weight: 800;
-    }
-    .item-qty-input.has-qty {
-      color: var(--emerald);
-      border-color: var(--emerald);
-    }
-    .item-qty-input.error-input {
-      border-color: var(--pink);
-      color: #ff85b8;
-    }
-    .item-qty-input:disabled {
-      opacity: 0.35;
-      border-color: var(--border);
-      cursor: not-allowed;
-    }
-    .item-clear-btn {
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border-radius: 9px;
-      border: 1.5px solid var(--border-strong);
-      background: linear-gradient(180deg, #131824 0%, #080b12 100%);
-      color: #ffffff;
-      font-size: 1.24rem;
-      font-weight: 900;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.14s ease;
-    }
-    .item-clear-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, #ff4d9a 0%, #9f1239 100%);
-      color: #ffffff;
-      border-color: #ffa6cd;
-    }
-    .item-clear-btn:disabled {
-      opacity: 0.28;
-      background: #05070c;
-      color: var(--muted);
-      border-color: var(--border);
-      cursor: not-allowed;
-    }
+    .item-qty-input::placeholder { color: var(--muted); font-weight: 800; }
+    .item-qty-input.has-qty { color: var(--emerald); border-color: var(--emerald); }
+    .item-qty-input.error-input { border-color: var(--pink); color: #ff85b8; }
+    .item-qty-input:disabled { opacity: 0.35; border-color: var(--border); cursor: not-allowed; }
+
     .empty-store-note {
       grid-column: 1 / -1;
       text-align: center;
@@ -1548,358 +1414,102 @@
       letter-spacing: 0.02em;
     }
 
-    /* Responsive / Phone Tuning */
+    /* Responsive Tuning */
     @media (max-width: 900px) {
       header {
         grid-template-columns: 1fr auto;
         padding: 0.5rem 2.5%;
         gap: 0.42rem;
       }
-      .header-left {
-        grid-column: 1 / -1;
-        justify-content: space-between;
-        flex-wrap: nowrap;
-      }
-      .header-center {
-        justify-content: flex-start;
-        gap: 0.45rem;
-      }
-      .header-right {
-        justify-content: flex-end;
-        flex-wrap: nowrap;
-        gap: 0.35rem;
-      }
-      .card,
-      .product-grid.itemshop-grid {
-        gap: 0.65rem;
-      }
-      .card {
-        grid-template-columns: minmax(144px, 1.02fr) minmax(0, 1.22fr);
-        gap: 0.5rem;
-      }
-      .item-entry {
-        grid-template-columns: minmax(104px, 0.85fr) minmax(0, 1.2fr);
-        gap: 0.5rem;
-      }
+      .header-left { grid-column: 1 / -1; justify-content: space-between; flex-wrap: nowrap; }
+      .header-center { justify-content: flex-start; gap: 0.45rem; }
+      .header-right { justify-content: flex-end; flex-wrap: nowrap; gap: 0.35rem; }
+      .card { grid-template-columns: minmax(144px, 1.02fr) minmax(0, 1.22fr); gap: 0.5rem; }
+      .item-entry { grid-template-columns: minmax(104px, 0.85fr) minmax(0, 1.2fr); gap: 0.5rem; }
     }
 
     @media (max-width: 640px) {
-      header {
-        padding: 0.5rem 2.5%;
-        gap: 0.38rem;
-      }
-      .logo {
-        font-size: 0.92rem;
-        gap: 0.28rem;
-      }
-      .logo-badge {
-        font-size: 0.54rem;
-        padding: 1.5px 4.5px;
-      }
-      .cart-btn {
-        min-height: 34px;
-        padding: 0.32rem 0.65rem;
-        font-size: 0.75rem;
-      }
-      .store-tab-btn {
-        min-height: 34px;
-        padding: 0.3rem 0.65rem;
-        font-size: 0.72rem;
-        border-radius: 9px;
-      }
-      .header-woodcut-btn {
-        min-height: 32px;
-        padding: 0.26rem 0.52rem;
-        font-size: 0.66rem;
-        border-radius: 8px;
-      }
-      .header-center {
-        gap: 0.35rem;
-      }
-      .header-total-badge {
-        padding: 0.28rem 0.46rem;
-        font-size: 0.7rem;
-        gap: 0.22rem;
-        border-radius: 8px;
-      }
-      .header-total-badge .total-label {
-        font-size: 0.58rem;
-      }
-      .header-total-badge .total-amount {
-        font-size: 0.76rem;
-      }
+      header { padding: 0.5rem 2.5%; gap: 0.38rem; }
+      .logo { font-size: 0.92rem; gap: 0.28rem; }
+      .logo-badge { font-size: 0.54rem; padding: 1.5px 4.5px; }
+      .cart-btn { min-height: 34px; padding: 0.32rem 0.65rem; font-size: 0.75rem; }
+      .store-tab-btn { min-height: 34px; padding: 0.3rem 0.65rem; font-size: 0.72rem; border-radius: 9px; }
+      .header-woodcut-btn { min-height: 32px; padding: 0.26rem 0.52rem; font-size: 0.64rem; border-radius: 8px; }
+      .header-center { gap: 0.35rem; }
+      .header-total-badge { padding: 0.28rem 0.46rem; font-size: 0.7rem; gap: 0.22rem; border-radius: 8px; }
+      .header-total-badge .total-label { font-size: 0.58rem; }
+      .header-total-badge .total-amount { font-size: 0.76rem; }
 
-      .command-deck {
-        margin-top: 0.6rem;
-        padding: 0 2.5%;
-        gap: 0.5rem;
-      }
-      .banner-bar {
-        padding: 0.6rem 0.75rem;
-        border-radius: 11px;
-      }
-      .banner-text h1 {
-        font-size: 1.15rem;
-      }
-      .banner-text p {
-        font-size: 0.74rem;
-      }
+      .command-deck { margin-top: 0.6rem; padding: 0 2.5%; gap: 0.5rem; }
+      .banner-bar { padding: 0.6rem 0.75rem; border-radius: 11px; }
+      .banner-text h1 { font-size: 1.15rem; }
+      .banner-text p { font-size: 0.74rem; }
 
-      .filter-strip {
-        gap: 0.4rem;
-      }
-      .search-box {
-        max-width: 100%;
-        flex: 1 1 100%;
-        min-height: 38px;
-        font-size: 0.86rem;
-      }
-      .filters {
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-      }
-      .filters::-webkit-scrollbar {
-        display: none;
-      }
-      .filter-btn {
-        flex: 0 0 auto;
-        min-height: 34px;
-        padding: 0.3rem 0.65rem;
-        font-size: 0.74rem;
-      }
+      .filter-strip { gap: 0.4rem; }
+      .search-box { max-width: 100%; flex: 1 1 100%; min-height: 38px; font-size: 0.86rem; }
+      .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; scrollbar-width: none; }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; min-height: 34px; padding: 0.3rem 0.65rem; font-size: 0.74rem; }
 
-      .shop-main {
-        padding: 0.65rem 2.5% 5rem;
-      }
-      .product-grid,
-      .product-grid.itemshop-grid {
-        gap: 0.55rem;
-      }
-      .side-category-card {
-        min-height: 92px;
-        padding: 0.68rem 0.72rem;
-        border-radius: 12px;
-      }
-      .side-category-title {
-        font-size: 0.86rem;
-      }
-      .side-category-sub {
-        font-size: 0.64rem;
-      }
-      .card {
-        grid-template-columns: minmax(122px, 1.02fr) minmax(0, 1.22fr);
-        gap: 0.46rem;
-        padding: 0.46rem;
-        border-radius: 14px;
-      }
-      .wood-entry-left {
-        gap: 0.26rem;
-      }
-      .plank-stage {
-        border-radius: 9px;
-      }
-      .no-sample-msg {
-        font-size: 0.56rem;
-        padding: 0.16rem 0.34rem;
-      }
-      .wood-entry-name {
-        padding: 0.3rem 0.34rem;
-        font-size: 1.06rem;
-        border-radius: 8px;
-      }
-      .wood-entry-right {
-        gap: 0.24rem;
-      }
-      .condition-badge {
-        font-size: 0.48rem;
-        padding: 1.5px 4.5px;
-      }
-      .wiki-link {
-        font-size: 0.54rem;
-        padding: 1.5px 4.5px;
-      }
-      .wood-entry-price {
-        font-size: 1rem;
-      }
-      .wood-entry-sub {
-        font-size: 0.72rem;
-        padding: 1.5px 5.5px;
-      }
-      .stock-breakdown {
-        gap: 0.22rem;
-      }
-      .stock-pill {
-        padding: 0.22rem 0.28rem;
-        border-radius: 8px;
-        min-height: 26px;
-      }
-      .stock-pill-label {
-        font-size: 0.52rem;
-      }
-      .stock-pill-val {
-        font-size: 0.68rem;
-      }
-      .box-cut-row {
-        gap: 0.24rem;
-      }
-      .box-cut-btn {
-        min-height: 30px;
-        font-size: 0.68rem;
-        padding: 0.18rem 0.24rem;
-        border-radius: 8px;
-      }
-      .box-cut-btn::before {
-        width: 4px;
-        height: 4px;
-        margin-right: 3px;
-      }
-      .live-qty-row {
-        height: 36px;
-        grid-template-columns: 1fr minmax(52px, 1.15fr) 1fr;
-        gap: 0.28rem;
-      }
-      .live-step-btn {
-        font-size: 1.16rem;
-        border-radius: 8px;
-      }
-      .live-qty-num {
-        font-size: 0.88rem;
-        border-radius: 8px;
-      }
-      .cutinfo-btn {
-        min-height: 26px;
-        padding: 0.18rem 0.4rem;
-        font-size: 0.64rem;
-        border-radius: 7px;
-      }
+      .shop-main { padding: 0.65rem 2.5% 5rem; }
+      .product-grid { gap: 0.55rem; }
+      .side-category-card { min-height: 92px; padding: 0.68rem 0.72rem; border-radius: 12px; }
+      .side-category-title { font-size: 0.86rem; }
+      .side-category-sub { font-size: 0.64rem; }
 
-      .item-entry {
-        min-height: 184px;
-        grid-template-columns: minmax(96px, 0.82fr) minmax(0, 1.25fr);
-        gap: 0.52rem;
-        padding: 0.52rem;
-        border-radius: 14px;
-      }
-      .item-entry-left {
-        gap: 0.28rem;
-      }
-      .item-img-stage {
-        padding: 0.24rem;
-        border-radius: 10px;
-      }
-      .item-entry-img {
-        padding: 0.1rem;
-        border-radius: 8px;
-      }
-      .item-stage-prompt,
-      .item-no-sample-msg {
-        font-size: 0.64rem;
-        padding: 0.24rem 0.32rem;
-      }
-      .item-entry-right {
-        gap: 0.26rem;
-      }
-      .item-entry-price {
-        font-size: 1.05rem;
-        min-height: 1rem;
-      }
-      .item-entry-sub {
-        font-size: 0.86rem;
-        min-height: 0.9rem;
-      }
-      .item-type-row {
-        gap: 0.22rem;
-      }
-      .item-type-btn {
-        min-height: 28px;
-        padding: 0 0.2rem;
-        font-size: 0.68rem;
-        border-radius: 7px;
-      }
-      .item-type-btn.na-btn,
-      .item-type-btn:disabled {
-        font-size: 0.68rem;
-      }
-      .item-name-box {
-        padding: 0.24rem 0.32rem;
-        font-size: 0.8rem;
-        border-radius: 8px;
-      }
-      .item-stock-box {
-        padding: 0.24rem 0.34rem;
-        font-size: 0.84rem;
-        border-radius: 8px;
-      }
-      .item-error-msg {
-        font-size: 0.6rem;
-        min-height: 0.58rem;
-      }
-      .item-editable-box {
-        height: 38px;
-        grid-template-columns: 1fr minmax(54px, 1.15fr) 1fr;
-        gap: 0.32rem;
-      }
-      .item-add-btn,
-      .item-clear-btn {
-        font-size: 1.2rem;
-        border-radius: 8px;
-      }
-      .item-qty-input {
-        font-size: 0.94rem;
-        border-radius: 8px;
-      }
+      .card { grid-template-columns: minmax(122px, 1.02fr) minmax(0, 1.22fr); gap: 0.46rem; padding: 0.46rem; border-radius: 14px; }
+      .wood-entry-left { gap: 0.26rem; }
+      .plank-stage { border-radius: 9px; }
+      .zoom-hint-badge { top: 4px; right: 4px; font-size: 0.5rem; padding: 1.5px 4.5px; }
+      .no-sample-msg { font-size: 0.56rem; padding: 0.16rem 0.34rem; }
+      .wood-entry-name { padding: 0.3rem 0.34rem; font-size: 1.06rem; border-radius: 8px; }
+      .wood-entry-right { gap: 0.24rem; }
+      .condition-badge { font-size: 0.48rem; padding: 1.5px 4.5px; }
+      .wiki-link { font-size: 0.54rem; padding: 1.5px 4.5px; }
+      .wood-entry-price { font-size: 1rem; }
+      .wood-entry-sub { font-size: 0.72rem; padding: 1.5px 5.5px; }
+      .stock-breakdown { gap: 0.22rem; }
+      .stock-pill { padding: 0.22rem 0.28rem; border-radius: 8px; min-height: 26px; }
+      .stock-pill-label { font-size: 0.52rem; }
+      .stock-pill-val { font-size: 0.68rem; }
+      .box-cut-row { gap: 0.24rem; }
+      .box-cut-btn { min-height: 30px; font-size: 0.68rem; padding: 0.18rem 0.24rem; border-radius: 8px; }
+      .box-cut-btn::before { width: 4px; height: 4px; margin-right: 3px; }
+      .live-qty-row { height: 36px; grid-template-columns: 1fr minmax(52px, 1.15fr) 1fr; gap: 0.28rem; }
+      .live-step-btn { font-size: 1.16rem; border-radius: 8px; }
+      .live-qty-num { font-size: 0.88rem; border-radius: 8px; }
+      .cutinfo-btn { min-height: 26px; padding: 0.18rem 0.4rem; font-size: 0.64rem; border-radius: 7px; }
+
+      .item-entry { min-height: 184px; grid-template-columns: minmax(96px, 0.82fr) minmax(0, 1.25fr); gap: 0.52rem; padding: 0.52rem; border-radius: 14px; }
+      .item-entry-left { gap: 0.28rem; }
+      .item-img-stage { padding: 0.24rem; border-radius: 10px; }
+      .item-entry-img { padding: 0.1rem; border-radius: 8px; }
+      .item-stage-prompt, .item-no-sample-msg { font-size: 0.64rem; padding: 0.24rem 0.32rem; }
+      .item-name-stack { padding: 0.22rem 0.28rem; border-radius: 8px; }
+      .item-short-name { font-size: 0.78rem; }
+      .item-full-desc { font-size: 0.6rem; }
+      .item-entry-right { gap: 0.26rem; }
+      .item-entry-price { font-size: 1.05rem; min-height: 1rem; }
+      .item-entry-sub { font-size: 0.86rem; min-height: 0.9rem; }
+      .item-type-row { gap: 0.22rem; }
+      .item-type-btn { min-height: 28px; padding: 0 0.2rem; font-size: 0.68rem; border-radius: 7px; }
+      .item-stock-box { padding: 0.24rem 0.34rem; font-size: 0.84rem; border-radius: 8px; }
+      .item-error-msg { font-size: 0.6rem; min-height: 0.58rem; }
+      .item-editable-box { height: 38px; grid-template-columns: 1fr minmax(54px, 1.15fr) 1fr; gap: 0.32rem; }
+      .item-add-btn, .item-clear-btn { font-size: 1.2rem; border-radius: 8px; }
+      .item-qty-input { font-size: 0.94rem; border-radius: 8px; }
     }
 
-    /* Vertical / Portrait Orientation: 1 Item Per Column Across All Devices */
     @media (orientation: portrait) {
-      .product-grid,
-      .product-grid.itemshop-grid {
-        grid-template-columns: 1fr;
-        gap: 0.78rem;
-      }
-
-      .card {
-        grid-template-columns: minmax(144px, 0.96fr) minmax(0, 1.32fr);
-        gap: 0.65rem;
-        padding: 0.6rem 0.7rem;
-      }
-
-      .wood-entry-name {
-        font-size: 1.32rem;
-        padding: 0.36rem 0.44rem;
-      }
-
-      .item-entry {
-        grid-template-columns: minmax(112px, 0.78fr) minmax(0, 1.35fr);
-        gap: 0.68rem;
-        padding: 0.65rem 0.75rem;
-      }
-
-      .item-editable-box {
-        height: 42px;
-        grid-template-columns: 1fr minmax(64px, 1.2fr) 1fr;
-        gap: 0.4rem;
-      }
-
-      .item-qty-input {
-        font-size: 1rem;
-      }
-
-      .live-qty-row {
-        height: 42px;
-        grid-template-columns: 1fr minmax(64px, 1.2fr) 1fr;
-        gap: 0.4rem;
-      }
-
-      .live-qty-num {
-        font-size: 1rem;
-      }
+      .product-grid { grid-template-columns: 1fr; gap: 0.78rem; }
+      .card { grid-template-columns: minmax(144px, 0.96fr) minmax(0, 1.32fr); gap: 0.65rem; padding: 0.6rem 0.7rem; }
+      .wood-entry-name { font-size: 1.32rem; padding: 0.36rem 0.44rem; }
+      .item-entry { grid-template-columns: minmax(112px, 0.78fr) minmax(0, 1.35fr); gap: 0.68rem; padding: 0.65rem 0.75rem; }
+      .item-editable-box, .live-qty-row { height: 42px; grid-template-columns: 1fr minmax(64px, 1.2fr) 1fr; gap: 0.4rem; }
+      .item-qty-input, .live-qty-num { font-size: 1rem; }
     }
 
-    /* Cut Info Popup (Both Cuts Always Visible) */
+    /* Cut Info Modal */
     .cutinfo-overlay {
       position: fixed;
       inset: 0;
@@ -1933,12 +1543,7 @@
       text-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
       margin-bottom: 0.95rem;
     }
-    .cutinfo-specs-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-    }
+    .cutinfo-specs-stack { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.15rem; }
     .cutinfo-spec-block {
       background: #040509;
       border: 1.5px solid rgba(0, 255, 136, 0.36);
@@ -1959,9 +1564,7 @@
       color: var(--emerald);
       margin-bottom: 0.32rem;
     }
-    .cutinfo-spec-block.uncut-block .cutinfo-spec-label {
-      color: var(--cyan);
-    }
+    .cutinfo-spec-block.uncut-block .cutinfo-spec-label { color: var(--cyan); }
     .cutinfo-popup-spec {
       font-family: monospace;
       font-size: clamp(0.95rem, 3vw, 1.12rem);
@@ -1985,7 +1588,7 @@
       cursor: pointer;
     }
 
-    /* Required-X Reminder Popups */
+    /* Reminder Modals */
     .unlim-reminder-overlay {
       position: fixed;
       inset: 0;
@@ -1996,9 +1599,7 @@
       z-index: 650;
       padding: 1rem;
     }
-    .unlim-reminder-overlay.open {
-      display: flex;
-    }
+    .unlim-reminder-overlay.open { display: flex; }
     .unlim-reminder-card {
       width: 100%;
       max-width: 440px;
@@ -2028,9 +1629,7 @@
       border-bottom: 1px solid rgba(255, 209, 102, 0.24);
       padding-bottom: 0.6rem;
     }
-    .unlim-reminder-card.uncut-card .unlim-reminder-top {
-      border-bottom-color: rgba(0, 240, 255, 0.24);
-    }
+    .unlim-reminder-card.uncut-card .unlim-reminder-top { border-bottom-color: rgba(0, 240, 255, 0.24); }
     .unlim-reminder-top h3 {
       font-size: 1.18rem;
       font-weight: 900;
@@ -2038,19 +1637,9 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-    .unlim-reminder-card.uncut-card .unlim-reminder-top h3 {
-      color: var(--cyan);
-    }
-    .unlim-reminder-subhead {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--cyan);
-      letter-spacing: 0.02em;
-    }
-    .unlim-reminder-card.uncut-card .unlim-reminder-subhead {
-      color: var(--emerald);
-      font-size: 1.12rem;
-    }
+    .unlim-reminder-card.uncut-card .unlim-reminder-top h3 { color: var(--cyan); }
+    .unlim-reminder-subhead { font-size: 1rem; font-weight: 900; color: var(--cyan); letter-spacing: 0.02em; }
+    .unlim-reminder-card.uncut-card .unlim-reminder-subhead { color: var(--emerald); font-size: 1.12rem; }
     .unlim-reminder-body {
       background: #040509;
       border: 1px solid var(--border);
@@ -2065,17 +1654,10 @@
       flex-direction: column;
       gap: 0.65rem;
     }
-    .unlim-reminder-card.uncut-card .unlim-reminder-body {
-      border-left-color: var(--cyan);
-    }
-    .unlim-reminder-sub {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-    }
+    .unlim-reminder-card.uncut-card .unlim-reminder-body { border-left-color: var(--cyan); }
+    .unlim-reminder-sub { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-align: center; }
 
-    /* Centered Cart Popup */
+    /* Cart Popup */
     .cart-overlay {
       position: fixed;
       inset: 0;
@@ -2108,17 +1690,9 @@
       gap: 0.65rem;
       flex-wrap: wrap;
     }
-    .cart-header h2 {
-      font-size: 1.28rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-    }
-    .cart-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .cart-header h2 { font-size: 1.28rem; font-weight: 900; letter-spacing: 0.03em; color: #ffffff; }
+    .cart-header-actions { display: flex; align-items: center; gap: 0.45rem; }
+
     .clear-all-btn {
       background: rgba(255, 42, 133, 0.14);
       color: #ff85b8;
@@ -2130,10 +1704,8 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .clear-all-btn:hover {
-      background: var(--pink);
-      color: #ffffff;
-    }
+    .clear-all-btn:hover { background: var(--pink); color: #ffffff; }
+
     .close-btn {
       background: #0d111c;
       border: 1.5px solid var(--border-strong);
@@ -2182,12 +1754,8 @@
       border-radius: 13px;
       padding: 0.65rem 0.75rem;
     }
-    .store-crate-section.wood-section {
-      border-color: rgba(0, 240, 255, 0.34);
-    }
-    .store-crate-section.item-section {
-      border-color: rgba(255, 209, 102, 0.38);
-    }
+    .store-crate-section.wood-section { border-color: rgba(0, 240, 255, 0.34); }
+    .store-crate-section.item-section { border-color: rgba(255, 209, 102, 0.38); }
     .store-crate-head {
       display: flex;
       align-items: center;
@@ -2205,21 +1773,9 @@
       text-transform: uppercase;
       color: var(--cyan);
     }
-    .store-crate-section.item-section .store-crate-title {
-      color: var(--amber);
-    }
-    .store-crate-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    .store-crate-sub {
-      color: var(--emerald);
-      font-weight: 900;
-    }
+    .store-crate-section.item-section .store-crate-title { color: var(--amber); }
+    .store-crate-meta { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+    .store-crate-sub { color: var(--emerald); font-weight: 900; }
 
     .cart-item {
       position: relative;
@@ -2236,26 +1792,10 @@
       min-height: 64px;
       max-width: 100%;
     }
-    .cart-item:last-child {
-      margin-bottom: 0;
-    }
-    .cart-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.24rem;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .cart-item h4 {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-    .cart-item-price {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
+    .cart-item:last-child { margin-bottom: 0; }
+    .cart-item-info { display: flex; flex-direction: column; gap: 0.24rem; flex: 1 1 auto; min-width: 0; }
+    .cart-item h4 { font-size: 0.88rem; font-weight: 900; color: #ffffff; }
+    .cart-item-price { font-size: 0.8rem; font-weight: 800; color: var(--emerald); }
     .cart-item-media {
       display: inline-flex;
       align-items: center;
@@ -2267,7 +1807,6 @@
       padding: 2px;
       overflow: hidden;
     }
-    .cart-item .cart-mini-thumb,
     .cart-mini-thumb {
       width: 68px;
       aspect-ratio: 16 / 9;
@@ -2278,11 +1817,8 @@
       background: #040509;
       display: block;
     }
-    .cart-mini-thumb.item-thumb {
-      object-fit: contain;
-      object-position: center;
-      padding: 2px;
-    }
+    .cart-mini-thumb.item-thumb { object-fit: contain; object-position: center; padding: 2px; }
+
     .remove-item-btn {
       position: absolute;
       top: 50%;
@@ -2305,52 +1841,20 @@
       border: 1.5px solid var(--pink) !important;
       cursor: pointer;
     }
-    .remove-item-btn:hover {
-      background: var(--pink) !important;
-      color: #ffffff !important;
-    }
+    .remove-item-btn:hover { background: var(--pink) !important; color: #ffffff !important; }
 
     @media (max-width: 1024px) {
-      .cart-item .cart-mini-thumb,
-      .cart-mini-thumb {
-        width: 60px;
-      }
+      .cart-mini-thumb { width: 60px; }
     }
-
     @media (max-width: 640px) {
-      .cart-item {
-        padding: 0.45rem 0.5rem 0.45rem 2.2rem;
-        min-height: 56px;
-      }
-      .cart-item .cart-mini-thumb,
-      .cart-mini-thumb {
-        width: 52px;
-      }
-      .remove-item-btn {
-        width: 26px;
-        height: 26px;
-        min-width: 26px;
-        min-height: 26px;
-        left: 0.35rem;
-      }
+      .cart-item { padding: 0.45rem 0.5rem 0.45rem 2.2rem; min-height: 56px; }
+      .cart-mini-thumb { width: 52px; }
+      .remove-item-btn { width: 26px; height: 26px; min-width: 26px; min-height: 26px; left: 0.35rem; }
     }
 
-    .cart-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 0.85rem;
-    }
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.25rem;
-      font-weight: 900;
-      margin-bottom: 0.8rem;
-    }
-    .total-row span:last-child {
-      color: var(--emerald);
-      text-shadow: 0 0 12px var(--emerald-glow);
-    }
+    .cart-footer { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.25rem; font-weight: 900; margin-bottom: 0.8rem; }
+    .total-row span:last-child { color: var(--emerald); text-shadow: 0 0 12px var(--emerald-glow); }
     .checkout-btn {
       width: 100%;
       min-height: 50px;
@@ -2366,11 +1870,9 @@
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 255, 136, 0.28);
     }
-    .checkout-btn:hover {
-      filter: brightness(1.06);
-    }
+    .checkout-btn:hover { filter: brightness(1.06); }
 
-    /* Modals (Receipt) */
+    /* Receipt Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -2391,17 +1893,8 @@
       border: 1.5px solid var(--cyan);
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.95);
     }
-    .modal-box h3 {
-      font-size: 1.22rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-    }
-    .modal-box p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.85rem;
-    }
+    .modal-box h3 { font-size: 1.22rem; font-weight: 900; color: #ffffff; margin-bottom: 0.25rem; }
+    .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; }
 
     .autoclose-note {
       font-size: 0.82rem;
@@ -2473,22 +1966,10 @@
       margin-left: auto;
       display: block;
     }
-    .receipt-mini-thumb.item-thumb {
-      object-fit: contain;
-      object-position: center;
-      padding: 2px;
-    }
-    .receipt-visual-meta {
-      color: var(--emerald);
-      white-space: nowrap;
-      font-size: 0.78rem;
-    }
+    .receipt-mini-thumb.item-thumb { object-fit: contain; object-position: center; padding: 2px; }
+    .receipt-visual-meta { color: var(--emerald); white-space: nowrap; font-size: 0.78rem; }
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.55rem; }
     .btn-close-modal {
       background: #0e121e;
       color: var(--text);
@@ -2520,111 +2001,306 @@
       background: #080b12;
       box-shadow: 0 0 32px rgba(0, 240, 255, 0.18);
     }
-    .locked-box h2 {
-      color: var(--emerald);
-      font-size: 1.4rem;
-      font-weight: 900;
-      margin-bottom: 0.5rem;
-    }
-    .locked-box p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .locked-box h2 { color: var(--emerald); font-size: 1.4rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .locked-box p { color: var(--muted); font-size: 0.92rem; }
   </style>
 </head>
 <body>
 
   <script>
-    // SIDE STORE VISIBILITY TOGGLE: set to true to show "Miscellaneus" in Side Store
-    const SHOW_MISC_CATEGORY = false;
+    /* ============================================================================
+       1. STORE SETTINGS & RULES (EASY TO EDIT)
+       ============================================================================ */
+    const STORE_CONFIG = {
+      maxWoodPerPerson: 10,
+      maxItemPerPerson: 100,
+      uncutPriceMultiplier: 3,
+      receiptLockSeconds: 30,
+      showMiscCategory: false,
+      noSampleText: "No Image Sample ATM.",
+      chooseImageText: "Choose and the image will Show."
+    };
 
     const SIDE_STORE_CATEGORIES = [
-      "Axe",
-      "Ball",
-      "Book",
-      "Candybag",
-      "Candy",
-      "Food",
-      "FineArt",
-      "Game",
-      "Home",
-      "Pumpkin",
-      "Wobble",
-      "Vehicle",
-      "Miscellaneus"
+      "Axe", "Ball", "Book", "Candybag", "Candy", "Food",
+      "FineArt", "Game", "Home", "Pumpkin", "Wobble", "Vehicle", "Miscellaneus"
     ];
 
-    // EASY SIDE STORE IMAGE CONFIG: [GiftImg, BoxImg, LooseImg] — leave "" for "No Image Sample ATM."
-    const ITEM_OPTION_IMAGES = {
-      "Pearlescence":   ["Image/THUMBGIFTpearlescence.webp", "", ""],
-      "YellowboneTurkey": ["", "Image/THUMBBOXYellowTurkey.webp", ""],
-      "BlueberryPie":   ["", "Image/THUMBBOXBlueberryPie.webp", ""],
-      "Haunted":        ["", "Image/THUMBBOXSpookyAxe.webp", ""],
-      "Burnt":          ["", "Image/THUMBBOXBurntCandy.webp", ""],
-      "Carved":         ["", "Image/CarvedPumpkinBox (1).webp", ""],
-      "Many":           ["", "", "Image/AXEmany.webp"],
-      "Refined":        ["", "", "Image/Refinedaxe.webp"],
-      "Frost":          ["", "", "Image/THUMBFrostAxe.webp"],
-      "Endtimes":       ["", "", "Image/AXEend.webp"]
-    };
+    /* ============================================================================
+       2. SIDE STORE CATALOG (EDIT SHORT NAME, FULL DESCRIPTION, PRICES, STOCK, IMAGES)
+       - shortName: used on the ItemBox card AND in the order receipt
+       - fullName: used as the full-name description on the ItemBox card
+       ============================================================================ */
+    function makeSideItem({ shortName, fullName, categories = [], prices = {}, stock = {}, images = {} }) {
+      return {
+        shortName: shortName || fullName,
+        fullName: fullName || shortName,
+        categories,
+        options: {
+          Gift:  { price: prices.Gift  ?? 0, stock: stock.Gift  ?? "", image: images.Gift  ?? "" },
+          Box:   { price: prices.Box   ?? 0, stock: stock.Box   ?? "", image: images.Box   ?? "" },
+          Loose: { price: prices.Loose ?? 0, stock: stock.Loose ?? "", image: images.Loose ?? "" }
+        }
+      };
+    }
 
-    // WOOD STOCK CONFIG: [1x1Cut, Uncut] — leave a slot blank ("") for unlimited stock
-    const STOCK = {
-      // Unique
-      "Phantom":     [0, 0],
+    const SIDE_STORE_ITEMS = [
+      makeSideItem({
+        shortName: "Inf Ideas",
+        fullName: "Green Gift of Infinite Ideas",
+        categories: ["FineArt"],
+        prices: {Gift:"200000" , Box:"" , Loose:""},
+        stock:  {Gift:"1" , Box:"" , Loose:""},
+        images: {Gift:"Image/THUMBGIFTinfiniteideas" , Box:"" , Loose:""}
+      }),
+      makeSideItem({
+        shortName: "Pearlescence",
+        fullName: "Gift of Pearlescence",
+        categories: ["Ball"],
+        prices: { Gift: 80000 },
+        stock:  { Gift: 1 },
+        images: { Gift: "Image/THUMBGIFTpearlescence.webp" }
+      }),
+      makeSideItem({
+        shortName: "Yellow Turkey",
+        fullName: "Boxed Yellowbone Turkey",
+        categories: ["Food"],
+        prices: { Box: 50000 },
+        stock:  { Box: 1500 },
+        images: { Box: "Image/THUMBBOXYellowTurkey.webp" }
+      }),
+      makeSideItem({
+        shortName: "Blueberry Pie",
+        fullName: "Blueberry Pie",
+        categories: ["Food"],
+        prices: { Box: 50000 },
+        stock:  { Box: 1000 },
+        images: { Box: "Image/THUMBBOXBlueberryPie.webp" }
+      }),
+      makeSideItem({
+        shortName: "Haunted",
+        fullName: "Haunted Hatchet",
+        categories: ["Axe"],
+        prices: { Box: 150000 },
+        stock:  { Box: 300 },
+        images: { Box: "Image/THUMBBOXSpookyAxe.webp" }
+      }),
+      makeSideItem({
+        shortName: "Burnt",
+        fullName: "Burnt Candy Bag",
+        categories: ["Candybag"],
+        prices: { Box: 60000 },
+        stock:  { Box: 1500 },
+        images: { Box: "Image/THUMBBOXBurntCandy.webp" }
+      }),
+      makeSideItem({
+        shortName: "Carved",
+        fullName: "Carved Pumpkin",
+        categories: ["Pumpkin"],
+        prices: { Box: 60000 },
+        stock:  { Box: 1500 },
+        images: { Box: "Image/CarvedPumpkinBox (1).webp" }
+      }),
+      makeSideItem({
+        shortName: "Many",
+        fullName: "The Many Axe",
+        categories: ["Axe"],
+        prices: { Loose: 50000 },
+        stock:  { Loose: 300 },
+        images: { Loose: "Image/AXEmany.webp" }
+      }),
+      makeSideItem({
+        shortName: "Refined",
+        fullName: "Refined Axe",
+        categories: ["Axe"],
+        prices: { Loose: 50000 },
+        stock:  { Loose: 50 },
+        images: { Loose: "Image/Refinedaxe.webp" }
+      }),
+      makeSideItem({
+        shortName: "Frost",
+        fullName: "Frost Axe",
+        categories: ["Axe"],
+        prices: { Loose: 50000 },
+        stock:  { Loose: 50 },
+        images: { Loose: "Image/THUMBFrostAxe.webp" }
+      }),
+      makeSideItem({
+        shortName: "Endtimes",
+        fullName: "End Times Axe",
+        categories: ["Axe"],
+        prices: { Loose: 25000 },
+        stock:  { Loose: 150 },
+        images: { Loose: "Image/AXEend.webp" }
+      }),
+      makeSideItem({
+        shortName: "",
+        fullName: "",
+        categories: [""],
+        prices: {Gift:"" , Box:"" , Loose:""},
+        stock:  {Gift:"" , Box:"" , Loose:""},
+        images: {Gift:"" , Box:"" , Loose:""}
+      }),
+      makeSideItem({
+        shortName: "",
+        fullName: "",
+        categories: [""],
+        prices: {Gift:"" , Box:"" , Loose:""},
+        stock:  {Gift:"" , Box:"" , Loose:""},
+        images: {Gift:"" , Box:"" , Loose:""}
+      })
+    ];
 
-      // Seasonal
-      "Sinister":    [5, 0],
-      "Spooky":      [5, 0],
-      "Blue Spruce": [5, 0],
-      "Maple":       [50, 0],
+    /* ============================================================================
+       3. WOOD STORE CATALOG (ALL WOOD DATA IN ONE PLACE)
+       - stock: [1x1Cut, Uncut] -> leave "" for unlimited stock
+       - images.cut1x1 / images.uncut -> leave "" for "No Image Sample ATM."
+       ============================================================================ */
+    const WOOD_PRODUCTS = [
+      {
+        key: "Phantom", name: "Phantom", tag: "Unique", price: 1500000, wiki: "Phantom_Wood",
+        stock: [0, 0],
+        images: { plank: "Image/THUMBlonecaveplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Perfectly Sliced Manually By (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (7STUD)"
+      },
+      {
+        key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood",
+        stock: [5, 0],
+        images: { plank: "Image/THUMBsinisterplank.webp", cut1x1: "Image/sinister1x1cut.jpg", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)"
+      },
+      {
+        key: "Spooky", name: "Spooky", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood",
+        stock: [5, 0],
+        images: { plank: "Image/THUMBspookplank.webp", cut1x1: "Image/spook1x1cut.jpg", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)"
+      },
+      {
+        key: "Blue Spruce", name: "Blue Spruce", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood",
+        stock: [5, 0],
+        images: { plank: "Image/THUMBbluespruceplank.webp", cut1x1: "Image/bluespruce1x1cut.jpg", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (10STUD)"
+      },
+      {
+        key: "Maple", name: "Maple", tag: "Seasonal", price: 500000, wiki: "Maple_Wood",
+        stock: [50, 0],
+        images: { plank: "Image/THUMBmapleplank.webp", cut1x1: "Image/maple1x1cut.jpg", uncut: "Image/mapleuncut.jpg" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)"
+      },
+      {
+        key: "Frost", name: "Frost", tag: "Rare", price: 200000, wiki: "Frost_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBfrostplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)"
+      },
+      {
+        key: "Cavecrawler", name: "Cavecrawler", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood",
+        stock: [0, 0],
+        images: { plank: "Image/THUMBcaveplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (10STUD)"
+      },
+      {
+        key: "Gold", name: "Gold", tag: "Rare", price: 100000, wiki: "Gold_Wood",
+        stock: [1, 1],
+        images: { plank: "Image/THUMBgoldplank.webp", cut1x1: "Image/gold1x1cut.jpg", uncut: "Image/golduncut.jpg" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (8STUD)"
+      },
+      {
+        key: "Zombie", name: "Zombie", tag: "Rare", price: 100000, wiki: "Zombie_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBzombieplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (6STUD)"
+      },
+      {
+        key: "Volcano", name: "Volcano", tag: "Common", price: 50000, wiki: "Lava_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBvolcanoplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (6STUD) and a maximum of (10STUD)"
+      },
+      {
+        key: "Palm", name: "Palm", tag: "Rare", price: 100000, wiki: "Palm_Wood",
+        stock: [5, 5],
+        images: { plank: "Image/THUMBpalmplank.webp", cut1x1: "Image/palm1x1cut.jpg", uncut: "Image/palmuncut.jpg" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (10STUD)"
+      },
+      {
+        key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood",
+        stock: [0, 0],
+        images: { plank: "Image/THUMBsnowglowplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (7STUD)"
+      },
+      {
+        key: "Koa", name: "Koa", tag: "Rare", price: 150000, wiki: "Koa_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBkoaplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (5STUD) and a maximum of (12STUD)"
+      },
+      {
+        key: "Walnut", name: "Walnut", tag: "Rare", price: 100000, wiki: "Walnut_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBwalnutplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (5STUD) and a maximum of (10STUD)"
+      },
+      {
+        key: "Fir", name: "Fir", tag: "Common", price: 150000, wiki: "Fir_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBpinekplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)"
+      },
+      {
+        key: "Pine", name: "Pine", tag: "Common", price: 50000, wiki: "Pine_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBpinekplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (6STUD) and a maximum of (12STUD)"
+      },
+      {
+        key: "Birch", name: "Birch", tag: "Common", price: 100000, wiki: "Birch_Wood",
+        stock: [5, 5],
+        images: { plank: "Image/THUMBbirchplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (4STUD) and a maximum of (7STUD)"
+      },
+      {
+        key: "Cherry", name: "Cherry", tag: "Common", price: 50000, wiki: "Cherry_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBcherryplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)"
+      },
+      {
+        key: "Elm", name: "Elm", tag: "Common", price: 25000, wiki: "Elm_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBelmplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (10STUD) and a maximum of (12STUD)"
+      },
+      {
+        key: "Oak", name: "Oak", tag: "Common", price: 50000, wiki: "Oak_Wood",
+        stock: ["", ""],
+        images: { plank: "Image/THUMBoakplank.webp", cut1x1: "", uncut: "" },
+        desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)",
+        descUncut: "Max Sawmilled at (3x2.6) And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)"
+      }
+    ];
 
-      // Rare (blank = unlimited)
-      "Frost":       ["", ""],
-      "Cavecrawler": ["0", "0"],
-      "Gold":        ["1", "1"],
-      "Zombie":      ["", ""],
-      "Palm":        ["5", "5"],
-      "Snowglow":    ["0", "0"],
-      "Koa":         ["", ""],
-      "Walnut":      ["", ""],
-
-      // Common (blank = unlimited)
-      "Volcano":     ["", ""],
-      "Fir":         ["", ""],
-      "Pine":        ["", ""],
-      "Birch":       ["5", "5"],
-      "Cherry":      ["", ""],
-      "Elm":         ["", ""],
-      "Oak":         ["", ""]
-    };
-
-    // WOOD CUT IMAGE CONFIG: [1x1CutImage, UncutImage] — leave blank ("") for "No Image Sample ATM."
-    const CUT_IMAGES = {
-      "Phantom":     ["", ""],
-      "Sinister":    ["Image/sinister1x1cut.jpg", ""],
-      "Spooky":      ["Image/spook1x1cut.jpg", ""],
-      "Blue Spruce": ["Image/bluespruce1x1cut.jpg", ""],
-      "Maple":       ["Image/maple1x1cut.jpg", "Image/mapleuncut.jpg"],
-      "Frost":       ["", ""],
-      "Cavecrawler": ["", ""],
-      "Gold":        ["Image/gold1x1cut.jpg", "Image/golduncut.jpg"],
-      "Zombie":      ["", ""],
-      "Volcano":     ["", ""],
-      "Palm":        ["Image/palm1x1cut.jpg", "Image/palmuncut.jpg"],
-      "Snowglow":    ["", ""],
-      "Koa":         ["", ""],
-      "Walnut":      ["", ""],
-      "Fir":         ["", ""],
-      "Pine":        ["", ""],
-      "Birch":       ["", ""],
-      "Cherry":      ["", ""],
-      "Elm":         ["", ""],
-      "Oak":         ["", ""]
-    };
-
-    const NO_SAMPLE_TEXT = "No Image Sample ATM.";
-    const CHOOSE_IMAGE_TEXT = "Choose and the image will Show.";
+    const NA_WOODS = [];
+    const NA_WOOD_CUTS = [];
   </script>
 
   <header>
@@ -2634,12 +2310,12 @@
     </div>
 
     <div class="header-center" role="group" aria-label="Store switcher">
-      <button type="button" class="store-tab-btn wood-tab-btn active-tab" id="wood-store-btn" onclick="setStoreMode('wood')">WOOD STORE</button>
-      <button type="button" class="store-tab-btn side-tab-btn" id="side-store-btn" onclick="setStoreMode('item')">SIDE STORE</button>
+      <button type="button" class="store-tab-btn wood-tab-btn active-tab" id="wood-store-btn" onclick="setStoreMode('wood')">🪵 WOOD STORE</button>
+      <button type="button" class="store-tab-btn side-tab-btn" id="side-store-btn" onclick="setStoreMode('item')">🎁 SIDE STORE</button>
     </div>
 
     <div class="header-right">
-      <button type="button" class="header-woodcut-btn" id="header-woodcut-btn" onclick="toggleAllWoodCutMode()" title="Switch all wood between 1x1cut and Uncut">Wood(All):1x1cut/Uncut</button>
+      <button type="button" class="header-woodcut-btn" id="header-woodcut-btn" onclick="toggleAllWoodCutMode()" title="Apply 1x1Cut or Uncut to all woods at once">SET ALL CUTS ▾</button>
       <div class="header-total-badge" id="header-total-badge">
         <span class="total-label">TOTAL</span>
         <span class="total-amount" id="header-total">$0</span>
@@ -2647,7 +2323,7 @@
     </div>
   </header>
 
-  <!-- Once-Per-Session Unlimited Stock Reminder Popup (Close via X Only) -->
+  <!-- Once-Per-Session Unlimited Stock Reminder -->
   <div class="unlim-reminder-overlay" id="unlim-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="unlim-reminder-title">
     <div class="unlim-reminder-card">
       <div class="unlim-reminder-top">
@@ -2663,14 +2339,14 @@
     </div>
   </div>
 
-  <!-- Once-Per-Session Uncut Reminder Popup (Close via X Only) -->
+  <!-- Once-Per-Session Uncut Reminder -->
   <div class="unlim-reminder-overlay" id="uncut-reminder-modal" role="dialog" aria-modal="true" aria-labelledby="uncut-reminder-title">
     <div class="unlim-reminder-card uncut-card">
       <div class="unlim-reminder-top">
         <h3 id="uncut-reminder-title">REMINDER!</h3>
         <button type="button" class="close-btn" onclick="closeUncutReminderModal()" aria-label="Close uncut reminder">&times;</button>
       </div>
-      <div class="unlim-reminder-subhead">Please read  CUT INFO!!!</div>
+      <div class="unlim-reminder-subhead">Please read CUT INFO!!!</div>
       <div class="unlim-reminder-body">
         <p>Uncut wood heights vary—check <strong>CUT INFO</strong> before ordering so you know the exact stud dimensions.</p>
       </div>
@@ -2678,7 +2354,7 @@
     </div>
   </div>
 
-  <!-- Full View Wood Image Modal (Wood Name + 1x1Cut + Uncut) -->
+  <!-- Full View Wood Image Modal -->
   <div class="wood-zoom-overlay" id="wood-zoom-modal" onclick="if(event.target === this) closeWoodZoomModal()">
     <div class="wood-zoom-card" onclick="event.stopPropagation()">
       <div class="wood-zoom-top">
@@ -2709,7 +2385,7 @@
       <div class="banner-bar" id="banner-bar">
         <div class="banner-text">
           <h1 id="banner-title">SARM'S <span>WOOD STORE</span></h1>
-          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT. (MAX 10 Truckloads).</p>
+          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).</p>
         </div>
       </div>
 
@@ -2732,7 +2408,7 @@
     </main>
   </div>
 
-  <!-- Cut Info Modal (Both Cuts Always Visible) -->
+  <!-- Cut Info Modal -->
   <div class="cutinfo-overlay" id="cutinfo-modal" onclick="if(event.target === this) closeCutInfoModal()">
     <div class="cutinfo-popup" onclick="event.stopPropagation()">
       <h3 id="cutinfo-popup-title">WOOD NAME</h3>
@@ -2750,7 +2426,7 @@
     </div>
   </div>
 
-  <!-- Centered Cart Popup -->
+  <!-- Cart Popup -->
   <div class="cart-overlay" id="cart-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-popup">
       <div class="cart-header">
@@ -2795,7 +2471,7 @@
     </div>
   </div>
 
-  <!-- Receipt Modal (Auto-Copied on Cart COPY ORDER + 30s Lock Countdown) -->
+  <!-- Receipt Modal -->
   <div class="modal-overlay" id="order-modal">
     <div class="modal-box">
       <h3>ORDER RECEIPT</h3>
@@ -2813,69 +2489,16 @@
   </div>
 
   <script>
-    function makeItem(name, image, giftPrice, boxPrice, loosePrice, giftStock = "", boxStock = "", looseStock = "", categories = []) {
-      return {
-        name,
-        image,
-        categories: Array.isArray(categories) ? categories : [],
-        options: {
-          Gift:  { price: giftPrice,  stock: giftStock },
-          Box:   { price: boxPrice,   stock: boxStock },
-          Loose: { price: loosePrice, stock: looseStock }
-        }
-      };
-    }
-
-    const ITEMS = [
-      makeItem("Pearlescence", "", 80000, 0, 0,       1, 0, 0,       ["Ball"]),
-      makeItem("YellowboneTurkey", "", 0, 50000, 0,  0, 1500, 0,    ["Food"]),
-      makeItem("BlueberryPie", "", 0, 50000, 0,    0, 1000, 0,    ["Food"]),
-      makeItem("Haunted", "", 0, 150000, 0,        0, 300, 0,     ["Axe"]),
-      makeItem("Burnt", "", 0, 60000, 0,           0, 1500, 0,    ["Candybag"]),
-      makeItem("Carved", "", 0, 60000, 0,          0, 1500, 0,    ["Pumpkin"]),
-      makeItem("Many", "", 0, 0, 50000,            0, 0, 300,      ["Axe"]),
-      makeItem("Refined", "", 0, 0, 50000,         0, 0, 50,       ["Axe"]),
-      makeItem("Frost", "", 0, 0, 50000,           0, 0, 50,       ["Axe"]),
-      makeItem("Endtimes", "", 0, 0, 25000,        0, 0, 150,      ["Axe"])
-    ];
-
+    /* ============================================================================
+       STORE ENGINE (NO NEED TO EDIT BELOW UNLESS CHANGING LOGIC)
+       ============================================================================ */
     const ITEM_OPTIONS = ["Gift", "Box", "Loose"];
     const AUTO_SELECT_PRIORITY = ["Loose", "Box", "Gift"];
+    const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
 
-    const NA_WOODS = [];
-    const NA_WOOD_CUTS = [];
-
-    const MAX_WOOD_PER_PERSON = 10;
-    const MAX_ITEM_PER_PERSON = 100;
-    const UNCUT_MULTIPLIER = 3;
-    const RECEIPT_LOCK_SECONDS = 30;
     const SAVE_LOG_KEY = "sarms_wood_store_session_order_log";
     const UNLIM_REMINDER_SESSION_KEY = "sarms_wood_store_unlim_reminder_shown";
     const UNCUT_REMINDER_SESSION_KEY = "sarms_wood_store_uncut_reminder_shown";
-    const WIKI_BASE = "https://lumber-tycoon-2.fandom.com/wiki/";
-
-    const products = [
-      { key: "Phantom", name: "Phantom", tag: "Unique", price: 1500000, wiki: "Phantom_Wood", plankImg: "Image/THUMBlonecaveplank.webp", desc1x1: "Perfectly Sliced Manually By (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (7STUD)" },
-      { key: "Sinister", name: "Sinister", tag: "Seasonal", price: 1500000, wiki: "Sinister_Wood", plankImg: "Image/THUMBsinisterplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)" },
-      { key: "Spooky", name: "Spooky", tag: "Seasonal", price: 1000000, wiki: "Spooky_Wood", plankImg: "Image/THUMBspookplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)" },
-      { key: "Blue Spruce", name: "Blue Spruce", tag: "Seasonal", price: 1000000, wiki: "Blue_Spruce_Wood", plankImg: "Image/THUMBbluespruceplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (10STUD)" },
-      { key: "Maple", name: "Maple", tag: "Seasonal", price: 500000, wiki: "Maple_Wood", plankImg: "Image/THUMBmapleplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)" },
-      { key: "Frost", name: "Frost", tag: "Rare", price: 200000, wiki: "Frost_Wood", plankImg: "Image/THUMBfrostplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)" },
-      { key: "Cavecrawler", name: "Cavecrawler", tag: "Rare", price: 100000, wiki: "Cavecrawler_Wood", plankImg: "Image/THUMBcaveplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (10STUD)" },
-      { key: "Gold", name: "Gold", tag: "Rare", price: 100000, wiki: "Gold_Wood", plankImg: "Image/THUMBgoldplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (8STUD)" },
-      { key: "Zombie", name: "Zombie", tag: "Rare", price: 100000, wiki: "Zombie_Wood", plankImg: "Image/THUMBzombieplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (6STUD)" },
-      { key: "Volcano", name: "Volcano", tag: "Common", price: 50000, wiki: "Lava_Wood", plankImg: "Image/THUMBvolcanoplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (6STUD) and a maximum of (10STUD)" },
-      { key: "Palm", name: "Palm", tag: "Rare", price: 100000, wiki: "Palm_Wood", plankImg: "Image/THUMBpalmplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (10STUD)" },
-      { key: "Snowglow", name: "Snowglow", tag: "Rare", price: 150000, wiki: "Snowglow_Wood", plankImg: "Image/THUMBsnowglowplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (7STUD)" },
-      { key: "Koa", name: "Koa", tag: "Rare", price: 150000, wiki: "Koa_Wood", plankImg: "Image/THUMBkoaplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (5STUD) and a maximum of (12STUD)" },
-      { key: "Walnut", name: "Walnut", tag: "Rare", price: 100000, wiki: "Walnut_Wood", plankImg: "Image/THUMBwalnutplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (5STUD) and a maximum of (10STUD)" },
-      { key: "Fir", name: "Fir", tag: "Common", price: 150000, wiki: "Fir_Wood", plankImg: "Image/THUMBpinekplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (6STUD)" },
-      { key: "Pine", name: "Pine", tag: "Common", price: 50000, wiki: "Pine_Wood", plankImg: "Image/THUMBpinekplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (6STUD) and a maximum of (12STUD)" },
-      { key: "Birch", name: "Birch", tag: "Common", price: 100000, wiki: "Birch_Wood", plankImg: "Image/THUMBbirchplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (4STUD) and a maximum of (7STUD)" },
-      { key: "Cherry", name: "Cherry", tag: "Common", price: 50000, wiki: "Cherry_Wood", plankImg: "Image/THUMBcherryplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)" },
-      { key: "Elm", name: "Elm", tag: "Common", price: 25000, wiki: "Elm_Wood", plankImg: "Image/THUMBelmplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (10STUD) and a maximum of (12STUD)" },
-      { key: "Oak", name: "Oak", tag: "Common", price: 50000, wiki: "Oak_Wood", plankImg: "Image/THUMBoakplank.webp", desc1x1: "Sliced using a chopsaw and sawmilled at (1.8x2)", descUncut: "Max Sawmilled at (3x2.6)And a minimum height you could get is (3.2STUD) and a maximum of (5STUD)" }
-    ];
 
     const WOOD_COLOR_CLASSES = {
       "Phantom": "wood-color-phantom",
@@ -2907,12 +2530,11 @@
       Seasonal: "cond-seasonal"
     };
 
-    let activeStore = 'wood'; // 'wood' or 'item' (Side Store)
+    let activeStore = 'wood';
     let currentFilter = 'All';
-    // Tapping Side Store defaults to 'ShowAll'; 'Categories' shows the category cards
     let currentSideView = 'ShowAll';
     let selectedWoodCuts = {};
-    let bulkWoodCutMode = ''; // '' -> '1x1Cut' -> 'Uncut' -> '1x1Cut'
+    let bulkWoodCutMode = ''; // '' (none selected) | '1x1Cut' | 'Uncut'
     let selectedItemOptions = {};
     let itemDraftQty = {};
     let itemEntryErrors = {};
@@ -2924,23 +2546,27 @@
     let woodZoomCloseTimer = null;
     let woodZoomOpenRaf = null;
     let activeZoomedWoodKey = '';
-    let activeZoomSlotIndex = 0;
     let receiptLockTimer = null;
     let receiptLockInterval = null;
+
+    function getWoodByKey(key) {
+      return WOOD_PRODUCTS.find(p => p.key === key);
+    }
 
     function updateHeaderWoodcutButton() {
       const btn = document.getElementById('header-woodcut-btn');
       if (!btn) return;
       btn.classList.toggle('hidden', activeStore !== 'wood');
       btn.classList.remove('mode-1x1', 'mode-uncut');
+
       if (bulkWoodCutMode === '1x1Cut') {
-        btn.textContent = 'Wood(All):1x1cut/Uncut';
+        btn.textContent = 'ALL WOODS: 1X1CUT ↻';
         btn.classList.add('mode-1x1');
       } else if (bulkWoodCutMode === 'Uncut') {
-        btn.textContent = 'Wood(All):1x1cut/Uncut';
+        btn.textContent = 'ALL WOODS: UNCUT ↻';
         btn.classList.add('mode-uncut');
       } else {
-        btn.textContent = 'Wood(All):1x1cut/Uncut';
+        btn.textContent = 'SET ALL CUTS ▾';
       }
     }
 
@@ -2949,7 +2575,7 @@
       const nextCut = bulkWoodCutMode === '1x1Cut' ? 'Uncut' : '1x1Cut';
       bulkWoodCutMode = nextCut;
 
-      products.forEach(p => {
+      WOOD_PRODUCTS.forEach(p => {
         if (!isWoodNA(p.key, nextCut)) {
           selectedWoodCuts[p.key] = nextCut;
         }
@@ -2965,36 +2591,18 @@
     }
 
     function getVisibleSideCategories() {
-      return SIDE_STORE_CATEGORIES.filter(cat => {
-        if (cat === 'Miscellaneus' && !SHOW_MISC_CATEGORY) return false;
-        return true;
-      });
-    }
-
-    function getItemCategories(item) {
-      if (!item || !Array.isArray(item.categories)) return [];
-      return item.categories;
+      return SIDE_STORE_CATEGORIES.filter(cat => !(cat === 'Miscellaneus' && !STORE_CONFIG.showMiscCategory));
     }
 
     function countItemsInCategory(category) {
-      return ITEMS.filter(item => {
-        if (!item || !item.name || !item.name.trim()) return false;
-        return getItemCategories(item).some(c => String(c).toLowerCase() === String(category).toLowerCase());
-      }).length;
-    }
-
-    function countAllValidItems() {
-      return ITEMS.filter(item => item && item.name && item.name.trim()).length;
+      return SIDE_STORE_ITEMS.filter(item =>
+        item && item.fullName && item.categories.some(c => String(c).toLowerCase() === String(category).toLowerCase())
+      ).length;
     }
 
     function getDefaultAvailableItemOption(item) {
       if (!item) return '';
-      for (const opt of AUTO_SELECT_PRIORITY) {
-        if (!isItemOptionBlocked(item, opt)) {
-          return opt;
-        }
-      }
-      return '';
+      return AUTO_SELECT_PRIORITY.find(opt => !isItemOptionBlocked(item, opt)) || '';
     }
 
     function applyAutoSelectForItems(itemsList) {
@@ -3002,9 +2610,7 @@
         const currentChosen = selectedItemOptions[idx] || '';
         if (!currentChosen || isItemOptionBlocked(item, currentChosen)) {
           const defaultOpt = getDefaultAvailableItemOption(item);
-          if (defaultOpt) {
-            selectedItemOptions[idx] = defaultOpt;
-          }
+          if (defaultOpt) selectedItemOptions[idx] = defaultOpt;
         }
       });
     }
@@ -3038,29 +2644,16 @@
     }
 
     function getItemOptionImage(item, option) {
-      if (!item || !option) return '';
-      const idx = ITEM_OPTIONS.indexOf(option);
-      if (idx < 0) return '';
-      const cleanName = (item.name || '').trim();
-      const mapEntry = ITEM_OPTION_IMAGES[cleanName];
-      if (Array.isArray(mapEntry) && mapEntry[idx] !== undefined) {
-        return String(mapEntry[idx] || '').trim();
-      }
-      return '';
+      if (!item || !option || !item.options || !item.options[option]) return '';
+      return String(item.options[option].image || '').trim();
     }
 
     function readSessionFlag(storageKey) {
-      try {
-        return sessionStorage.getItem(storageKey) === '1';
-      } catch (e) {
-        return false;
-      }
+      try { return sessionStorage.getItem(storageKey) === '1'; } catch (e) { return false; }
     }
 
     function writeSessionFlag(storageKey) {
-      try {
-        sessionStorage.setItem(storageKey, '1');
-      } catch (e) {}
+      try { sessionStorage.setItem(storageKey, '1'); } catch (e) {}
     }
 
     function triggerUnlimitedReminderAndResetZero(key, cut) {
@@ -3076,9 +2669,7 @@
     }
 
     function shouldInterceptUnlimitedWoodAdd(key, cut) {
-      if (!key || !cut) return false;
-      if (hasLimitedStock(key, cut)) return false;
-      if (unlimReminderShownInSession) return false;
+      if (!key || !cut || hasLimitedStock(key, cut) || unlimReminderShownInSession) return false;
       return triggerUnlimitedReminderAndResetZero(key, cut);
     }
 
@@ -3093,8 +2684,7 @@
     }
 
     function maybeShowUncutReminderOncePerSession(cut) {
-      if (cut !== 'Uncut') return false;
-      if (uncutReminderShownInSession) return false;
+      if (cut !== 'Uncut' || uncutReminderShownInSession) return false;
       uncutReminderShownInSession = true;
       writeSessionFlag(UNCUT_REMINDER_SESSION_KEY);
       const modal = document.getElementById('uncut-reminder-modal');
@@ -3119,24 +2709,20 @@
     }, true);
 
     function getWoodCutImage(product, cut = "") {
-      if (!product) return "";
-      const pair = CUT_IMAGES[product.key];
-      if (Array.isArray(pair)) {
-        if (cut === "1x1Cut") return pair[0] && String(pair[0]).trim() ? String(pair[0]).trim() : "";
-        if (cut === "Uncut") return pair[1] && String(pair[1]).trim() ? String(pair[1]).trim() : "";
-      }
-      return (product.plankImg || "").trim();
+      if (!product || !product.images) return "";
+      if (cut === "1x1Cut") return String(product.images.cut1x1 || "").trim();
+      if (cut === "Uncut") return String(product.images.uncut || "").trim();
+      return String(product.images.plank || "").trim();
     }
 
     function isCutSampleMissing(product, cut = "") {
-      if (!product) return false;
-      if (cut !== "1x1Cut" && cut !== "Uncut") return false;
+      if (!product || (cut !== "1x1Cut" && cut !== "Uncut")) return false;
       return !getWoodCutImage(product, cut);
     }
 
     function getWoodCardImage(product, cut = "") {
-      if (!product) return "";
-      const plank = (product.plankImg || "").trim();
+      if (!product || !product.images) return "";
+      const plank = String(product.images.plank || "").trim();
       if (cut === "1x1Cut" || cut === "Uncut") {
         return getWoodCutImage(product, cut) || plank;
       }
@@ -3150,7 +2736,7 @@
     function selectWoodBoxCut(key, cut) {
       if (isWoodNA(key, cut)) return;
       selectedWoodCuts[key] = cut;
-      const availableWoods = products.filter(p => !isWoodNA(p.key, cut));
+      const availableWoods = WOOD_PRODUCTS.filter(p => !isWoodNA(p.key, cut));
       const allMatchCut = availableWoods.length > 0 && availableWoods.every(p => selectedWoodCuts[p.key] === cut);
       bulkWoodCutMode = allMatchCut ? cut : '';
       updateHeaderWoodcutButton();
@@ -3168,38 +2754,29 @@
     function getEntryImageUrl(entry) {
       if (!entry) return '';
       if (entry.store === 'item' || entry.itemIndex !== undefined) {
-        const idx = entry.itemIndex;
-        const matchedByIdx = typeof idx === 'number' ? ITEMS[idx] : null;
-        const matchedByName = ITEMS.find(it => it.name && it.name.trim().toLowerCase() === String(entry.name || '').toLowerCase());
-        const itemObj = matchedByIdx || matchedByName;
+        const itemObj = typeof entry.itemIndex === 'number' ? SIDE_STORE_ITEMS[entry.itemIndex] : null;
         if (itemObj && entry.cut) {
           const optImg = getItemOptionImage(itemObj, entry.cut);
           if (optImg) return optImg;
         }
-        if (entry.image && String(entry.image).trim()) return String(entry.image).trim();
-        return itemObj && itemObj.image ? itemObj.image.trim() : '';
+        return String(entry.image || '').trim();
       }
-      const prod = products.find(p => p.key === entry.key);
+      const prod = getWoodByKey(entry.key);
       return getWoodCardImage(prod, entry.cut || '');
     }
 
-    function getWoodImageList(product) {
-      const plank = (product && product.plankImg ? product.plankImg : "").trim();
-      const cut1x1 = getWoodCutImage(product, "1x1Cut");
-      const uncut = getWoodCutImage(product, "Uncut");
-      return [plank, cut1x1, uncut];
-    }
-
     function selectZoomImageSlot(slotIdx) {
-      const product = products.find(p => p.key === activeZoomedWoodKey);
+      const product = getWoodByKey(activeZoomedWoodKey);
       if (!product) return;
-      const imgs = getWoodImageList(product);
-      const plank = imgs[0] || '';
+      const plank = String(product.images.plank || '').trim();
+      const cut1x1 = getWoodCutImage(product, '1x1Cut');
+      const uncut = getWoodCutImage(product, 'Uncut');
+      const slots = [plank, cut1x1, uncut];
+
       const isCutSlot = slotIdx === 1 || slotIdx === 2;
-      const cutSample = isCutSlot ? (imgs[slotIdx] || '') : plank;
+      const cutSample = isCutSlot ? (slots[slotIdx] || '') : plank;
       const missingSample = isCutSlot && !cutSample;
       const chosen = cutSample || plank;
-      activeZoomSlotIndex = slotIdx;
 
       for (let i = 0; i < 3; i++) {
         const btn = document.getElementById(`zoom-slot-btn-${i}`);
@@ -3223,9 +2800,7 @@
       const stageEl = document.getElementById('wood-zoom-stage');
       const imgEl = document.getElementById('wood-zoom-img');
       const emptyEl = document.getElementById('wood-zoom-empty');
-      if (stageEl) {
-        stageEl.classList.toggle('missing-cut-sample', missingSample);
-      }
+      if (stageEl) stageEl.classList.toggle('missing-cut-sample', missingSample);
       if (imgEl) {
         if (chosen) {
           imgEl.src = chosen;
@@ -3236,27 +2811,20 @@
         }
       }
       if (emptyEl) {
-        emptyEl.textContent = NO_SAMPLE_TEXT;
+        emptyEl.textContent = STORE_CONFIG.noSampleText;
         emptyEl.style.display = missingSample || !chosen ? 'block' : 'none';
       }
     }
 
     function openWoodZoomModal(key) {
-      const product = products.find(p => p.key === key);
+      const product = getWoodByKey(key);
       if (!product) return;
 
-      if (woodZoomCloseTimer) {
-        clearTimeout(woodZoomCloseTimer);
-        woodZoomCloseTimer = null;
-      }
-      if (woodZoomOpenRaf) {
-        cancelAnimationFrame(woodZoomOpenRaf);
-        woodZoomOpenRaf = null;
-      }
+      if (woodZoomCloseTimer) { clearTimeout(woodZoomCloseTimer); woodZoomCloseTimer = null; }
+      if (woodZoomOpenRaf) { cancelAnimationFrame(woodZoomOpenRaf); woodZoomOpenRaf = null; }
 
       activeZoomedWoodKey = key;
       const boxCut = getWoodSelectedCut(key) || '1x1Cut';
-      const price = getPrice(product, boxCut);
       const badgeClass = TAG_CLASSES[product.tag] || 'cond-common';
 
       document.getElementById('wood-zoom-title').textContent = product.name.toUpperCase();
@@ -3266,9 +2834,6 @@
 
       const slot0Btn = document.getElementById('zoom-slot-btn-0');
       if (slot0Btn) slot0Btn.textContent = product.name.toUpperCase();
-
-      document.getElementById('wood-zoom-cut').textContent = boxCut.toUpperCase();
-      document.getElementById('wood-zoom-price').textContent = formatPrice(price);
 
       const initialSlot = getWoodSelectedCut(key) === 'Uncut' ? 2 : (getWoodSelectedCut(key) === '1x1Cut' ? 1 : 0);
       selectZoomImageSlot(initialSlot);
@@ -3288,11 +2853,7 @@
     function closeWoodZoomModal() {
       const overlay = document.getElementById('wood-zoom-modal');
       if (!overlay || !overlay.classList.contains('mounted')) return;
-
-      if (woodZoomOpenRaf) {
-        cancelAnimationFrame(woodZoomOpenRaf);
-        woodZoomOpenRaf = null;
-      }
+      if (woodZoomOpenRaf) { cancelAnimationFrame(woodZoomOpenRaf); woodZoomOpenRaf = null; }
 
       overlay.classList.remove('open');
       activeZoomedWoodKey = '';
@@ -3304,17 +2865,9 @@
       }, 320);
     }
 
-    function getCrateByStore(storeType) {
-      return storeType === 'item' ? itemCrate : woodCrate;
-    }
-
-    function getStoreTotalQty(storeType) {
-      return getCrateByStore(storeType).reduce((sum, i) => sum + i.qty, 0);
-    }
-
-    function getStoreSubtotal(storeType) {
-      return getCrateByStore(storeType).reduce((sum, i) => sum + (i.price * i.qty), 0);
-    }
+    function getCrateByStore(storeType) { return storeType === 'item' ? itemCrate : woodCrate; }
+    function getStoreTotalQty(storeType) { return getCrateByStore(storeType).reduce((sum, i) => sum + i.qty, 0); }
+    function getStoreSubtotal(storeType) { return getCrateByStore(storeType).reduce((sum, i) => sum + (i.price * i.qty), 0); }
 
     function getAllCrateItems() {
       return [
@@ -3324,31 +2877,25 @@
     }
 
     function getCurrentCrateMax() {
-      return activeStore === 'item' ? MAX_ITEM_PER_PERSON : MAX_WOOD_PER_PERSON;
+      return activeStore === 'item' ? STORE_CONFIG.maxItemPerPerson : STORE_CONFIG.maxWoodPerPerson;
     }
 
     function getOptionConfig(item, option) {
-      if (!item || !item.options || !item.options[option]) {
-        return { price: 0, stock: '' };
-      }
-      return item.options[option];
+      return (item && item.options && item.options[option]) ? item.options[option] : { price: 0, stock: '' };
     }
 
     function getItemOptionPrice(item, option) {
       if (!option) return 0;
-      const cfg = getOptionConfig(item, option);
-      return Math.max(0, Number(cfg.price) || 0);
+      return Math.max(0, Number(getOptionConfig(item, option).price) || 0);
     }
 
     function getRawOptionStock(item, option) {
-      const cfg = getOptionConfig(item, option);
-      const val = cfg.stock;
+      const val = getOptionConfig(item, option).stock;
       return val === undefined || val === null ? '' : val;
     }
 
     function hasItemOptionLimitedStock(item, option) {
-      const raw = getRawOptionStock(item, option);
-      return raw !== '';
+      return getRawOptionStock(item, option) !== '';
     }
 
     function getItemOptionTotalInCart(itemIndex, option) {
@@ -3364,18 +2911,13 @@
     }
 
     function isItemOptionBlocked(item, option) {
-      if (!item) return false;
+      if (!item) return true;
       const price = getItemOptionPrice(item, option);
       if (hasItemOptionLimitedStock(item, option)) {
         const initialStock = Number(getRawOptionStock(item, option));
-        if (!Number.isNaN(initialStock) && initialStock <= 0) {
-          return true;
-        }
+        if (!Number.isNaN(initialStock) && initialStock <= 0) return true;
       }
-      if (price <= 0) {
-        return true;
-      }
-      return false;
+      return price <= 0;
     }
 
     function getEffectiveItemOption(itemIndex, item) {
@@ -3389,15 +2931,8 @@
       return '';
     }
 
-    function getItemDisplayPrice(item, chosenOption) {
-      if (chosenOption && !isItemOptionBlocked(item, chosenOption)) {
-        return getItemOptionPrice(item, chosenOption);
-      }
-      return 0;
-    }
-
     function selectItemOption(itemIndex, option) {
-      const item = ITEMS[itemIndex];
+      const item = SIDE_STORE_ITEMS[itemIndex];
       if (!item || isItemOptionBlocked(item, option)) return;
 
       delete itemEntryErrors[itemIndex];
@@ -3408,11 +2943,11 @@
     }
 
     function clearItemEntry(itemIndex) {
-      const item = ITEMS[itemIndex];
+      const item = SIDE_STORE_ITEMS[itemIndex];
       if (!item) return;
       const option = getEffectiveItemOption(itemIndex, item);
-      if (option && item.name && item.name.trim()) {
-        const cleanName = item.name.trim();
+      if (option && item.fullName) {
+        const cleanName = item.fullName.trim();
         const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
         const existing = itemCrate.find(c => c.cartKey === cartKey);
         const nextQty = existing ? Math.max(0, existing.qty - 1) : 0;
@@ -3433,15 +2968,12 @@
 
     function focusItemQtyInput(itemIndex, inputEl) {
       if (!inputEl) return;
-      const trimmed = String(inputEl.value || '').trim();
-      if (trimmed === '0') {
+      if (String(inputEl.value || '').trim() === '0') {
         inputEl.value = '';
         itemDraftQty[itemIndex] = '';
         updateItemCardPreview(itemIndex);
       } else {
-        requestAnimationFrame(() => {
-          try { inputEl.select(); } catch (_) {}
-        });
+        requestAnimationFrame(() => { try { inputEl.select(); } catch (_) {} });
       }
     }
 
@@ -3450,18 +2982,18 @@
       itemDraftQty[itemIndex] = sanitized;
       const num = sanitized === '' ? 0 : parseInt(sanitized, 10);
 
-      const item = ITEMS[itemIndex];
+      const item = SIDE_STORE_ITEMS[itemIndex];
       const option = getEffectiveItemOption(itemIndex, item);
       if (!item || !option || isItemOptionBlocked(item, option)) return;
 
       const remStock = getItemRemainingStockForOption(item, itemIndex, option);
       const otherItemCrateQty = getStoreTotalQty('item') - getItemOptionTotalInCart(itemIndex, option);
-      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
+      const maxAllowedByCrate = Math.max(0, STORE_CONFIG.maxItemPerPerson - otherItemCrateQty);
 
       if (hasItemOptionLimitedStock(item, option) && num > remStock) {
         itemEntryErrors[itemIndex] = { text: `MAX STOCK IS ${remStock}!`, isInfo: false };
       } else if (num > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `SIDE STORE MAX IS ${STORE_CONFIG.maxItemPerPerson}!`, isInfo: false };
       } else {
         delete itemEntryErrors[itemIndex];
       }
@@ -3470,7 +3002,7 @@
     }
 
     function updateItemCardPreview(itemIndex) {
-      const item = ITEMS[itemIndex];
+      const item = SIDE_STORE_ITEMS[itemIndex];
       if (!item) return;
       const option = getEffectiveItemOption(itemIndex, item);
       const inputEl = document.getElementById(`item-qty-input-${itemIndex}`);
@@ -3495,10 +3027,10 @@
       const blocked = !option || isItemOptionBlocked(item, option);
       const remStock = option ? getItemRemainingStockForOption(item, itemIndex, option) : 0;
       const otherItemCrateQty = getStoreTotalQty('item') - inCartQty;
-      const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
+      const maxByCrate = Math.max(0, STORE_CONFIG.maxItemPerPerson - otherItemCrateQty);
       const overStock = option && hasItemOptionLimitedStock(item, option) && draftNum > remStock;
       const overCrate = draftNum > maxByCrate;
-      const crateFull = getStoreTotalQty('item') >= MAX_ITEM_PER_PERSON;
+      const crateFull = getStoreTotalQty('item') >= STORE_CONFIG.maxItemPerPerson;
 
       const errObj = itemEntryErrors[itemIndex];
       if (errEl) {
@@ -3509,7 +3041,7 @@
           errEl.textContent = `MAX STOCK IS ${remStock}!`;
           errEl.className = 'item-error-msg';
         } else if (overCrate) {
-          errEl.textContent = `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`;
+          errEl.textContent = `SIDE STORE MAX IS ${STORE_CONFIG.maxItemPerPerson}!`;
           errEl.className = 'item-error-msg';
         } else {
           errEl.textContent = '';
@@ -3521,24 +3053,22 @@
       inputEl.classList.toggle('error-input', Boolean(overStock || overCrate));
 
       if (addBtn) {
-        const canAdd = !blocked && !crateFull && !overStock && !overCrate && remStock > 0;
-        addBtn.disabled = !canAdd;
+        addBtn.disabled = !(!blocked && !crateFull && !overStock && !overCrate && remStock > 0);
       }
     }
 
     function commitItemEditableQty(itemIndex, isPlusClick = false) {
-      const item = ITEMS[itemIndex];
-      if (!item || !item.name || !item.name.trim()) return;
+      const item = SIDE_STORE_ITEMS[itemIndex];
+      if (!item || !item.fullName) return;
 
       const option = getEffectiveItemOption(itemIndex, item);
-      if (!option) {
+      if (!option || isItemOptionBlocked(item, option)) {
         renderProducts();
         return;
       }
 
-      if (isItemOptionBlocked(item, option)) return;
-
-      const cleanName = item.name.trim();
+      const cleanName = item.fullName.trim();
+      const cleanShortName = (item.shortName || item.fullName).trim();
       const optionImg = getItemOptionImage(item, option);
       const cartKey = `item-${itemIndex}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${option.toLowerCase()}`;
       const existing = itemCrate.find(c => c.cartKey === cartKey);
@@ -3551,11 +3081,7 @@
 
       let targetQty = typedQty;
       if (isPlusClick) {
-        if (typedQty > currentItemQty) {
-          targetQty = typedQty;
-        } else {
-          targetQty = currentItemQty + 1;
-        }
+        targetQty = typedQty > currentItemQty ? typedQty : currentItemQty + 1;
       } else if (typedQty === currentItemQty || (cleaned === '' && currentItemQty > 0)) {
         targetQty = currentItemQty + 1;
       } else if (typedQty <= 0 && currentItemQty === 0) {
@@ -3563,7 +3089,7 @@
       }
 
       const otherItemCrateQty = getStoreTotalQty('item') - currentItemQty;
-      const maxAllowedByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
+      const maxAllowedByCrate = Math.max(0, STORE_CONFIG.maxItemPerPerson - otherItemCrateQty);
       const maxAllowedByStock = hasItemOptionLimitedStock(item, option)
         ? Math.max(0, Number(getRawOptionStock(item, option)) || 0)
         : Infinity;
@@ -3575,7 +3101,7 @@
       }
 
       if (targetQty > maxAllowedByCrate) {
-        itemEntryErrors[itemIndex] = { text: `SIDE STORE LIMIT REACHED (MAX ${MAX_ITEM_PER_PERSON})!`, isInfo: false };
+        itemEntryErrors[itemIndex] = { text: `SIDE STORE LIMIT REACHED (MAX ${STORE_CONFIG.maxItemPerPerson})!`, isInfo: false };
         renderProducts();
         return;
       }
@@ -3589,12 +3115,14 @@
         existing.qty = targetQty;
         existing.price = price;
         existing.image = optionImg;
+        existing.shortName = cleanShortName;
       } else {
         itemCrate.push({
           cartKey,
           itemIndex,
           key: cleanName.toLowerCase(),
           name: cleanName,
+          shortName: cleanShortName,
           image: optionImg,
           cut: option,
           price,
@@ -3625,22 +3153,17 @@
         return;
       }
       const draftKey = getWoodDraftKey(key, cut);
-      const trimmed = String(inputEl.value || '').trim();
-      if (trimmed === '0') {
+      if (String(inputEl.value || '').trim() === '0') {
         inputEl.value = '';
         woodDraftQty[draftKey] = '';
       } else {
-        requestAnimationFrame(() => {
-          try { inputEl.select(); } catch (_) {}
-        });
+        requestAnimationFrame(() => { try { inputEl.select(); } catch (_) {} });
       }
     }
 
     function handleWoodQtyInput(key, rawValue) {
       const cut = getWoodSelectedCut(key) || '1x1Cut';
-      const draftKey = getWoodDraftKey(key, cut);
-      const sanitized = String(rawValue).replace(/[^\d]/g, '');
-      woodDraftQty[draftKey] = sanitized;
+      woodDraftQty[getWoodDraftKey(key, cut)] = String(rawValue).replace(/[^\d]/g, '');
     }
 
     function setWoodBoxQuantity(key, cut, targetQty, product, maxStock) {
@@ -3682,12 +3205,11 @@
         return;
       }
 
-      const product = products.find(p => p.key === key);
+      const product = getWoodByKey(key);
       if (!product) return;
 
       const draftKey = getWoodDraftKey(key, cut);
       const currentQty = getWoodTotalInCart(key, cut);
-
       const safeKeyId = key.replace(/[^a-zA-Z0-9_-]/g, '_');
       const inputEl = document.getElementById(`wood-qty-input-${safeKeyId}`);
       const rawVal = inputEl ? inputEl.value : (woodDraftQty[draftKey] ?? '');
@@ -3701,20 +3223,14 @@
         targetQty = 1;
       }
 
-      if (targetQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) {
-        return;
-      }
+      if (targetQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) return;
 
       const maxStock = getStock(key, cut);
-      if (targetQty > maxStock) {
-        targetQty = maxStock;
-      }
+      if (targetQty > maxStock) targetQty = maxStock;
 
       const otherWoodQty = getStoreTotalQty('wood') - currentQty;
-      const maxAllowedByCrate = Math.max(0, MAX_WOOD_PER_PERSON - otherWoodQty);
-      if (targetQty > maxAllowedByCrate) {
-        targetQty = maxAllowedByCrate;
-      }
+      const maxAllowedByCrate = Math.max(0, STORE_CONFIG.maxWoodPerPerson - otherWoodQty);
+      if (targetQty > maxAllowedByCrate) targetQty = maxAllowedByCrate;
 
       hideNoticeMessage();
       setWoodBoxQuantity(key, cut, targetQty, product, maxStock);
@@ -3732,8 +3248,7 @@
     }
 
     function setStoreMode(mode) {
-      const targetMode = mode === 'item' ? 'item' : 'wood';
-      activeStore = targetMode;
+      activeStore = mode === 'item' ? 'item' : 'wood';
 
       const woodBtn = document.getElementById('wood-store-btn');
       const sideBtn = document.getElementById('side-store-btn');
@@ -3754,7 +3269,7 @@
         buildSideToolbar();
         searchInput.placeholder = 'Search side store...';
         bannerTitle.innerHTML = `SARM'S <span>SIDE STORE</span>`;
-        bannerSubtitle.innerHTML = `SHOWING ALL ITEMS BY DEFAULT — TAP CATEGORIES TO BROWSE BY TYPE (MAX 100 ITEMS).`;
+        bannerSubtitle.innerHTML = `SHOWING ALL ITEMS BY DEFAULT — TAP CATEGORIES TO BROWSE BY TYPE (MAX ${STORE_CONFIG.maxItemPerPerson} ITEMS).`;
         hideNoticeMessage();
       } else {
         if (sideBtn) sideBtn.classList.remove('active-tab');
@@ -3764,7 +3279,7 @@
         itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
         bannerTitle.innerHTML = `SARM'S <span>WOOD STORE</span>`;
-        bannerSubtitle.innerHTML = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).`;
+        bannerSubtitle.innerHTML = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX ${STORE_CONFIG.maxWoodPerPerson} WOOD).`;
       }
 
       updateHeaderWoodcutButton();
@@ -3778,9 +3293,7 @@
       void el.offsetWidth;
       el.classList.add('flash-green');
       if (el._greenTimer) clearTimeout(el._greenTimer);
-      el._greenTimer = setTimeout(() => {
-        el.classList.remove('flash-green');
-      }, 850);
+      el._greenTimer = setTimeout(() => el.classList.remove('flash-green'), 850);
     }
 
     function shakeCartHeartbeat() {
@@ -3792,9 +3305,7 @@
       void cartBtn.offsetWidth;
       cartBtn.classList.add('heartbeat-shake');
       if (cartBtn._shakeTimer) clearTimeout(cartBtn._shakeTimer);
-      cartBtn._shakeTimer = setTimeout(() => {
-        cartBtn.classList.remove('heartbeat-shake');
-      }, 600);
+      cartBtn._shakeTimer = setTimeout(() => cartBtn.classList.remove('heartbeat-shake'), 600);
     }
 
     function isWoodNA(key, cut = '') {
@@ -3804,17 +3315,17 @@
     }
 
     function hasLimitedStock(key, cut = '') {
-      if (!Object.prototype.hasOwnProperty.call(STOCK, key)) return false;
-      const pair = STOCK[key];
-      if (!Array.isArray(pair)) return false;
-      if (cut === 'Uncut') return !isSlotBlank(pair[1]);
-      if (cut === '1x1Cut') return !isSlotBlank(pair[0]);
-      return !isSlotBlank(pair[0]) || !isSlotBlank(pair[1]);
+      const prod = getWoodByKey(key);
+      if (!prod || !Array.isArray(prod.stock)) return false;
+      if (cut === 'Uncut') return !isSlotBlank(prod.stock[1]);
+      if (cut === '1x1Cut') return !isSlotBlank(prod.stock[0]);
+      return !isSlotBlank(prod.stock[0]) || !isSlotBlank(prod.stock[1]);
     }
 
     function getStock(key, cut) {
       if (!hasLimitedStock(key, cut)) return Infinity;
-      const pair = STOCK[key] || ['', ''];
+      const prod = getWoodByKey(key);
+      const pair = prod ? prod.stock : ['', ''];
       return cut === 'Uncut' ? Math.max(0, Number(pair[1]) || 0) : Math.max(0, Number(pair[0]) || 0);
     }
 
@@ -3833,13 +3344,13 @@
 
     function getRemainingCutStock(key, cut) {
       if (!hasLimitedStock(key, cut)) return Infinity;
-      const base = getStock(key, cut);
-      return Math.max(0, base - getWoodTotalInCart(key, cut));
+      return Math.max(0, getStock(key, cut) - getWoodTotalInCart(key, cut));
     }
 
     function hasAnyStock(key) {
       if (!hasLimitedStock(key)) return true;
-      const pair = STOCK[key] || ['', ''];
+      const prod = getWoodByKey(key);
+      const pair = prod ? prod.stock : ['', ''];
       const v0 = isSlotBlank(pair[0]) ? Infinity : (Number(pair[0]) || 0);
       const v1 = isSlotBlank(pair[1]) ? Infinity : (Number(pair[1]) || 0);
       return v0 + v1 > 0;
@@ -3857,22 +3368,12 @@
     }
 
     function hasSavedOrderInSession() {
-      try {
-        return Boolean(sessionStorage.getItem(SAVE_LOG_KEY));
-      } catch (e) {
-        return false;
-      }
+      try { return Boolean(sessionStorage.getItem(SAVE_LOG_KEY)); } catch (e) { return false; }
     }
 
     function clearReceiptLockTimers() {
-      if (receiptLockTimer) {
-        clearTimeout(receiptLockTimer);
-        receiptLockTimer = null;
-      }
-      if (receiptLockInterval) {
-        clearInterval(receiptLockInterval);
-        receiptLockInterval = null;
-      }
+      if (receiptLockTimer) { clearTimeout(receiptLockTimer); receiptLockTimer = null; }
+      if (receiptLockInterval) { clearInterval(receiptLockInterval); receiptLockInterval = null; }
     }
 
     function renderBlankLockedScreen() {
@@ -3886,7 +3387,7 @@
       `;
     }
 
-    function startReceiptLockCountdown(seconds = RECEIPT_LOCK_SECONDS) {
+    function startReceiptLockCountdown(seconds = STORE_CONFIG.receiptLockSeconds) {
       clearReceiptLockTimers();
       let remaining = seconds;
       const pill = document.getElementById('lock-countdown-pill');
@@ -3895,18 +3396,14 @@
       receiptLockInterval = setInterval(() => {
         remaining -= 1;
         const currentPill = document.getElementById('lock-countdown-pill');
-        if (currentPill) {
-          currentPill.textContent = `LOCKS IN ${Math.max(0, remaining)}S`;
-        }
+        if (currentPill) currentPill.textContent = `LOCKS IN ${Math.max(0, remaining)}S`;
         if (remaining <= 0) {
           clearInterval(receiptLockInterval);
           receiptLockInterval = null;
         }
       }, 1000);
 
-      receiptLockTimer = setTimeout(() => {
-        renderBlankLockedScreen();
-      }, seconds * 1000);
+      receiptLockTimer = setTimeout(() => renderBlankLockedScreen(), seconds * 1000);
     }
 
     function showNoticeMessage(msg, isError = true) {
@@ -3920,13 +3417,11 @@
 
     function hideNoticeMessage() {
       const noticeEl = document.getElementById('cart-notice');
-      if (noticeEl) {
-        noticeEl.classList.remove('show', 'error-alert');
-      }
+      if (noticeEl) noticeEl.classList.remove('show', 'error-alert');
     }
 
     function openCutInfoModal(key) {
-      const product = products.find(p => p.key === key);
+      const product = getWoodByKey(key);
       if (!product) return;
 
       document.getElementById('cutinfo-popup-title').textContent = product.name.toUpperCase();
@@ -3940,7 +3435,7 @@
     }
 
     function getPrice(product, cut) {
-      return cut === 'Uncut' ? Math.round(product.price * UNCUT_MULTIPLIER) : product.price;
+      return cut === 'Uncut' ? Math.round(product.price * STORE_CONFIG.uncutPriceMultiplier) : product.price;
     }
 
     function compactNum(amount) {
@@ -3964,14 +3459,11 @@
       if (isWoodNA(key, cut)) return { text: 'N/A', cls: 'zero' };
       if (!hasLimitedStock(key, cut)) return { text: 'UNLIM', cls: 'unlimited' };
       const rem = getRemainingCutStock(key, cut);
-      if (rem <= 0) return { text: '0', cls: 'zero' };
-      return { text: `${rem}`, cls: '' };
+      return rem <= 0 ? { text: '0', cls: 'zero' } : { text: `${rem}`, cls: '' };
     }
 
     function renderCategoryCardsGrid(search, grid) {
-      const visibleCats = getVisibleSideCategories().filter(cat =>
-        !search || cat.toLowerCase().includes(search)
-      );
+      const visibleCats = getVisibleSideCategories().filter(cat => !search || cat.toLowerCase().includes(search));
 
       const categoryCardsHtml = visibleCats.map(cat => {
         const count = countItemsInCategory(cat);
@@ -3986,12 +3478,13 @@
         `;
       }).join('');
 
+      const validCount = SIDE_STORE_ITEMS.filter(item => item && item.fullName).length;
       const showAllCardHtml = (!search || 'show all'.includes(search))
         ? `
           <button type="button" class="side-category-card show-all-card" onclick="selectSideCategoryCard('ShowAll')">
             <div>
               <div class="side-category-title">Show All</div>
-              <div class="side-category-sub">${countAllValidItems()} items</div>
+              <div class="side-category-sub">${validCount} items</div>
             </div>
             <span class="side-category-arrow">→</span>
           </button>
@@ -3999,12 +3492,7 @@
         : '';
 
       const combined = showAllCardHtml + categoryCardsHtml;
-      if (!combined) {
-        grid.innerHTML = `<p class="empty-store-note">NO CATEGORY MATCHES "${search.toUpperCase()}".</p>`;
-        return;
-      }
-
-      grid.innerHTML = combined;
+      grid.innerHTML = combined || `<p class="empty-store-note">NO CATEGORY MATCHES "${search.toUpperCase()}".</p>`;
     }
 
     function renderItemsStore(search, grid, totalItemsInCrate) {
@@ -4016,18 +3504,17 @@
       }
 
       const effectiveView = hasSearch ? 'ShowAll' : currentSideView;
-      const crateFull = totalItemsInCrate >= MAX_ITEM_PER_PERSON;
-      const entries = ITEMS
+      const crateFull = totalItemsInCrate >= STORE_CONFIG.maxItemPerPerson;
+      const entries = SIDE_STORE_ITEMS
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
-          const hasName = Boolean(item && typeof item.name === 'string' && item.name.trim());
-          if (!hasName) return false;
-          if (hasSearch && !item.name.toLowerCase().includes(search)) return false;
-
-          if (effectiveView === 'ShowAll') {
-            return true;
-          }
-          return getItemCategories(item).some(c => String(c).toLowerCase() === String(effectiveView).toLowerCase());
+          if (!item || !item.fullName) return false;
+          const matchesSearch = !hasSearch
+            || item.shortName.toLowerCase().includes(search)
+            || item.fullName.toLowerCase().includes(search);
+          if (!matchesSearch) return false;
+          if (effectiveView === 'ShowAll') return true;
+          return item.categories.some(c => String(c).toLowerCase() === String(effectiveView).toLowerCase());
         });
 
       applyAutoSelectForItems(entries);
@@ -4039,22 +3526,23 @@
       }
 
       grid.innerHTML = entries.map(({ item, idx }) => {
-        const cleanName = item.name.trim();
+        const shortTitle = item.shortName.trim();
+        const fullDesc = item.fullName.trim();
         const chosenOption = getEffectiveItemOption(idx, item);
         const hasOption = Boolean(chosenOption);
         const isChosenBlocked = hasOption && isItemOptionBlocked(item, chosenOption);
-        const unitPrice = getItemDisplayPrice(item, chosenOption);
+        const unitPrice = (hasOption && !isChosenBlocked) ? getItemOptionPrice(item, chosenOption) : 0;
 
-        let imageStageHtml = `<div class="item-stage-prompt">${CHOOSE_IMAGE_TEXT}</div>`;
+        let imageStageHtml = `<div class="item-stage-prompt">${STORE_CONFIG.chooseImageText}</div>`;
         if (hasOption) {
           const optImg = getItemOptionImage(item, chosenOption);
           if (optImg) {
             imageStageHtml = `
-              <img class="item-entry-img" src="${optImg}" alt="${cleanName} ${chosenOption}" loading="lazy" decoding="async" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
-              <div class="item-no-sample-msg" style="display:none;">${NO_SAMPLE_TEXT}</div>
+              <img class="item-entry-img" src="${optImg}" alt="${fullDesc} ${chosenOption}" loading="lazy" decoding="async" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
+              <div class="item-no-sample-msg" style="display:none;">${STORE_CONFIG.noSampleText}</div>
             `;
           } else {
-            imageStageHtml = `<div class="item-no-sample-msg">${NO_SAMPLE_TEXT}</div>`;
+            imageStageHtml = `<div class="item-no-sample-msg">${STORE_CONFIG.noSampleText}</div>`;
           }
         }
 
@@ -4072,7 +3560,7 @@
         }
 
         const cartKey = hasOption
-          ? `item-${idx}-${cleanName.toLowerCase().replace(/\s+/g, '-')}-${chosenOption.toLowerCase()}`
+          ? `item-${idx}-${fullDesc.toLowerCase().replace(/\s+/g, '-')}-${chosenOption.toLowerCase()}`
           : '';
         const cartItem = hasOption ? itemCrate.find(c => c.cartKey === cartKey) : null;
         const inCartQty = cartItem ? cartItem.qty : 0;
@@ -4088,7 +3576,7 @@
 
         const remStock = hasOption ? getItemRemainingStockForOption(item, idx, chosenOption) : 0;
         const otherItemCrateQty = totalItemsInCrate - inCartQty;
-        const maxByCrate = Math.max(0, MAX_ITEM_PER_PERSON - otherItemCrateQty);
+        const maxByCrate = Math.max(0, STORE_CONFIG.maxItemPerPerson - otherItemCrateQty);
         const overStock = hasOption && hasItemOptionLimitedStock(item, chosenOption) && draftNum > remStock;
         const overCrate = draftNum > maxByCrate;
         const canAdd = hasOption && !isChosenBlocked && !crateFull && !overStock && !overCrate && remStock > 0;
@@ -4103,14 +3591,13 @@
         } else if (overStock) {
           errText = `MAX STOCK IS ${remStock}!`;
         } else if (overCrate) {
-          errText = `SIDE STORE MAX IS ${MAX_ITEM_PER_PERSON}!`;
+          errText = `SIDE STORE MAX IS ${STORE_CONFIG.maxItemPerPerson}!`;
         } else if (crateFull) {
-          errText = `SIDE STORE LIMIT REACHED (${MAX_ITEM_PER_PERSON}/${MAX_ITEM_PER_PERSON})`;
+          errText = `SIDE STORE LIMIT REACHED (${STORE_CONFIG.maxItemPerPerson}/${STORE_CONFIG.maxItemPerPerson})`;
         }
 
         const optionButtonsHtml = ITEM_OPTIONS.map(opt => {
-          const isBlocked = isItemOptionBlocked(item, opt);
-          if (isBlocked) {
+          if (isItemOptionBlocked(item, opt)) {
             return `<button type="button" class="item-type-btn na-btn" disabled>${opt.toUpperCase()}</button>`;
           }
           const isSelected = chosenOption === opt;
@@ -4123,7 +3610,10 @@
               <div class="item-img-stage">
                 ${imageStageHtml}
               </div>
-              <div class="item-name-box">${cleanName.toUpperCase()}</div>
+              <div class="item-name-stack" title="${fullDesc}">
+                <div class="item-short-name">${shortTitle.toUpperCase()}</div>
+                <div class="item-full-desc">${fullDesc}</div>
+              </div>
             </div>
             <div class="item-entry-right">
               <div class="item-entry-top-row">
@@ -4158,7 +3648,7 @@
                   onclick="focusItemQtyInput(${idx}, this)"
                   oninput="handleItemQtyInput(${idx}, this.value)"
                   onchange="commitItemEditableQty(${idx}, false)"
-                  aria-label="${cleanName} quantity"
+                  aria-label="${fullDesc} quantity"
                 >
                 <button
                   type="button"
@@ -4180,17 +3670,14 @@
       const grid = document.getElementById('product-grid');
 
       if (activeStore === 'item') {
-        grid.classList.add('itemshop-grid');
         renderItemsStore(search, grid, getStoreTotalQty('item'));
         return;
       }
 
-      grid.classList.remove('itemshop-grid');
-
       const totalWoodInCrate = getStoreTotalQty('wood');
-      const crateFull = totalWoodInCrate >= MAX_WOOD_PER_PERSON;
+      const crateFull = totalWoodInCrate >= STORE_CONFIG.maxWoodPerPerson;
 
-      const filtered = products.filter(p => {
+      const filtered = WOOD_PRODUCTS.filter(p => {
         let matchesFilter = true;
         if (currentFilter === 'OnStock') {
           matchesFilter = hasPositiveOnStock(p.key);
@@ -4224,14 +3711,12 @@
         const canPlus = Boolean(boxCut) && !woodNA && (!limited || left > 0) && !crateFull;
         const canMinus = Boolean(boxCut) && inBoxQty > 0;
         const canEditNum = Boolean(boxCut) && !woodNA && anyStock;
-        const isBig = boxCut === 'Uncut';
         const badgeClass = TAG_CLASSES[p.tag] || 'cond-common';
         const woodColorClass = WOOD_COLOR_CLASSES[p.key] || '';
         const safeKeyId = p.key.replace(/[^a-zA-Z0-9_-]/g, '_');
 
         const cut1x1Stock = formatCutStockText(p.key, '1x1Cut');
         const cutUncutStock = formatCutStockText(p.key, 'Uncut');
-
         const c1Blocked = isWoodNA(p.key, '1x1Cut');
         const c2Blocked = isWoodNA(p.key, 'Uncut');
 
@@ -4239,14 +3724,13 @@
         const imgHtml = stageImgSrc
           ? `<img class="plank-img" src="${stageImgSrc}" alt="${p.name}${boxCut ? ' ' + boxCut : ''}" ${imgLoadAttr} decoding="async" onerror="this.style.display='none'; if(this.parentElement) this.parentElement.classList.add('missing-cut-sample'); if(this.nextElementSibling && this.nextElementSibling.classList.contains('no-sample-msg')) this.nextElementSibling.style.display='block';">`
           : '';
-        const noSampleHtml = missingSample
-          ? `<div class="no-sample-msg">${NO_SAMPLE_TEXT}</div>`
-          : `<div class="no-sample-msg" style="display:none;">${NO_SAMPLE_TEXT}</div>`;
+        const noSampleHtml = `<div class="no-sample-msg" style="display:${missingSample ? 'block' : 'none'};">${STORE_CONFIG.noSampleText}</div>`;
 
         return `
           <div class="card ${inBoxQty > 0 ? 'has-items' : ''} ${(woodNA || !anyStock) ? 'sold-out' : ''}">
             <div class="wood-entry-left">
-              <div class="plank-stage ${isBig ? 'big-plank' : ''} ${isPlankMain ? 'is-plank-main' : 'is-cut-photo'} ${missingSample ? 'missing-cut-sample' : ''}" data-wood-key="${p.key}" role="button" tabindex="0" title="View ${p.name}" aria-label="View ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
+              <div class="plank-stage ${boxCut === 'Uncut' ? 'big-plank' : ''} ${isPlankMain ? 'is-plank-main' : 'is-cut-photo'} ${missingSample ? 'missing-cut-sample' : ''}" role="button" tabindex="0" title="Tap to zoom ${p.name}" aria-label="Tap to zoom ${p.name}" onclick="openWoodZoomModal('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWoodZoomModal('${p.key}');}">
+                <span class="zoom-hint-badge">🔍 ZOOM</span>
                 ${imgHtml}
                 ${noSampleHtml}
               </div>
@@ -4267,11 +3751,11 @@
 
               <div class="stock-breakdown">
                 <div class="stock-pill">
-                  <span class="stock-pill-label">OnStock:</span>
+                  <span class="stock-pill-label">1x1 Stock:</span>
                   <span class="stock-pill-val ${cut1x1Stock.cls}">${cut1x1Stock.text}</span>
                 </div>
                 <div class="stock-pill">
-                  <span class="stock-pill-label">OnStock:</span>
+                  <span class="stock-pill-label">Uncut Stock:</span>
                   <span class="stock-pill-val ${cutUncutStock.cls}">${cutUncutStock.text}</span>
                 </div>
               </div>
@@ -4318,9 +3802,9 @@
         showNoticeMessage("N/A - UNAVAILABLE", true);
         return;
       }
-      if (getStoreTotalQty('wood') >= MAX_WOOD_PER_PERSON) return;
+      if (getStoreTotalQty('wood') >= STORE_CONFIG.maxWoodPerPerson) return;
 
-      const product = products.find(p => p.key === key);
+      const product = getWoodByKey(key);
       if (!product) return;
 
       const draftKey = getWoodDraftKey(key, cut);
@@ -4331,26 +3815,16 @@
       const cleaned = String(rawVal).replace(/[^\d]/g, '');
       const typedQty = cleaned === '' ? 0 : parseInt(cleaned, 10);
 
-      let nextQty = currentQty + 1;
-      if (typedQty > currentQty) {
-        nextQty = typedQty;
-      }
+      let nextQty = typedQty > currentQty ? typedQty : currentQty + 1;
 
-      if (nextQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) {
-        return;
-      }
+      if (nextQty > currentQty && shouldInterceptUnlimitedWoodAdd(key, cut)) return;
 
       const maxStock = getStock(key, cut);
-      if (nextQty > maxStock) {
-        nextQty = maxStock;
-      }
+      if (nextQty > maxStock) nextQty = maxStock;
 
       const otherWoodQty = getStoreTotalQty('wood') - currentQty;
-      const maxAllowedByCrate = Math.max(0, MAX_WOOD_PER_PERSON - otherWoodQty);
-      if (nextQty > maxAllowedByCrate) {
-        nextQty = maxAllowedByCrate;
-      }
-
+      const maxAllowedByCrate = Math.max(0, STORE_CONFIG.maxWoodPerPerson - otherWoodQty);
+      if (nextQty > maxAllowedByCrate) nextQty = maxAllowedByCrate;
       if (nextQty <= currentQty) return;
 
       hideNoticeMessage();
@@ -4367,7 +3841,7 @@
 
     function decrementWoodByKey(key, cut) {
       if (!cut) return;
-      const product = products.find(p => p.key === key);
+      const product = getWoodByKey(key);
       if (!product) return;
       const currentQty = getWoodTotalInCart(key, cut);
       if (currentQty <= 0) return;
@@ -4432,46 +3906,23 @@
         return;
       }
 
-      if (storeType === 'wood') {
-        listEl.innerHTML = items.map(box => {
-          const thumbSrc = getEntryImageUrl(box);
-          const boxSub = box.price * box.qty;
-
-          const mediaHtml = thumbSrc
-            ? `<div class="cart-item-media">
-                 <img class="cart-mini-thumb" src="${thumbSrc}" alt="${box.name}" decoding="async" onerror="this.style.display='none'">
-               </div>`
-            : '';
-
-          return `
-            <div class="cart-item">
-              <button class="remove-item-btn" onclick="removeItem('wood', '${box.cartKey}')" title="Remove">&times;</button>
-              <div class="cart-item-info">
-                <h4>${box.qty}x ${box.name.toUpperCase()} [${box.cut.toUpperCase()}]</h4>
-                <span class="cart-item-price">${formatPrice(boxSub)}</span>
-              </div>
-              ${mediaHtml}
-            </div>
-          `;
-        }).join('');
-        return;
-      }
-
-      listEl.innerHTML = items.map(item => {
-        const itemSub = item.price * item.qty;
-        const thumbSrc = getEntryImageUrl(item);
+      const isItem = storeType === 'item';
+      listEl.innerHTML = items.map(entry => {
+        const thumbSrc = getEntryImageUrl(entry);
+        const subTotal = entry.price * entry.qty;
+        const qtyPrefix = isItem ? `${entry.qty}` : `${entry.qty}x`;
         const mediaHtml = thumbSrc
           ? `<div class="cart-item-media">
-               <img class="cart-mini-thumb item-thumb" src="${thumbSrc}" alt="${item.name}" decoding="async" onerror="this.style.display='none'">
+               <img class="cart-mini-thumb ${isItem ? 'item-thumb' : ''}" src="${thumbSrc}" alt="${entry.name}" decoding="async" onerror="this.style.display='none'">
              </div>`
           : '';
 
         return `
           <div class="cart-item">
-            <button class="remove-item-btn" onclick="removeItem('item', '${item.cartKey}')" title="Remove">&times;</button>
+            <button class="remove-item-btn" onclick="removeItem('${storeType}', '${entry.cartKey}')" title="Remove">&times;</button>
             <div class="cart-item-info">
-              <h4>${item.qty} ${item.name.toUpperCase()} [${item.cut.toUpperCase()}]</h4>
-              <span class="cart-item-price">${formatPrice(itemSub)}</span>
+              <h4>${qtyPrefix} ${entry.name.toUpperCase()} [${entry.cut.toUpperCase()}]</h4>
+              <span class="cart-item-price">${formatPrice(subTotal)}</span>
             </div>
             ${mediaHtml}
           </div>
@@ -4484,13 +3935,10 @@
       const itemCount = getStoreTotalQty('item');
       const woodSub = getStoreSubtotal('wood');
       const itemSub = getStoreSubtotal('item');
-      const total = woodSub + itemSub;
-      const formattedTotal = formatPrice(total);
+      const formattedTotal = formatPrice(woodSub + itemSub);
 
-      const activeCount = activeStore === 'item' ? itemCount : woodCount;
-      const activeMax = getCurrentCrateMax();
-      document.getElementById('cart-count').innerText = activeCount;
-      document.getElementById('cart-max-header').innerText = activeMax;
+      document.getElementById('cart-count').innerText = activeStore === 'item' ? itemCount : woodCount;
+      document.getElementById('cart-max-header').innerText = getCurrentCrateMax();
       document.getElementById('header-total').innerText = formattedTotal;
       document.getElementById('cart-total').innerText = formattedTotal;
 
@@ -4500,11 +3948,11 @@
       if (itemSec) itemSec.style.display = itemCount > 0 ? 'block' : 'none';
 
       document.getElementById('wood-crate-count').innerText = woodCount;
-      document.getElementById('wood-crate-max').innerText = MAX_WOOD_PER_PERSON;
+      document.getElementById('wood-crate-max').innerText = STORE_CONFIG.maxWoodPerPerson;
       document.getElementById('wood-crate-subtotal').innerText = formatPrice(woodSub);
 
       document.getElementById('item-crate-count').innerText = itemCount;
-      document.getElementById('item-crate-max').innerText = MAX_ITEM_PER_PERSON;
+      document.getElementById('item-crate-max').innerText = STORE_CONFIG.maxItemPerPerson;
       document.getElementById('item-crate-subtotal').innerText = formatPrice(itemSub);
 
       renderCrateSectionList('wood', document.getElementById('wood-crate-list'));
@@ -4512,8 +3960,7 @@
     }
 
     function toggleCart() {
-      const overlay = document.getElementById('cart-overlay');
-      overlay.classList.toggle('open');
+      document.getElementById('cart-overlay').classList.toggle('open');
     }
 
     function flashAndToggleCart(btnEl) {
@@ -4539,14 +3986,13 @@
       if (!box) return;
       box.innerHTML = allItems.map(i => {
         const imgSrc = getEntryImageUrl(i);
-        const itemTotal = i.price * i.qty;
         const thumbHtml = imgSrc
           ? `<img class="receipt-mini-thumb ${i.store === 'item' ? 'item-thumb' : ''}" src="${imgSrc}" alt="${i.name}" decoding="async" onerror="this.style.display='none'">`
           : '';
         return `
           <div class="receipt-visual-row">
             <span>${i.qty} ${i.name.toUpperCase()} [${i.cut.toUpperCase()}]</span>
-            <span class="receipt-visual-meta">${formatPrice(itemTotal)}</span>
+            <span class="receipt-visual-meta">${formatPrice(i.price * i.qty)}</span>
             ${thumbHtml}
           </div>
         `;
@@ -4574,12 +4020,9 @@
 
       const appendGroupedEntries = (entries) => {
         const groups = new Map();
-
         entries.forEach(entry => {
           const groupKey = String(entry.cut || '');
-          if (!groups.has(groupKey)) {
-            groups.set(groupKey, []);
-          }
+          if (!groups.has(groupKey)) groups.set(groupKey, []);
           groups.get(groupKey).push(entry);
         });
 
@@ -4587,13 +4030,11 @@
           groupItems.forEach(entry => {
             const sub = entry.price * entry.qty;
             grandTotal += sub;
-            lines.push(`> ${entry.qty}x ${entry.name.toLowerCase()} =${compactNum(sub)}`);
+            const labelName = (entry.shortName || entry.name || '').toLowerCase();
+            lines.push(`> ${entry.qty}x ${labelName} =${compactNum(sub)}`);
           });
-
           const tag = formatDoubleUnderscore(groupKey);
-          if (tag) {
-            lines.push(tag);
-          }
+          if (tag) lines.push(tag);
         });
       };
 
@@ -4607,23 +4048,17 @@
 
       saveOrderToSession(receipt);
       renderReceiptVisuals(allItems);
-      const textarea = document.getElementById('receipt-text');
-      textarea.value = receipt;
+      document.getElementById('receipt-text').value = receipt;
 
       const copied = await copyTextToClipboard(receipt);
       const statusEl = document.getElementById('receipt-status-text');
       if (statusEl) {
-        statusEl.textContent = copied
-          ? "AUTO-COPIED TO CLIPBOARD"
-          : "TAP RECEIPT BOX TO COPY MANUALLY";
+        statusEl.textContent = copied ? "AUTO-COPIED TO CLIPBOARD" : "TAP RECEIPT BOX TO COPY MANUALLY";
       }
 
-      const cartOverlay = document.getElementById('cart-overlay');
-      if (cartOverlay && cartOverlay.classList.contains('open')) {
-        cartOverlay.classList.remove('open');
-      }
+      document.getElementById('cart-overlay').classList.remove('open');
       document.getElementById('order-modal').classList.add('open');
-      startReceiptLockCountdown(RECEIPT_LOCK_SECONDS);
+      startReceiptLockCountdown(STORE_CONFIG.receiptLockSeconds);
     }
 
     function closeStoreNow() {
