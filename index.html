@@ -36,56 +36,37 @@
       min-height: 100vh;
     }
 
-    /* Sticky Header */
+    /* Single-Row Sticky Header */
     header {
       background: var(--surface);
-      padding: 0.6rem 3%;
+      padding: 0.55rem 2.5%;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 1px solid var(--border-strong);
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .header-left, .header-center, .header-right {
       display: flex;
       align-items: center;
       min-width: 0;
+      flex-wrap: nowrap;
     }
-    .header-left { justify-content: flex-start; gap: 0.5rem; flex-wrap: wrap; }
-    .header-center { justify-content: center; gap: 0.6rem; flex-wrap: nowrap; }
-    .header-right { justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    .logo-badge {
-      background: var(--bg);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 5px;
-    }
+    .header-left { justify-content: flex-start; gap: 0.45rem; }
+    .header-center { justify-content: center; gap: 0.5rem; }
+    .header-right { justify-content: flex-end; gap: 0.5rem; }
 
     .header-total-badge {
       background: var(--bg);
       border: 1px solid var(--border-strong);
-      padding: 0.38rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
+      min-height: 44px;
+      padding: 0.42rem 0.78rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -95,12 +76,12 @@
     }
     .header-total-badge .total-label {
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
     }
     .header-total-badge .total-amount {
       color: var(--emerald-bright);
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       font-weight: 800;
     }
     .header-total-badge.flash-green {
@@ -115,16 +96,17 @@
     .header-woodcut-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.3rem;
       background: var(--bg);
       color: var(--cyan);
       border: 1px dashed var(--cyan);
-      min-height: 36px;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
+      min-height: 44px;
+      padding: 0.4rem 0.78rem;
+      border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
@@ -145,14 +127,15 @@
     .store-tab-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.35rem;
-      min-height: 38px;
-      padding: 0.42rem 0.95rem;
+      min-height: 42px;
+      padding: 0.42rem 0.88rem;
       border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       white-space: nowrap;
       border: 1px solid var(--border-strong);
@@ -178,15 +161,19 @@
       background: var(--emerald);
       color: #04130c;
       border: 1px solid var(--emerald-bright);
-      min-height: 38px;
-      padding: 0.42rem 0.9rem;
-      border-radius: 9px;
+      min-height: 44px;
+      min-width: 112px;
+      padding: 0.46rem 1.05rem;
+      border-radius: 10px;
       cursor: pointer;
       touch-action: manipulation;
-      font-weight: 800;
-      font-size: 0.86rem;
+      font-weight: 900;
+      font-size: 0.9rem;
       text-transform: uppercase;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .cart-btn:hover { background: var(--emerald-bright); }
     .cart-btn.flash-green { background: #ffffff !important; color: #04130c !important; }
@@ -197,97 +184,105 @@
     }
     .cart-btn.heartbeat-shake { animation: cratePulse 0.35s ease; }
 
-    /* Banner & Filter Strip */
+    /* Command Deck (Search & Filter Strip) */
     .command-deck {
       max-width: 1380px;
-      margin: 0.8rem auto 0;
+      margin: 0.85rem auto 0;
       padding: 0 3%;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
-
-    .banner-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan);
-      border-radius: 10px;
-      padding: 0.7rem 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .banner-bar.side-theme { border-left-color: var(--amber); }
-
-    .banner-text h1 {
-      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 0.1rem;
-    }
-    .banner-text h1 span { color: var(--cyan); }
-    .banner-bar.side-theme .banner-text h1 span { color: var(--amber); }
-    .banner-text p { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
     .filter-strip {
       display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: none;
+      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
     }
 
     .search-box {
-      flex: 1 1 200px;
-      max-width: 340px;
-      min-height: 38px;
-      padding: 0.45rem 0.8rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 2.6rem 0.65rem 0.95rem;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
       background: var(--surface);
       color: var(--text);
     }
     .search-box::placeholder { color: var(--muted); }
     .search-box:focus { outline: none; border-color: var(--cyan); }
 
-    .filters { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn.visible { display: inline-flex; }
+    .search-clear-btn:hover { color: #ffffff; border-color: var(--cyan); }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.45rem;
+      width: 100%;
+    }
     .filters.hidden { display: none; }
 
     .filter-btn {
       background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      min-height: 34px;
-      padding: 0.32rem 0.68rem;
-      border-radius: 8px;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .filter-btn:hover { border-color: var(--border-strong); color: #ffffff; }
+    .filter-btn:hover { border-color: var(--cyan); color: #ffffff; }
     .filter-btn.active {
-      background: var(--cyan-dim);
-      color: var(--cyan);
+      background: var(--cyan);
+      color: #041014;
       border-color: var(--cyan);
     }
 
     .side-nav-action-btn {
-      background: rgba(251, 191, 36, 0.14);
+      background: rgba(251, 191, 36, 0.16);
       color: var(--amber);
       border: 1px solid var(--amber);
-      min-height: 34px;
-      padding: 0.32rem 0.75rem;
-      border-radius: 8px;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
@@ -295,14 +290,18 @@
     .side-nav-action-btn:hover { background: var(--amber); color: #160c00; }
 
     .side-view-chip {
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--cyan);
-      padding: 0.32rem 0.65rem;
-      border-radius: 8px;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 9px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Main Grid */
@@ -762,6 +761,7 @@
       padding: 0.58rem 0.65rem;
     }
     .item-entry:hover { border-color: var(--border-strong); }
+    .item-entry.has-items { border-color: var(--emerald); }
 
     .item-entry-left {
       display: flex;
@@ -963,21 +963,30 @@
 
     /* Responsive Tuning */
     @media (max-width: 900px) {
-      header { grid-template-columns: 1fr auto; padding: 0.5rem 2.5%; gap: 0.4rem; }
-      .header-left { grid-column: 1 / -1; justify-content: space-between; flex-wrap: nowrap; }
-      .header-center { justify-content: flex-start; gap: 0.4rem; }
-      .header-right { justify-content: flex-end; flex-wrap: nowrap; gap: 0.35rem; }
+      header { padding: 0.48rem 2%; gap: 0.35rem; grid-template-columns: auto minmax(0, 1fr) auto; }
+      .header-left { gap: 0.3rem; }
+      .header-center { gap: 0.3rem; }
+      .header-right { gap: 0.32rem; }
+      .header-woodcut-btn { min-height: 40px; padding: 0.32rem 0.52rem; font-size: 0.66rem; }
+      .store-tab-btn { min-height: 40px; padding: 0.32rem 0.58rem; font-size: 0.7rem; }
+      .cart-btn { min-height: 42px; min-width: 96px; padding: 0.36rem 0.72rem; font-size: 0.78rem; }
+      .header-total-badge { min-height: 42px; padding: 0.34rem 0.52rem; font-size: 0.74rem; }
+      .header-total-badge .total-amount { font-size: 0.84rem; }
+      .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .card { grid-template-columns: minmax(140px, 1.02fr) minmax(0, 1.22fr); gap: 0.5rem; }
       .item-entry { grid-template-columns: minmax(102px, 0.85fr) minmax(0, 1.2fr); gap: 0.5rem; }
     }
 
     @media (max-width: 640px) {
-      .logo { font-size: 0.9rem; }
-      .cart-btn { min-height: 34px; padding: 0.3rem 0.65rem; font-size: 0.74rem; }
-      .store-tab-btn { min-height: 34px; padding: 0.3rem 0.65rem; font-size: 0.72rem; }
-      .header-woodcut-btn { min-height: 32px; padding: 0.25rem 0.5rem; font-size: 0.64rem; }
-      .header-total-badge { padding: 0.28rem 0.45rem; font-size: 0.7rem; }
-      .header-total-badge .total-amount { font-size: 0.76rem; }
+      header { padding: 0.42rem 1.8%; gap: 0.25rem; }
+      .header-woodcut-btn { min-height: 38px; padding: 0.25rem 0.42rem; font-size: 0.58rem; }
+      .store-tab-btn { min-height: 38px; padding: 0.25rem 0.45rem; font-size: 0.62rem; gap: 0.2rem; }
+      .cart-btn { min-height: 40px; min-width: 84px; padding: 0.3rem 0.58rem; font-size: 0.7rem; }
+      .header-total-badge { min-height: 40px; padding: 0.3rem 0.44rem; font-size: 0.66rem; gap: 0.22rem; }
+      .header-total-badge .total-label { font-size: 0.58rem; }
+      .header-total-badge .total-amount { font-size: 0.74rem; }
+      .search-box { min-height: 46px; font-size: 0.94rem; }
+      .filter-btn { min-height: 42px; font-size: 0.78rem; padding: 0.45rem 0.55rem; }
       .product-grid { gap: 0.55rem; }
       .card { grid-template-columns: minmax(120px, 1.02fr) minmax(0, 1.22fr); gap: 0.45rem; padding: 0.45rem; }
       .wood-entry-name { font-size: 1.02rem; }
@@ -1129,6 +1138,14 @@
       flex-direction: column;
       gap: 0.65rem;
     }
+    .cart-empty-state {
+      margin: auto;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
     .cart-notice {
       font-size: 0.84rem;
       font-weight: 800;
@@ -1231,7 +1248,8 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .checkout-btn:hover { background: var(--emerald-bright); }
+    .checkout-btn:hover:not(:disabled) { background: var(--emerald-bright); }
+    .checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .modal-box {
       background: var(--surface);
@@ -1310,6 +1328,18 @@
     .receipt-mini-thumb.item-thumb { object-fit: contain; object-position: center; }
     .receipt-visual-meta { color: var(--emerald-bright); white-space: nowrap; }
     .modal-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .btn-recopy-modal {
+      background: var(--emerald);
+      color: #04130c;
+      border: 1px solid var(--emerald-bright);
+      min-height: 40px;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .btn-recopy-modal:hover { background: var(--emerald-bright); }
     .btn-close-modal {
       background: var(--bg);
       color: var(--text);
@@ -1675,8 +1705,7 @@
 
   <header>
     <div class="header-left">
-      <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CART (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
-      <div class="logo">🪵 SARM'S <span class="logo-badge">SHOP</span></div>
+      <button type="button" class="header-woodcut-btn" id="header-woodcut-btn" onclick="toggleAllWoodCutMode()" title="Apply 1x1Cut or Uncut to all woods">SET ALL CUTS ▾</button>
     </div>
 
     <div class="header-center" role="group" aria-label="Store switcher">
@@ -1685,7 +1714,7 @@
     </div>
 
     <div class="header-right">
-      <button type="button" class="header-woodcut-btn" id="header-woodcut-btn" onclick="toggleAllWoodCutMode()" title="Apply 1x1Cut or Uncut to all woods">SET ALL CUTS ▾</button>
+      <button type="button" class="cart-btn" id="cart-btn" onclick="flashAndToggleCart(this)">CART (<span id="cart-count">0</span>/<span id="cart-max-header">10</span>)</button>
       <div class="header-total-badge" id="header-total-badge">
         <span class="total-label">TOTAL</span>
         <span class="total-amount" id="header-total">$0</span>
@@ -1752,15 +1781,11 @@
 
   <div id="store-content">
     <section class="command-deck">
-      <div class="banner-bar" id="banner-bar">
-        <div class="banner-text">
-          <h1 id="banner-title">SARM'S <span>WOOD STORE</span></h1>
-          <p id="banner-subtitle">PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX 10 WOOD).</p>
-        </div>
-      </div>
-
       <div class="filter-strip">
-        <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="renderProducts()">
+        <div class="search-wrap">
+          <input type="text" id="search-input" class="search-box" placeholder="Search wood..." oninput="handleSearchInput()">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" onclick="clearSearchInput()" aria-label="Clear search">&times;</button>
+        </div>
         <div class="filters" id="wood-filters">
           <button class="filter-btn active" onclick="setFilter('All', this)">ALL (20)</button>
           <button class="filter-btn" onclick="setFilter('OnStock', this)">ON STOCK</button>
@@ -1808,6 +1833,7 @@
       </div>
       <div class="cart-items" id="cart-items">
         <div class="cart-notice" id="cart-notice">SELECT 1X1CUT OR UNCUT FIRST</div>
+        <div class="cart-empty-state" id="cart-empty-state">YOUR CART IS EMPTY — ADD WOOD OR SIDE ITEMS TO START AN ORDER.</div>
 
         <div class="store-crate-section wood-section" id="wood-crate-section">
           <div class="store-crate-head">
@@ -1836,7 +1862,7 @@
           <span>TOTAL:</span>
           <span id="cart-total">$0</span>
         </div>
-        <button class="checkout-btn" onclick="generateOrder()">COPY ORDER</button>
+        <button class="checkout-btn" id="checkout-btn" onclick="generateOrder()" disabled>COPY ORDER</button>
       </div>
     </div>
   </div>
@@ -1853,6 +1879,7 @@
       <div class="receipt-visual-box" id="receipt-visual-box"></div>
       <textarea id="receipt-text" class="receipt-preview" readonly onclick="this.select()"></textarea>
       <div class="modal-actions">
+        <button type="button" class="btn-recopy-modal" onclick="recopyReceiptText(this)">COPY RECEIPT AGAIN</button>
         <button class="btn-close-modal" onclick="closeStoreNow()">CLOSE NOW</button>
       </div>
     </div>
@@ -2071,7 +2098,11 @@
         if ((unlimModal && unlimModal.classList.contains('open')) || (uncutModal && uncutModal.classList.contains('open'))) {
           e.preventDefault();
           e.stopPropagation();
+          return;
         }
+        if (document.getElementById('wood-zoom-modal')?.classList.contains('open')) closeWoodZoomModal();
+        if (document.getElementById('cutinfo-modal')?.classList.contains('open')) closeCutInfoModal();
+        if (document.getElementById('cart-overlay')?.classList.contains('open')) toggleCart();
       }
     }, true);
 
@@ -2596,36 +2627,44 @@
       const woodFilters = document.getElementById('wood-filters');
       const itemFilters = document.getElementById('item-filters');
       const searchInput = document.getElementById('search-input');
-      const bannerBar = document.getElementById('banner-bar');
-      const bannerTitle = document.getElementById('banner-title');
-      const bannerSubtitle = document.getElementById('banner-subtitle');
 
       if (activeStore === 'item') {
         currentSideView = 'ShowAll';
         woodBtn.classList.remove('active-tab');
         sideBtn.classList.add('active-tab');
-        bannerBar.classList.add('side-theme');
         woodFilters.classList.add('hidden');
         itemFilters.classList.remove('hidden');
         buildSideToolbar();
         searchInput.placeholder = 'Search side store...';
-        bannerTitle.innerHTML = `SARM'S <span>SIDE STORE</span>`;
-        bannerSubtitle.textContent = `SHOWING ALL ITEMS BY DEFAULT — TAP CATEGORIES TO BROWSE BY TYPE (MAX ${STORE_CONFIG.maxItemPerPerson} ITEMS).`;
         hideNoticeMessage();
       } else {
         sideBtn.classList.remove('active-tab');
         woodBtn.classList.add('active-tab');
-        bannerBar.classList.remove('side-theme');
         woodFilters.classList.remove('hidden');
         itemFilters.classList.add('hidden');
         searchInput.placeholder = 'Search wood...';
-        bannerTitle.innerHTML = `SARM'S <span>WOOD STORE</span>`;
-        bannerSubtitle.textContent = `PICK 1X1CUT OR UNCUT ON EACH WOODBOX (MAX ${STORE_CONFIG.maxWoodPerPerson} WOOD).`;
       }
 
       updateHeaderWoodcutButton();
       updateCartUI();
       renderProducts();
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById('search-input');
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn && input) {
+        clearBtn.classList.toggle('visible', input.value.length > 0);
+      }
+      renderProducts();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('search-input');
+      if (!input) return;
+      input.value = '';
+      handleSearchInput();
+      input.focus();
     }
 
     function flashGreen(el) {
@@ -2940,7 +2979,7 @@
         }).join('');
 
         return `
-          <div class="item-entry">
+          <div class="item-entry ${inCartQty > 0 ? 'has-items' : ''}">
             <div class="item-entry-left">
               <div class="item-img-stage">
                 ${imageStageHtml}
@@ -3271,11 +3310,18 @@
       const woodSub = getStoreSubtotal('wood');
       const itemSub = getStoreSubtotal('item');
       const formattedTotal = formatPrice(woodSub + itemSub);
+      const hasAnyItems = (woodCount + itemCount) > 0;
 
       document.getElementById('cart-count').innerText = activeStore === 'item' ? itemCount : woodCount;
       document.getElementById('cart-max-header').innerText = getCurrentCrateMax();
       document.getElementById('header-total').innerText = formattedTotal;
       document.getElementById('cart-total').innerText = formattedTotal;
+
+      const emptyStateEl = document.getElementById('cart-empty-state');
+      if (emptyStateEl) emptyStateEl.style.display = hasAnyItems ? 'none' : 'block';
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+      if (checkoutBtn) checkoutBtn.disabled = !hasAnyItems;
 
       const woodSec = document.getElementById('wood-crate-section');
       const itemSec = document.getElementById('item-crate-section');
@@ -3314,6 +3360,17 @@
       const temp = document.getElementById('receipt-text');
       temp.select();
       try { return Promise.resolve(Boolean(document.execCommand('copy'))); } catch (_) { return Promise.resolve(false); }
+    }
+
+    async function recopyReceiptText(btnEl) {
+      const text = document.getElementById('receipt-text')?.value || '';
+      if (!text) return;
+      const copied = await copyTextToClipboard(text);
+      const statusEl = document.getElementById('receipt-status-text');
+      if (statusEl) {
+        statusEl.textContent = copied ? "COPIED TO CLIPBOARD!" : "TAP RECEIPT BOX TO COPY MANUALLY";
+      }
+      flashGreen(btnEl);
     }
 
     function renderReceiptVisuals(allItems) {
